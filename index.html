@@ -3,7 +3,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#17111f">
+  <meta name="theme-color" content="#100e16">
   <meta name="description" content="Kira — coquette lesbunny. A little corner of the internet for music, fandoms, programming, and all things soft.">
   <meta property="og:title" content="Kira / lesbunny ♡">
   <meta property="og:description" content="Wild LESBUNNY appeared ♡">
@@ -68,11 +68,304 @@
     .editor-publish-button{width:100%;margin-top:2px}
     .site-editor code{font-size:9px;color:var(--accent)}
 
-  </style>
-</head>
+  
+/* m3-expressive-refresh: Material 3 Expressive-inspired design system */
+:root{
+ color-scheme:dark;--bg:#100e16;--bg2:#17141f;--surface:#1e1a27;--surface-low:#18151f;
+ --surface-high:#2a2435;--surface-highest:#382f45;--outline:#51465f;--outline-soft:#3b3445;
+ --ink:#f5eff8;--ink-soft:#d9cde3;--muted:#b2a6be;--accent:#d5c0ff;--accent-2:#b69cf4;
+ --on-accent:#35254d;--pink:#f5bfd8;--mint:#bcebd8;--shadow:0 22px 64px #05030a66;
+ --card-radius:32px;--small-radius:24px;--max:1120px;
+ --motion-standard:cubic-bezier(.2,0,0,1);--motion-emphasized:cubic-bezier(.2,.8,.2,1);
+}
+html[data-theme="light"]{
+ color-scheme:light;--bg:#f7f3fb;--bg2:#f0eaf6;--surface:#fffbff;--surface-low:#f4eef8;
+ --surface-high:#ece4f3;--surface-highest:#e5d9ed;--outline:#8c8098;--outline-soft:#dbd0e4;
+ --ink:#211a28;--ink-soft:#4e4358;--muted:#71677b;--accent:#624b83;--accent-2:#7d5ba6;
+ --on-accent:#fff8ff;--pink:#a34e78;--mint:#326e57;--shadow:0 18px 50px #4b366414;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--accent-2) 16%,transparent),transparent 36%),
+ radial-gradient(ellipse at 96% 34%,color-mix(in srgb,var(--pink) 11%,transparent),transparent 31%),var(--bg);
+ color:var(--ink);font-family:"Roboto Flex",Roboto,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;
+ font-size:15px;line-height:1.65;font-optical-sizing:auto;
+ transition:background-color .28s var(--motion-standard),color .28s var(--motion-standard)
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;
+ background-image:radial-gradient(var(--accent) .65px,transparent .8px);background-size:28px 28px;
+ mask-image:linear-gradient(to bottom,#000 0,transparent 78%)
+}
+a{color:inherit;text-decoration:none}button{font:inherit}img{max-width:100%}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent-2);outline-offset:4px;border-radius:12px}
+::selection{background:var(--accent);color:var(--on-accent)}
+.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto}
+.topbar{
+ position:sticky;top:0;z-index:50;border-bottom:1px solid color-mix(in srgb,var(--outline) 28%,transparent);
+ background:color-mix(in srgb,var(--bg) 82%,transparent);
+ -webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35)
+}
+.topbar-inner{
+ width:min(var(--max),calc(100% - 56px));min-height:78px;margin-inline:auto;
+ display:flex;align-items:center;justify-content:space-between;gap:22px
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brandmark{
+ width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:17px 17px 17px 8px;
+ background:linear-gradient(145deg,#eee2ff,#c5a8f3 72%,#a98bd9);color:#39264f;font-size:22px;font-weight:850;
+ box-shadow:inset 0 1px 0 #fff9,0 7px 22px #9f7dd52b
+}
+.brandtext{font-size:17px;font-weight:850;letter-spacing:-.035em;line-height:1.05}
+.brandtext small{display:block;margin-top:5px;color:var(--muted);font-size:10px;font-weight:650;letter-spacing:.035em}
+.nav{display:flex;align-items:center;justify-content:center;gap:7px}
+.nav a{
+ display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;
+ color:var(--muted);font-size:13px;font-weight:700;transition:background .2s var(--motion-standard),color .2s
+}
+.nav a:hover{background:var(--surface-high);color:var(--ink)}
+.theme-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 16px;
+ border:1px solid var(--outline-soft);border-radius:999px;background:var(--surface-low);color:var(--ink);
+ font-size:12px;font-weight:750;transition:background .2s,border-color .2s,transform .2s
+}
+.theme-button span:first-child{font-size:17px;color:var(--accent)}
+.theme-button:hover{background:var(--surface-high);border-color:var(--outline);transform:translateY(-1px)}
+main.wrap{width:min(var(--max),calc(100% - 56px))}
+.hero{padding:42px 0 48px;display:grid;grid-template-columns:minmax(0,1.36fr) minmax(310px,.82fr);gap:18px;align-items:stretch}
+.surface{
+ border:1px solid color-mix(in srgb,var(--outline) 48%,transparent);
+ background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 97%,white 3%),var(--surface-low));
+ border-radius:var(--card-radius);box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.hero-main{
+ min-height:420px;padding:clamp(30px,5vw,54px);display:flex;flex-direction:column;justify-content:space-between;
+ border-radius:36px 36px 36px 18px;
+ background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent-2) 25%,transparent),transparent 44%),
+ linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,white 4%),var(--surface-low));isolation:isolate
+}
+.hero-main:before{
+ content:"";position:absolute;width:390px;height:390px;right:-178px;top:-218px;border-radius:50%;
+ border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);
+ background:radial-gradient(circle at 35% 38%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 67%);
+ z-index:-1;pointer-events:none
+}
+.hero-main:after{
+ content:"✧";position:absolute;right:12%;top:15%;font-size:36px;line-height:1;color:var(--accent);
+ opacity:.8;text-shadow:0 0 28px var(--accent-2);transform:rotate(12deg);pointer-events:none
+}
+.eyebrow{display:flex;align-items:center;gap:10px;position:relative;color:var(--accent);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:850}
+.statusdot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px color-mix(in srgb,var(--mint) 15%,transparent),0 0 15px var(--mint)}
+.hero h1{
+ position:relative;margin:25px 0 18px;max-width:720px;font-size:clamp(54px,7.4vw,88px);
+ line-height:.98;letter-spacing:-.075em;font-weight:850;text-wrap:balance
+}
+.gradient{
+ color:var(--accent);background:linear-gradient(105deg,var(--ink) 4%,var(--accent) 48%,var(--pink) 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+}
+.hero-copy{position:relative;max-width:440px;color:var(--muted);font-size:17px;line-height:1.75;margin:0}
+.hero-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:32px;position:relative}
+.btn{
+ min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;
+ padding:0 19px;border:1px solid transparent;font-size:13px;font-weight:800;letter-spacing:.005em;
+ transition:transform .22s var(--motion-emphasized),background .2s,border-color .2s,box-shadow .2s
+}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 7px 22px color-mix(in srgb,var(--accent-2) 22%,transparent)}
+.btn-primary:hover{background:color-mix(in srgb,var(--accent) 88%,white);box-shadow:0 10px 28px color-mix(in srgb,var(--accent-2) 30%,transparent)}
+.btn-secondary{background:var(--surface-high);border-color:var(--outline-soft);color:var(--ink)}
+.btn-secondary:hover{border-color:var(--outline);background:var(--surface-highest)}
+.profile-card{
+ padding:26px;display:flex;flex-direction:column;gap:20px;border-radius:28px 28px 28px 14px;
+ background:linear-gradient(155deg,color-mix(in srgb,var(--surface-high) 38%,var(--surface)),var(--surface-low))
+}
+.profile-top{display:flex;align-items:center;gap:16px}
+.avatar-wrap{height:88px;width:88px;flex:0 0 88px;position:relative}
+.avatar{
+ width:88px;height:88px;display:block;object-fit:cover;border-radius:27px 27px 27px 12px;
+ border:1px solid var(--outline-soft);background:linear-gradient(145deg,#f2dfff,#c5a5f2 58%,#9472c8);
+ box-shadow:0 10px 24px #6f559525
+}
+.avatar-fallback{display:grid;place-items:center;font-size:34px;color:#39264f}
+.avatar-spark{position:absolute;right:-7px;top:-10px;color:var(--pink);font-size:22px;text-shadow:0 0 16px var(--pink)}
+.profile-name{font-size:23px;font-weight:850;letter-spacing:-.045em;line-height:1.15}
+.profile-handle{font-size:12px;color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+.profile-handle a{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.profile-status{
+ display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:6px 11px;border-radius:999px;
+ background:color-mix(in srgb,var(--mint) 10%,var(--surface-high));
+ border:1px solid color-mix(in srgb,var(--mint) 25%,var(--outline-soft));
+ font-size:10px;color:var(--ink-soft);font-weight:700
+}
+.profile-status span{height:7px;width:7px;border-radius:50%;background:var(--mint)}
+.rule{height:1px;background:color-mix(in srgb,var(--outline) 35%,transparent)}
+.mini-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:850;margin-bottom:13px}
+.fact-list{display:grid;gap:9px}
+.fact{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.fact-label{display:flex;align-items:center;gap:10px;color:var(--muted)}
+.fact-icon{height:31px;width:31px;display:grid;place-items:center;border-radius:12px;background:var(--surface-high);color:var(--accent);font-size:15px}
+.fact-value{font-weight:800;text-align:right;color:var(--ink);overflow-wrap:anywhere}
+.time-row{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px;letter-spacing:.08em}
+.time-row strong{font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:0}
+section{padding:25px 0;scroll-margin-top:100px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.kicker{color:var(--accent-2);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;margin-bottom:7px}
+.section-head h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.055em;line-height:1.15;margin:0;font-weight:850;text-wrap:balance}
+.section-head p{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.55}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:16px}
+.content-card{padding:28px;border-radius:28px 28px 28px 14px}
+.card-title{font-size:17px;letter-spacing:-.025em;font-weight:850;display:flex;align-items:center;gap:11px;margin:0 0 15px}
+.iconbox{height:36px;width:36px;display:grid;place-items:center;border-radius:13px 13px 13px 5px;background:var(--surface-high);color:var(--accent);font-size:17px;flex-shrink:0}
+.about-copy{color:var(--muted);font-size:14px;line-height:1.9;margin:0}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}
+.pill{border:1px solid var(--outline-soft);background:var(--surface-high);color:var(--ink-soft);padding:7px 11px;border-radius:999px;font-size:11px;font-weight:700}
+.interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.interest{
+ display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid var(--outline-soft);
+ border-radius:18px 18px 18px 9px;background:color-mix(in srgb,var(--surface-high) 58%,transparent);
+ transition:background .2s,border-color .2s,transform .2s
+}
+.interest:hover{background:var(--surface-high);border-color:var(--outline);transform:translateY(-2px)}
+.interest-icon{width:39px;height:39px;display:grid;place-items:center;flex:0 0 39px;border-radius:14px;background:var(--surface-highest);font-size:17px;color:var(--accent)}
+.interest:nth-child(3n+2) .interest-icon{color:var(--pink);border-radius:50%}
+.interest:nth-child(3n) .interest-icon{color:var(--mint);border-radius:14px 14px 5px 14px}
+.interest strong{display:block;font-size:12px;font-weight:800;line-height:1.35}
+.links-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.link-card{
+ min-height:220px;padding:23px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;position:relative;overflow:hidden;
+ border:1px solid color-mix(in srgb,var(--outline) 44%,transparent);border-radius:26px 26px 26px 12px;
+ background:linear-gradient(145deg,var(--surface),var(--surface-low));
+ transition:transform .28s var(--motion-emphasized),border-color .2s,background .2s,box-shadow .2s;box-shadow:0 9px 28px #00000012
+}
+.link-card:after{content:"↗";position:absolute;right:21px;top:17px;font-size:19px;color:var(--muted);transition:transform .2s,color .2s}
+a.link-card:hover{transform:translateY(-5px);border-color:var(--accent-2);box-shadow:var(--shadow)}
+a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
+.link-icon{height:48px;width:48px;border-radius:17px 17px 17px 7px;display:grid;place-items:center;background:var(--surface-highest);font-size:22px;margin-bottom:20px;color:var(--accent)}
+.link-card h3{font-size:16px;letter-spacing:-.025em;margin:0 0 7px;font-weight:850}
+.link-card p{font-size:12px;line-height:1.7;margin:0;color:var(--muted)}
+.link-meta{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:18px;font-size:10px;color:var(--accent);font-weight:850;letter-spacing:.055em;text-transform:uppercase}
+.link-meta .mini-dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2)}
+.link-card.music{background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--pink) 16%,transparent),transparent 48%),linear-gradient(145deg,var(--surface),var(--surface-low))}
+.link-card.discord{background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,#8f9fff 15%,transparent),transparent 48%),linear-gradient(145deg,var(--surface),var(--surface-low))}
+.link-card.github{background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent-2) 18%,transparent),transparent 48%),linear-gradient(145deg,var(--surface),var(--surface-low))}
+.bottom-grid{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:16px}
+.learning-card,.note-card{padding:28px;border-radius:28px 28px 28px 14px}
+.learning-list{display:grid;gap:13px;margin-top:17px}
+.learning-item{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-soft);line-height:1.55}
+.checkmark{height:32px;width:32px;border:1px solid var(--outline-soft);border-radius:12px 12px 12px 5px;background:var(--surface-high);display:grid;place-items:center;color:var(--accent);flex:0 0 32px}
+.note-card{background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--pink) 16%,transparent),transparent 55%),linear-gradient(145deg,var(--surface-high),var(--surface-low))}
+.quote-mark{font-size:42px;line-height:.85;color:var(--pink);font-weight:850}
+.note-card blockquote{margin:13px 0 16px;font-size:clamp(20px,2.2vw,26px);line-height:1.45;font-weight:800;letter-spacing:-.04em}
+.note-card p{color:var(--muted);font-size:12px;margin:0}
+.signoff{
+ margin:32px 0 26px;border:1px solid color-mix(in srgb,var(--accent-2) 35%,var(--outline-soft));
+ border-radius:28px 28px 28px 12px;padding:25px 29px;
+ background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent-2) 15%,transparent),transparent 52%),linear-gradient(110deg,var(--surface-high),var(--surface-low));
+ display:flex;align-items:center;justify-content:space-between;gap:18px
+}
+.signoff h2{font-size:20px;letter-spacing:-.04em;margin:0 0 6px;font-weight:850}
+.signoff p{font-size:13px;color:var(--muted);margin:0}
+.footer{padding:12px 0 31px;text-align:center;font-size:11px;color:var(--muted)}
+.footer-links{display:flex;justify-content:center;gap:9px;margin-bottom:14px;flex-wrap:wrap}
+.footer-links a{padding:7px 11px;border-radius:999px;transition:background .2s,color .2s}
+.footer-links a:hover{background:var(--surface-high);color:var(--accent)}
+.footer .spark{color:var(--pink)}
+.toast{
+ position:fixed;bottom:22px;left:50%;z-index:100;transform:translate(-50%,18px);opacity:0;pointer-events:none;
+ background:var(--surface-highest);border:1px solid var(--outline);color:var(--ink);font-size:12px;font-weight:800;
+ border-radius:999px;padding:12px 17px;box-shadow:var(--shadow);transition:opacity .22s,transform .22s;
+ max-width:calc(100% - 26px);text-align:center
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-nav{display:none}
+.site-editor{background:var(--surface);color:var(--ink);border-color:var(--outline-soft);box-shadow:0 28px 90px #0009}
+.site-editor .editor-btn,.site-editor .editor-close{background:var(--surface-high);color:var(--ink);border-color:var(--outline-soft)}
+.site-editor .editor-btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.site-editor .editor-selection,.site-editor .editor-field input,.site-editor .editor-field textarea{background:var(--surface-low);color:var(--ink);border-color:var(--outline-soft)}
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr);padding-top:30px}.hero-main{min-height:350px}.profile-card{padding:24px}
+ .about-grid,.bottom-grid{grid-template-columns:minmax(0,1fr)}.links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .link-card:last-child{grid-column:auto}
+}
+@media(max-width:640px){
+ html{scroll-padding-top:82px}body{font-size:14px;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .wrap,main.wrap,.topbar-inner{width:calc(100% - 28px)}.topbar-inner{min-height:68px;gap:10px}
+ .brandmark{width:39px;height:39px;flex-basis:39px;border-radius:15px 15px 15px 7px;font-size:20px}
+ .brandtext{font-size:16px}.brandtext small{font-size:9px}.nav{display:none}
+ .theme-button{min-width:44px;width:44px;height:44px;padding:0;gap:0}.theme-button span:first-child{font-size:19px}
+ .theme-button #themeLabel{display:none}
+ .hero{padding:22px 0 30px;gap:13px}.hero-main{min-height:0;padding:29px 24px 27px;border-radius:29px 29px 29px 13px}
+ .hero-main:after{right:9%;top:13%;font-size:28px}
+ .eyebrow{font-size:9px;letter-spacing:.105em;max-width:90%;line-height:1.6}
+ .hero h1{font-size:clamp(43px,12vw,61px);line-height:1.02;letter-spacing:-.07em;margin:23px 0 14px}
+ .hero-copy{font-size:15px;line-height:1.7;max-width:31ch}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:25px}.hero-actions .btn{width:100%;min-height:49px}
+ .profile-card{padding:22px;border-radius:25px 25px 25px 12px;gap:17px}
+ .profile-top{gap:13px}.avatar-wrap,.avatar{width:70px;height:70px}.avatar-wrap{flex-basis:70px}
+ .avatar{border-radius:22px 22px 22px 9px}.profile-name{font-size:21px}.profile-handle{font-size:11px}
+ .profile-status{font-size:9px;margin-top:8px}.fact{font-size:12px}
+ section{padding:20px 0;scroll-margin-top:82px}.section-head{margin-bottom:15px}
+ .section-head h2{font-size:25px}.section-head p{font-size:12px}
+ .content-card,.learning-card,.note-card{padding:21px;border-radius:24px 24px 24px 11px}
+ .card-title{font-size:16px}.about-copy{font-size:13px;line-height:1.8}
+ .interests{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .interest{padding:9px;gap:8px;border-radius:15px 15px 15px 8px}
+ .interest-icon{width:34px;height:34px;flex-basis:34px;font-size:15px}.interest strong{font-size:10px}
+ .links-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .link-card,.link-card:last-child{grid-column:auto;min-height:172px;padding:19px;border-radius:22px 22px 22px 10px}
+ .link-icon{width:42px;height:42px;margin-bottom:14px}.bottom-grid{gap:10px}
+ .learning-item{font-size:12px;align-items:flex-start}
+ .signoff{margin:24px 0 18px;padding:21px;border-radius:24px 24px 24px 10px;align-items:flex-start;flex-direction:column}
+ .signoff h2{font-size:18px}.footer{padding-bottom:24px;font-size:10px}.footer-links{gap:4px}.footer-links a{padding:7px 9px}
+ .mobile-nav{
+  display:flex;position:fixed;left:12px;right:12px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:60;
+  min-height:65px;align-items:center;justify-content:space-around;gap:4px;padding:6px 8px;
+  border:1px solid color-mix(in srgb,var(--outline) 42%,transparent);border-radius:23px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 12px 38px #0003
+ }
+ .mobile-nav a{
+  min-width:58px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  border-radius:16px;color:var(--muted);font-size:19px;transition:background .2s,color .2s
+ }
+ .mobile-nav a small{font-size:9px;font-weight:750;letter-spacing:.02em}
+ .mobile-nav a:hover,.mobile-nav a:focus-visible{background:var(--surface-high);color:var(--accent)}
+ .toast{bottom:calc(88px + env(safe-area-inset-bottom));font-size:11px}
+ .site-editor{top:10px;right:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+}
+@media(max-width:360px){
+ .wrap,main.wrap,.topbar-inner{width:calc(100% - 22px)}.hero-main{padding:25px 19px}
+ .hero h1{font-size:42px}.interests{grid-template-columns:1fr}.interest{padding:10px}
+ .fact{align-items:flex-start}.fact-value{max-width:58%}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}
+}
+\n</style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..900&display=swap" rel="stylesheet">\n</head>
 <body class="">
 
-<main class="wrap" id="home">
+
+<header class="topbar" aria-label="Site header">
+  <div class="topbar-inner wrap">
+    <a class="brand" href="#home" aria-label="Lesbunny home">
+      <span class="brandmark" aria-hidden="true">୨୧</span>
+      <span class="brandtext">lesbunny<small>Kira's little corner</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#links">Find me</a><a href="#learning">Learning</a>
+    </nav>
+    <button class="theme-button" id="themeToggle" type="button" aria-label="Switch to light theme">
+      <span id="themeIcon" aria-hidden="true">☼</span><span id="themeLabel">Light mode</span>
+    </button>
+  </div>
+</header>\n<main class="wrap" id="home">
   <section class="hero" aria-label="Welcome"><div class="surface hero-main"><div><div class="eyebrow"><span class="statusdot"></span> Wild LESBUNNY appeared ♡</div><h1 class="">hi, i'm <span class="gradient">Kira</span>.ᐟ</h1><p class="hero-copy">One of the tiny projects I'm learning to make ♡</p></div><div class="hero-actions"><a class="btn btn-primary" href="#links">Find my links <span>↘</span></a><a class="btn btn-secondary" href="#about">A little about me <span>♡</span></a></div></div>
   <aside class="surface profile-card" aria-label="Profile"><div class="profile-top"><div class="avatar-wrap"><img id="profileAvatar" class="avatar" src="https://github.com/lesbunny.png?size=320" alt="Kira's GitHub profile picture" loading="eager" referrerpolicy="no-referrer"><div class="avatar avatar-fallback" id="avatarFallback" hidden="" aria-label="Bunny avatar fallback">୨୧</div><span class="avatar-spark">✦</span></div><div><div class="profile-name">Kira</div><div class="profile-handle">@lesbunny · she/her · <a href="https://ja.wikipedia.org/wiki/%E6%9C%88%E3%81%AE%E5%85%8E" target="_blank" rel="noopener noreferrer" title="Read about the Moon rabbit on Japanese Wikipedia">月の兎</a></div><div class="profile-status"><span></span> probably daydreaming</div></div></div><div class="rule"></div><div><div class="mini-label">little profile card</div><div class="fact-list"><div class="fact"><span class="fact-label"><span class="fact-icon">♡</span> relationship</span><span class="fact-value">engaged to Marie</span></div><div class="fact"><span class="fact-label"><span class="fact-icon">♫</span> music</span><span class="fact-value">other friends</span></div><div class="fact"><span class="fact-label"><span class="fact-icon">⌘</span> learning</span><span class="fact-value">building apps</span></div></div></div><div class="rule"></div><div class="time-row"><span>YOU'RE RIGHT ON TIME</span><strong id="clock">05:32 AM</strong></div></aside></section>
   <section id="about" class=""><div class="section-head"><div><div class="kicker">01 / about me</div><h2>the girl behind the bunny ears</h2><p>A few details about me and my little world.</p></div></div><div class="about-grid"><article class="surface content-card"><h3 class="card-title"><span class="iconbox">♡</span> ୨୧ coquette lesbunny .ᐟ</h3><p class="about-copy">Hiya, I'm Kira! I'm trying to learn to make apps because it's like so many apps even the simplest stuff either have tons of ads or need subscriptions, and I don't really have money for that. Most of my projects are private, but I plan on publishing some maybe soon. 𐙚</p><div class="pill-row"><span class="pill">she/her</span><span class="pill">beginner programmer</span></div></article><article class="surface content-card"><h3 class="card-title"><span class="iconbox">✧</span> my favorite things</h3><div class="interests" id="favorites"><div class="interest"><span class="interest-icon">⊹ ࣪ ˖<br></span><span><strong>My Little Pony</strong></span></div><div class="interest"><span class="interest-icon">𖥂<br></span><span class=""><strong>Murder Drones</strong></span></div><div class="interest"><span class="interest-icon">☏<br></span><span class=""><strong>FNAF</strong></span></div><div class="interest"><span class="interest-icon">𖹭<br></span><span class=""><strong>Plushies</strong></span></div><div class="interest"><span class="interest-icon">♫<br></span><span class=""><strong>Music</strong></span></div><div class="interest"><span class="interest-icon">⏾<br></span><span class=""><strong class=""><div>&nbsp;Animals &amp; material you</div></strong></span></div></div></article></div></section>
@@ -80,7 +373,13 @@
   <section id="learning" class=""><div class="section-head"><div><div class="kicker">03 / little by little</div><h2>currently learning</h2><p>Every tiny bit of progress counts.</p></div></div><div class="bottom-grid"><article class="surface learning-card"><h3 class="card-title"><span class="iconbox">⌘</span> the learning corner</h3><div class="learning-list"><div class="learning-item"><span class="checkmark">✦</span><span><strong>Programming</strong> — learning to make apps + other software</span></div><div class="learning-item"><span class="checkmark">✦</span><span><strong>Science!</strong> — I kinda gave up on this tho</span></div><div class="learning-item"><span class="checkmark">✦</span><span><strong>English</strong> — like everyone else</span></div></div><div class="pill-row"></div></article><article class="surface note-card"><div class="quote-mark">“</div><blockquote class=""><div>Everybunny needs somebunny sometimes, Theres nobunny just like you&nbsp;</div></blockquote><p class="">— dont call me cringe it sounds cute ♡</p></article></div></section>
   <div class="signoff"><div><div class="kicker">୨୧ thanks for visiting</div><h2 class="" style="background: none; outline: none; border: none;">if you have any other questions ask on discord</h2><p class="">Have a lovely day, take care of yourself 𐙚</p></div></div>
   <footer class="footer"><div class="footer-links"><a href="#home">back to top ↑</a><a href="#about">about</a><a href="#links">links</a><a href="https://github.com/lesbunny" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><div><span class="spark">✧</span> made with love by Kira × CodeRabbit <span class="spark">୨୧</span></div><div style="margin-top:5px">A personal page · <span id="year" class="secret-year" role="button" tabindex="0" aria-label="Footer year" title="">2026</span></div></footer>
-</main><div class="toast" id="toast" role="status" aria-live="polite">Secret editor unlocked ♡</div>
+</main>
+<nav class="mobile-nav" aria-label="Quick navigation">
+  <a href="#home"><span aria-hidden="true">⌂</span><small>Home</small></a>
+  <a href="#about"><span aria-hidden="true">♡</span><small>About</small></a>
+  <a href="#links"><span aria-hidden="true">↗</span><small>Links</small></a>
+  <a href="#learning"><span aria-hidden="true">✧</span><small>Learning</small></a>
+</nav>\n<div class="toast" id="toast" role="status" aria-live="polite">Secret editor unlocked ♡</div>
 
 <div id="siteEditor" class="site-editor" role="dialog" aria-modal="false" aria-labelledby="editorTitle" aria-hidden="true" hidden="">
   <div class="editor-top"><div><div class="editor-title" id="editorTitle">✦ Kira's tiny site editor</div><p class="editor-desc">Click a thing on the page to select it. Edit, add, or remove pieces.</p></div><button id="editorClose" class="editor-close" type="button" aria-label="Close editor">×</button></div>
@@ -118,21 +417,21 @@
   <p class="editor-footnote"><b>Save draft</b> keeps changes in this browser. <b>Publish</b> commits the current page directly to this repository. <b>Export HTML</b> is the manual backup option.</p>
 </div>
 <script id="editorDraftRestore">
-(()=>{try{const draft=localStorage.getItem('lesbunny-page-draft-v10');if(draft){const main=document.querySelector('main.wrap');if(main)main.innerHTML=draft}}catch(e){}})();
+(()=>{try{const draft=localStorage.getItem('lesbunny-page-draft-v11');if(draft){const main=document.querySelector('main.wrap');if(main)main.innerHTML=draft}}catch(e){}})();
 </script>
 
 <script>
 (()=>{
  const html=document.documentElement, toggle=document.getElementById('themeToggle'), themeLabel=document.getElementById('themeLabel'), themeIcon=document.getElementById('themeIcon'), toast=document.getElementById('toast');
  let savedTheme=null; try{savedTheme=localStorage.getItem('lesbunny-theme')}catch(e){} if(savedTheme==='light'||savedTheme==='dark')html.dataset.theme=savedTheme;
- function updateThemeButton(){const light=html.dataset.theme==='light';themeLabel.textContent=light?'Dark mode':'Light mode';themeIcon.textContent=light?'☾':'☼';document.querySelector('meta[name="theme-color"]').content=light?'#f7f1ff':'#17111f'}
+ function updateThemeButton(){const light=html.dataset.theme==='light';themeLabel.textContent=light?'Dark mode':'Light mode';themeIcon.textContent=light?'☾':'☼';toggle.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');document.querySelector('meta[name="theme-color"]').content=light?'#f7f3fb':'#100e16'}
  toggle.addEventListener('click',()=>{html.dataset.theme=html.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('lesbunny-theme',html.dataset.theme)}catch(e){}updateThemeButton()});updateThemeButton();
  function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),2400)}
  const avatar=document.getElementById('profileAvatar'),fallback=document.getElementById('avatarFallback');avatar.addEventListener('error',()=>{avatar.hidden=true;fallback.hidden=false});
  function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});document.getElementById('year').textContent=now.getFullYear()}updateClock();setInterval(updateClock,30000);
 
  // Hidden 5-click footer editor, with nested-child editing and direct GitHub publishing.
- const DRAFT_KEY='lesbunny-page-draft-v10', main=document.querySelector('main.wrap'), editor=document.getElementById('siteEditor');
+ const DRAFT_KEY='lesbunny-page-draft-v11', main=document.querySelector('main.wrap'), editor=document.getElementById('siteEditor');
  const yearTrigger=document.getElementById('year'), editorSelection=document.getElementById('editorSelection'), editorStatus=document.getElementById('editorStatus');
  const editTextButton=document.getElementById('editorEditText'), parentButton=document.getElementById('editorParent'), deleteButton=document.getElementById('editorDelete');
  const linkFields=document.getElementById('editorLinkFields'), imageFields=document.getElementById('editorImageFields'), hrefInput=document.getElementById('editorHref'), imageSrcInput=document.getElementById('editorImageSrc'), altInput=document.getElementById('editorAlt'), imageFile=document.getElementById('editorFile');
