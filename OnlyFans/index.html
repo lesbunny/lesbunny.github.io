@@ -14,10 +14,15 @@
     .bow{font-size:30px;color:var(--pink)}
     h1{margin:17px 0 10px;font-size:clamp(30px,7vw,46px);letter-spacing:-.055em;line-height:1.12}
     p{margin:0;color:var(--muted);font-size:clamp(16px,3.5vw,19px);line-height:1.8}
+    .toast{position:fixed;left:50%;bottom:24px;z-index:10;width:min(calc(100% - 32px),560px);padding:14px 18px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--outline));border-radius:18px;background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--ink);box-shadow:0 12px 38px #05030acc;text-align:center;font-size:13px;line-height:1.55;opacity:0;transform:translate(-50%,14px);pointer-events:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:toast-in .28s ease-out forwards,toast-out .35s ease-in 4.4s forwards}
+    @keyframes toast-in{to{opacity:1;transform:translate(-50%,0)}}
+    @keyframes toast-out{to{opacity:0;transform:translate(-50%,8px)}}
+    @media(prefers-reduced-motion:reduce){.toast{animation:none;opacity:1;transform:translateX(-50%)}}
     a{display:inline-block;margin-top:30px;color:var(--accent);font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:4px}
   </style>
 </head>
 <body>
+  <div class="toast" role="status" aria-live="polite">it it didn't redirect to my OnlyFans that's because I don't have one yet or ur pc sucks either one weirdo ;3</div>
   <main>
     <div class="bow" aria-hidden="true">୨୧</div>
     <h1>This is my full-time job (trust)</h1>
