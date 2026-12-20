@@ -351,7 +351,7 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
     /* Random reflective glitter flecks; no decorative star characters or text gradient. */
     .onlyfans-glitter{position:relative;display:inline-block;color:var(--ink);-webkit-text-fill-color:currentColor;background:none;text-shadow:none;isolation:isolate}
     .onlyfans-glitter-text{position:relative;z-index:2}
-    .onlyfans-glitter-field{position:absolute;z-index:1;inset:-18px -24px;pointer-events:none;overflow:visible}
+    .onlyfans-glitter-field{position:absolute;z-index:1;inset:-10px -12px;pointer-events:none;overflow:visible}
     .onlyfans-glitter-speck{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:var(--glitter-color);box-shadow:0 0 3px 1px var(--glitter-color),0 0 8px 1px color-mix(in srgb,var(--glitter-color) 65%,transparent);opacity:.12;transform:translate(-50%,-50%) rotate(var(--angle,0deg)) scale(.6);animation:onlyfans-glitter-shimmer var(--duration) ease-in-out var(--delay) infinite}
     .onlyfans-glitter-speck.is-diamond{border-radius:1px}
     .onlyfans-glitter-speck.is-flare{width:2px;height:2px;box-shadow:0 0 4px 1px var(--glitter-color),0 0 10px 2px color-mix(in srgb,var(--glitter-color) 70%,transparent)}
@@ -644,7 +644,7 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
   for (let i = 0; i < count; i++) {
     // Scatter along an irregular oval following the word's silhouette, not a box.
     const angle = Math.random() * Math.PI * 2;
-    const radius = .82 + Math.random() * .34;
+    const radius = .72 + Math.random() * .26;
     const wobble = (Math.random() - .5) * .22;
     const x = 50 + Math.cos(angle + wobble) * 48 * radius;
     const y = 50 + Math.sin(angle + wobble) * 43 * radius;
