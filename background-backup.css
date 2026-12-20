@@ -1,0 +1,66 @@
+/*
+ * Background backup for lesbunny.github.io
+ * Saved from the active site styles on 2026-12-20.
+ *
+ * This preserves the page's dark base, lavender/pink ambient glow,
+ * and subtle dotted overlay. It is a backup only; it is not imported
+ * by index.html and does not change the live site.
+ */
+
+:root {
+  color-scheme: dark;
+  --bg: #100e16;
+  --accent: #d5c0ff;
+  --accent-2: #b69cf4;
+  --pink: #f5bfd8;
+  --ink: #f5eff8;
+  --motion-standard: cubic-bezier(.2, 0, 0, 1);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      ellipse at 8% 0%,
+      color-mix(in srgb, var(--accent-2) 16%, transparent),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 96% 34%,
+      color-mix(in srgb, var(--pink) 11%, transparent),
+      transparent 31%
+    ),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Roboto Flex", Roboto, ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  transition:
+    background-color .28s var(--motion-standard),
+    color .28s var(--motion-standard);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .12;
+  background-image:
+    radial-gradient(var(--accent) .65px, transparent .8px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, #000 0, transparent 78%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
