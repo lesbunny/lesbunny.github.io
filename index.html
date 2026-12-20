@@ -346,24 +346,6 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
     .profile-status-link:hover{color:var(--accent);background:var(--surface-highest);border-color:var(--accent-2)}
 
 
-  
-    /* The suspiciously shiny OnlyFans card. */
-    @property --onlyfans-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
-    .link-card.onlyfans{
-      border:1.5px solid transparent;
-      background:linear-gradient(145deg,var(--surface),var(--surface-low)) padding-box,
-        conic-gradient(from var(--onlyfans-angle),var(--outline-soft),var(--accent-2),var(--pink),var(--accent),var(--outline-soft)) border-box;
-      animation:onlyfans-card-border 5s linear infinite,onlyfans-card-glow 2.8s ease-in-out infinite;
-      box-shadow:0 0 12px color-mix(in srgb,var(--accent-2) 20%,transparent),0 12px 36px #00000012;
-    }
-    .link-card.onlyfans .link-icon{background:color-mix(in srgb,var(--accent-2) 22%,var(--surface-highest));color:var(--pink);text-shadow:0 0 12px var(--accent-2)}
-    .link-card.onlyfans:after{color:var(--pink);text-shadow:0 0 12px var(--accent-2)}
-    @keyframes onlyfans-card-border{to{--onlyfans-angle:360deg}}
-    @keyframes onlyfans-card-glow{
-      0%,100%{box-shadow:0 0 9px color-mix(in srgb,var(--accent-2) 18%,transparent),0 12px 36px #00000012}
-      50%{box-shadow:0 0 19px color-mix(in srgb,var(--accent-2) 42%,transparent),0 0 30px color-mix(in srgb,var(--pink) 20%,transparent),0 12px 36px #00000012}
-    }
-    @media(prefers-reduced-motion:reduce){.link-card.onlyfans{animation:none}}
 
   </style>
 
@@ -457,7 +439,7 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
       <p>More music (i dont use much)</p>
       <span class="link-meta"><span class="mini-dot"></span> spotify profile</span>
     </a>
-    <a class="link-card onlyfans" id="onlyfans-card" href="/OnlyFans/" aria-label="OnlyFans">
+    <a class="link-card" id="onlyfans-card" href="/OnlyFans/" aria-label="OnlyFans">
       <span class="link-icon" aria-hidden="true">♡</span>
       <h3>OnlyFans</h3>
       <p>I don't need to explain</p>
