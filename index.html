@@ -348,9 +348,13 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
 
 
   
-    /* A little animated glitter, clipped strictly to the OnlyFans lettering. */
-    .onlyfans-glitter{color:var(--accent);background-image:radial-gradient(circle at 8% 28%,#fff 0 1px,transparent 1.7px),radial-gradient(circle at 31% 72%,#f8eaff 0 1px,transparent 1.8px),radial-gradient(circle at 57% 18%,#fff 0 .9px,transparent 1.7px),radial-gradient(circle at 82% 62%,#fff 0 1px,transparent 1.8px),linear-gradient(105deg,var(--accent) 0%,#fff0ff 28%,var(--accent-2) 52%,#fff 72%,var(--accent) 100%);background-size:100% 100%,100% 100%,100% 100%,100% 100%,220% 100%;background-position:0 0,0 0,0 0,0 0,0% 50%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:onlyfans-glitter-shift 4.2s ease-in-out infinite alternate;text-shadow:0 0 13px color-mix(in srgb,var(--accent-2) 18%,transparent)}
-    @keyframes onlyfans-glitter-shift{from{background-position:0 0,0 0,0 0,0 0,0% 50%}to{background-position:0 0,0 0,0 0,0 0,100% 50%}}
+    /* Twinkling sparkles orbit the lettering; the text itself stays a solid color. */
+    .onlyfans-glitter{position:relative;display:inline-block;color:var(--ink);-webkit-text-fill-color:currentColor;background:none;text-shadow:none;isolation:isolate}
+    .onlyfans-glitter:before,.onlyfans-glitter:after{content:"✧";position:absolute;z-index:1;color:#f4dcff;-webkit-text-fill-color:#f4dcff;pointer-events:none;text-shadow:0 0 5px #f4dcff,0 0 11px color-mix(in srgb,var(--accent-2) 85%,transparent);animation:onlyfans-twinkle 1.8s ease-in-out infinite}
+    .onlyfans-glitter:before{font-size:13px;top:-10px;right:-11px;animation-delay:.15s}
+    .onlyfans-glitter:after{content:"✦";font-size:9px;bottom:-7px;left:-9px;animation-delay:.9s}
+    @keyframes onlyfans-twinkle{0%,100%{opacity:.25;transform:scale(.55) rotate(-18deg)}45%{opacity:1;transform:scale(1.15) rotate(18deg)}}
+    @media(prefers-reduced-motion:reduce){.onlyfans-glitter:before,.onlyfans-glitter:after{animation:none;opacity:.8}}
 </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
