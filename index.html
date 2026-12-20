@@ -341,6 +341,37 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
 .about-fact-copy small{color:var(--muted);font-size:9px;font-weight:750}
 .about-fact-copy strong{color:var(--ink);font-size:11px;font-weight:850;overflow-wrap:anywhere}
 .about-fact-wide{grid-column:1/-1}
+
+/* Gentle animated version of the saved lavender/pink background. */
+body {
+  background-size: 145% 145%, 145% 145%;
+  background-position: 0% 0%, 100% 0%;
+  animation: kira-ambient-drift 38s ease-in-out infinite alternate;
+}
+@keyframes kira-ambient-drift {
+  0%   { background-position: 0% 0%, 100% 0%; }
+  50%  { background-position: 16% 12%, 84% 16%; }
+  100% { background-position: 0% 0%, 100% 0%; }
+}
+body::before {
+  animation: kira-dot-drift 72s linear infinite;
+}
+@keyframes kira-dot-drift {
+  from { background-position: 0 0; }
+  to   { background-position: 28px 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body::before {
+    animation: none !important;
+  }
+  body {
+    background-position: 0% 0%, 100% 0%;
+  }
+  body::before {
+    background-position: 0 0;
+  }
+}
 </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
