@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://github.com/lesbunny.png?size=512">
   <title>Kira · lesbunny ♡</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='30' fill='%23d8bbff'/%3E%3Ctext x='50' y='67' font-size='62' text-anchor='middle' fill='%233a2850'%3E%E1%BE%A8%E1%B2%83%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/gif" href="/lopunny-favicon.gif?v=1">
   <style>
     :root{color-scheme:dark;--bg:#100d16;--bg2:#17111f;--surface:#1d1727;--surface-low:#191420;--surface-high:#292033;--surface-highest:#332742;--outline:#5b4b6d;--outline-soft:#43364f;--ink:#f4edff;--ink-soft:#d8cbe8;--muted:#b0a1c2;--accent:#d8bbff;--accent-2:#ba91ff;--on-accent:#332344;--pink:#f2c9e8;--mint:#c8f3df;--shadow:0 24px 75px #0402084f;--card-radius:30px;--small-radius:21px;--max:1080px}
 
@@ -591,5 +591,40 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
 })();
 </script>
 
+
+
+<script>
+(()=> {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const icon = document.querySelector('link[rel="icon"]');
+  if (!icon) return;
+  const dancer = new Image();
+  dancer.alt = '';
+  dancer.setAttribute('aria-hidden','true');
+  dancer.style.cssText = 'position:fixed;width:32px;height:32px;left:-64px;top:-64px;pointer-events:none';
+  dancer.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 24;
+    canvas.height = 24;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    let previous = '';
+    const drawFrame = () => {
+      context.clearRect(0,0,24,24);
+      context.drawImage(dancer,0,0,24,24);
+      const frame = canvas.toDataURL('image/png');
+      if (frame !== previous) {
+        icon.type = 'image/png';
+        icon.href = frame;
+        previous = frame;
+      }
+    };
+    drawFrame();
+    window.setInterval(drawFrame,70);
+  };
+  dancer.src = '/lopunny-favicon.gif?v=1';
+  document.body.appendChild(dancer);
+})();
+</script>
 
 </body></html>
