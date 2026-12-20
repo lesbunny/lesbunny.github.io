@@ -351,7 +351,7 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
     /* Random reflective glitter flecks; no decorative star characters or text gradient. */
     .onlyfans-glitter{position:relative;display:inline-block;color:var(--ink);-webkit-text-fill-color:currentColor;background:none;text-shadow:none;isolation:isolate}
     .onlyfans-glitter-text{position:relative;z-index:2}
-    .onlyfans-glitter-field{position:absolute;z-index:1;inset:-13px -17px;pointer-events:none;overflow:visible}
+    .onlyfans-glitter-field{position:absolute;z-index:1;inset:-18px -24px;pointer-events:none;overflow:visible}
     .onlyfans-glitter-speck{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:var(--glitter-color);box-shadow:0 0 3px 1px var(--glitter-color),0 0 8px 1px color-mix(in srgb,var(--glitter-color) 65%,transparent);opacity:.12;transform:translate(-50%,-50%) rotate(var(--angle,0deg)) scale(.6);animation:onlyfans-glitter-shimmer var(--duration) ease-in-out var(--delay) infinite}
     .onlyfans-glitter-speck.is-diamond{border-radius:1px}
     .onlyfans-glitter-speck.is-flare{width:2px;height:2px;box-shadow:0 0 4px 1px var(--glitter-color),0 0 10px 2px color-mix(in srgb,var(--glitter-color) 70%,transparent)}
@@ -642,20 +642,19 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
   const count = 34;
 
   for (let i = 0; i < count; i++) {
-    let x = 0, y = 0;
-    for (let attempt = 0; attempt < 40; attempt++) {
-      x = 4 + Math.random() * 92;
-      y = 4 + Math.random() * 92;
-      // Keep the middle clear so the flecks sit around the letters, not over them.
-      if (!(x > 11 && x < 89 && y > 24 && y < 76)) break;
-    }
+    // Scatter along an irregular oval following the word's silhouette, not a box.
+    const angle = Math.random() * Math.PI * 2;
+    const radius = .82 + Math.random() * .34;
+    const wobble = (Math.random() - .5) * .22;
+    const x = 50 + Math.cos(angle + wobble) * 48 * radius;
+    const y = 50 + Math.sin(angle + wobble) * 43 * radius;
 
     const speck = document.createElement('i');
     const kind = Math.random();
     speck.className = 'onlyfans-glitter-speck' +
       (kind > .88 ? ' is-flare' : kind > .66 ? ' is-diamond' : '');
-    speck.style.setProperty('--x', x.toFixed(2) + '%');
-    speck.style.setProperty('--y', y.toFixed(2) + '%');
+    speck.style.setProperty('--x', Math.max(1, Math.min(99, x)).toFixed(2) + '%');
+    speck.style.setProperty('--y', Math.max(1, Math.min(99, y)).toFixed(2) + '%');
     speck.style.setProperty('--size', (kind > .88 ? 2 : .8 + Math.random() * 1.5).toFixed(2) + 'px');
     speck.style.setProperty('--glitter-color', colors[Math.floor(Math.random() * colors.length)]);
     speck.style.setProperty('--brightness', (.48 + Math.random() * .52).toFixed(2));
