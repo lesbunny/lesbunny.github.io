@@ -534,7 +534,32 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
   <p class="editor-footnote"><b>Save draft</b> keeps changes in this browser. <b>Publish</b> commits the current page directly to this repository. <b>Export HTML</b> is the manual backup option.</p>
 </div>
 <script id="editorDraftRestore">
-(()=>{try{const draft=localStorage.getItem('lesbunny-page-draft-v11');if(draft){const main=document.querySelector('main.wrap');if(main)main.innerHTML=draft}}catch(e){}})();
+(()=>{try{
+ const previousKey='lesbunny-page-draft-v11',currentKey='lesbunny-page-draft-v12';
+ let draft=localStorage.getItem(currentKey);
+ if(!draft){
+  const previous=localStorage.getItem(previousKey);
+  if(previous){
+   let migrated=previous;
+   migrated=migrated.replace(/<p class="hero-copy">[\s\S]*?<\/p>/,'<p class="hero-copy">this site is basically my links and the stuff i'm into.</p>');
+   migrated=migrated.replace(/<div class="profile-handle">[\s\S]*?<\/div>/,'<div class="profile-handle">@lesbunny · she/her</div>');
+   migrated=migrated.replace(/<div class="profile-status">[\s\S]*?<\/div>/,'<div class="profile-status"><span></span> daydreaming</div>');
+   migrated=migrated.replace(/<div class="profile-tagline">[\s\S]*?<\/div>/g,'');
+   migrated=migrated.replace(/(<div class="time-row">[\s\S]*?<\/div>)/,'$1\n    <div class="profile-tagline">im mysterious, pretty smol and kinda cool gurl | I try at least (˶ᵔ ᵕ ᵔ˶)</div>');
+   const aboutStart=migrated.indexOf('<section id="about">');
+   const aboutEnd=migrated.indexOf('</section>',aboutStart);
+   if(aboutStart>=0&&aboutEnd>aboutStart){
+    const before=migrated.slice(0,aboutStart),section=migrated.slice(aboutStart,aboutEnd),after=migrated.slice(aboutEnd);
+    migrated=before+section.replace(/<p class="about-copy">[\s\S]*?<\/p>/,'<p class="about-copy">Hiya, I\'m Kira! I\'m learning to make apps, kinda..? Most of my projects are private right now, but I\'ll share some here when I can. 𐙚</p>')+after;
+   }
+   migrated=migrated.replace(/<article class="link-card discord" aria-label="Discord contact">[\s\S]*?<\/article>/, '<a class="link-card spotify" href="https://open.spotify.com/user/31cbv2kox7fqwilzl56tobzrtwc4?utm_source=native-share-menu&amp;sci=spotify%3Acard-config%3A6Ugxf79VeJuGEvxtQvujun" target="_blank" rel="noopener noreferrer" aria-label="Spotify profile"><span class="link-icon" aria-hidden="true">♫</span><h3>Spotify</h3><p>More music (i dont use much)</p><span class="link-meta"><span class="mini-dot"></span> spotify profile</span></a>');
+   migrated=migrated.replace(/<article class="surface note-card">[\s\S]*?<\/article>/, '<article class="surface note-card drawing-pad" aria-label="Drawing space"><canvas id="guestDrawingCanvas" class="drawing-canvas" aria-label="Drawing area. Draw with a mouse, finger, or stylus."></canvas><div class="drawing-toolbar"><span class="drawing-title"><span aria-hidden="true">✧</span> little doodle space</span><div class="drawing-actions"><button id="drawingSave" class="drawing-button" type="button">save</button><button id="drawingClear" class="drawing-button" type="button">clear</button></div></div><span class="drawing-hint" id="drawingHint" aria-hidden="true">draw something ♡</span></article>');
+   try{localStorage.setItem(currentKey,migrated)}catch(saveError){}
+   draft=migrated;
+  }
+ }
+ if(draft){const main=document.querySelector('main.wrap');if(main)main.innerHTML=draft}
+}catch(e){}})();
 </script>
 
 <script>
@@ -650,7 +675,7 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
 
 
  // Hidden 5-click footer editor, with nested-child editing and direct GitHub publishing.
- const DRAFT_KEY='lesbunny-page-draft-v11', main=document.querySelector('main.wrap'), editor=document.getElementById('siteEditor');
+ const DRAFT_KEY='lesbunny-page-draft-v12', main=document.querySelector('main.wrap'), editor=document.getElementById('siteEditor');
  const yearTrigger=document.getElementById('year'), editorSelection=document.getElementById('editorSelection'), editorStatus=document.getElementById('editorStatus');
  const editTextButton=document.getElementById('editorEditText'), parentButton=document.getElementById('editorParent'), deleteButton=document.getElementById('editorDelete');
  const linkFields=document.getElementById('editorLinkFields'), imageFields=document.getElementById('editorImageFields'), hrefInput=document.getElementById('editorHref'), imageSrcInput=document.getElementById('editorImageSrc'), altInput=document.getElementById('editorAlt'), imageFile=document.getElementById('editorFile');
