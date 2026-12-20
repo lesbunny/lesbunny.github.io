@@ -332,7 +332,16 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
     .drawing-pad.has-drawing .drawing-hint{opacity:0}
     @media(max-width:640px){.drawing-pad{min-height:210px}.drawing-toolbar{top:11px;left:11px;right:11px}.drawing-title{font-size:9px;padding:7px 9px}.drawing-button{padding:7px 10px}}
 
-  </style>
+  
+/* Compact personal favorites inside the About card. */
+.about-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:17px}
+.about-fact{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 10px;border:1px solid var(--outline-soft);border-radius:15px;background:color-mix(in srgb,var(--surface-high) 62%,transparent)}
+.about-fact-icon{width:33px;height:33px;flex:0 0 33px;display:grid;place-items:center;border-radius:11px;background:var(--surface-highest);font-size:16px}
+.about-fact-copy{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.about-fact-copy small{color:var(--muted);font-size:9px;font-weight:750}
+.about-fact-copy strong{color:var(--ink);font-size:11px;font-weight:850;overflow-wrap:anywhere}
+.about-fact-wide{grid-column:1/-1}
+</style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -386,8 +395,15 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
   <div class="about-grid">
     <article class="surface content-card">
       <h3 class="card-title"><span class="iconbox">♡</span> Basicallyyyy</h3>
-      <p class="about-copy">I'm Kira! I'm learning to make apps, kinda..? Most of my projects are private right now, but I'll share some here when I can. 𐙚</p>
+      <p class="about-copy">I'm Kira! I'm learning to make apps, kinda..? I have ADHD, so projects might take a while to actually get finished — no promises on release dates 😭 I also experience age regression. 𐙚</p>
       <div class="pill-row"><span class="pill">she/her</span><span class="pill">still learning</span></div>
+      <div class="about-facts" aria-label="A few of my favorites">
+        <div class="about-fact"><span class="about-fact-icon" aria-hidden="true">🍝</span><span class="about-fact-copy"><small>Favorite food</small><strong>Spaghetti</strong></span></div>
+        <div class="about-fact"><span class="about-fact-icon" aria-hidden="true">💜</span><span class="about-fact-copy"><small>Favorite color</small><strong>Lavender</strong></span></div>
+        <div class="about-fact"><span class="about-fact-icon" aria-hidden="true">🪐</span><span class="about-fact-copy"><small>Favorite planet</small><strong>GJ 504b</strong></span></div>
+        <div class="about-fact"><span class="about-fact-icon" aria-hidden="true">🐰</span><span class="about-fact-copy"><small>Favorite animal</small><strong>Lopunny</strong></span></div>
+        <div class="about-fact about-fact-wide"><span class="about-fact-icon" aria-hidden="true">☕</span><span class="about-fact-copy"><small>Favorite drink</small><strong>Coffee (even though I'm lactose intolerant 😭)</strong></span></div>
+      </div>
     </article>
     <article class="surface content-card">
       <h3 class="card-title"><span class="iconbox">✧</span> Stuff I'm into</h3>
