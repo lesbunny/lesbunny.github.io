@@ -346,10 +346,9 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
     .profile-status-link:hover{color:var(--accent);background:var(--surface-highest);border-color:var(--accent-2)}
     #onlyfansLink{animation:onlyfans-shine 2.4s ease-in-out infinite;text-decoration-thickness:1.5px!important}
     #onlyfansLink{position:relative;display:inline-block}
-    #onlyfansLink::before,#onlyfansLink::after{content:"✧";position:absolute;pointer-events:none;color:var(--pink);font-size:11px;opacity:0;text-shadow:0 0 7px var(--accent),0 0 13px var(--pink);animation:onlyfans-sparkle 1.8s ease-in-out infinite}
-    #onlyfansLink::before{top:-9px;left:-10px;animation-delay:0s}
-    #onlyfansLink::after{right:-11px;bottom:-7px;font-size:9px;animation-delay:.9s}
-    @keyframes onlyfans-sparkle{0%,100%{opacity:0;transform:scale(.45) rotate(-25deg)}45%,60%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+    .onlyfans-glitter{position:absolute;inset:-13px -16px;pointer-events:none;overflow:visible;z-index:2}
+    .onlyfans-glitter-particle{position:absolute;display:block;line-height:1;pointer-events:none;will-change:transform,opacity;text-shadow:0 0 4px currentColor,0 0 9px currentColor;animation:onlyfans-glitter-pop var(--sparkle-duration,1s) ease-out forwards}
+    @keyframes onlyfans-glitter-pop{0%{opacity:0;transform:translateY(3px) scale(.2) rotate(-25deg)}22%{opacity:1;transform:translateY(0) scale(1.15) rotate(20deg)}58%{opacity:.85;transform:scale(.85) rotate(65deg)}100%{opacity:0;transform:translateY(-5px) scale(.12) rotate(115deg)}}
     @keyframes onlyfans-shine{0%,100%{text-shadow:0 0 3px color-mix(in srgb,var(--accent) 25%,transparent),0 0 8px color-mix(in srgb,var(--accent-2) 18%,transparent)}50%{text-shadow:0 0 7px var(--accent),0 0 17px color-mix(in srgb,var(--accent-2) 72%,transparent),0 0 27px color-mix(in srgb,var(--pink) 38%,transparent)}}
     @media(prefers-reduced-motion:reduce){#onlyfansLink{animation:none;text-shadow:0 0 8px color-mix(in srgb,var(--accent) 55%,transparent)}}
 
@@ -657,4 +656,31 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
 
 
 
+<script>
+(()=> {
+  const link=document.getElementById('onlyfansLink');
+  if(!link||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const layer=document.createElement('span');
+  layer.className='onlyfans-glitter';
+  layer.setAttribute('aria-hidden','true');
+  link.appendChild(layer);
+  const glyphs=['✦','✧','⋆','·','✴'];
+  const colors=['var(--accent)','var(--pink)','var(--accent-2)'];
+  function sparkle(){
+    if(!link.isConnected)return;
+    const particle=document.createElement('span');
+    particle.className='onlyfans-glitter-particle';
+    particle.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+    particle.style.left=(Math.random()*100)+'%';
+    particle.style.top=(Math.random()*100)+'%';
+    particle.style.color=colors[Math.floor(Math.random()*colors.length)];
+    particle.style.fontSize=(5+Math.random()*8)+'px';
+    particle.style.setProperty('--sparkle-duration',(750+Math.random()*650)+'ms');
+    layer.appendChild(particle);
+    particle.addEventListener('animationend',()=>particle.remove(),{once:true});
+    window.setTimeout(sparkle,150+Math.random()*300);
+  }
+  sparkle();
+})();
+</script>
 </body></html>
