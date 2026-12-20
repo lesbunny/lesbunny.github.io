@@ -351,7 +351,7 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
     /* Random reflective glitter flecks; no decorative star characters or text gradient. */
     .onlyfans-glitter{position:relative;display:inline-block;color:var(--ink);-webkit-text-fill-color:currentColor;background:none;text-shadow:none;isolation:isolate}
     .onlyfans-glitter-text{position:relative;z-index:2}
-    .onlyfans-glitter-field{position:absolute;z-index:1;inset:-10px -12px;pointer-events:none;overflow:visible}
+    .onlyfans-glitter-field{position:absolute;z-index:1;inset:-10px;pointer-events:none;overflow:visible}
     .onlyfans-glitter-speck{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:var(--glitter-color);box-shadow:0 0 3px 1px var(--glitter-color),0 0 8px 1px color-mix(in srgb,var(--glitter-color) 65%,transparent);opacity:.12;transform:translate(-50%,-50%) rotate(var(--angle,0deg)) scale(.6);animation:onlyfans-glitter-shimmer var(--duration) ease-in-out var(--delay) infinite}
     .onlyfans-glitter-speck.is-diamond{border-radius:1px}
     .onlyfans-glitter-speck.is-flare{width:2px;height:2px;box-shadow:0 0 4px 1px var(--glitter-color),0 0 10px 2px color-mix(in srgb,var(--glitter-color) 70%,transparent)}
@@ -632,39 +632,110 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
 <script>
 (()=> {
   const word = document.querySelector('.onlyfans-glitter');
-  if (!word) return;
-
-  const field = document.createElement('span');
-  field.className = 'onlyfans-glitter-field';
-  field.setAttribute('aria-hidden', 'true');
+  const text = word && word.querySelector('.onlyfans-glitter-text');
+  if (!word || !text) return;
 
   const colors = ['#fffaff', '#f4ddff', '#e9d4ff', '#ffdff3', '#d9c5ff'];
-  const count = 34;
+  const scale = 2;
+  const inset = 10;
+  const targetCount = 38;
 
-  for (let i = 0; i < count; i++) {
-    // Scatter along an irregular oval following the word's silhouette, not a box.
-    const angle = Math.random() * Math.PI * 2;
-    const radius = .72 + Math.random() * .26;
-    const wobble = (Math.random() - .5) * .22;
-    const x = 50 + Math.cos(angle + wobble) * 48 * radius;
-    const y = 50 + Math.sin(angle + wobble) * 43 * radius;
+  function addGlitter() {
+    const wordRect = word.getBoundingClientRect();
+    const textRect = text.getBoundingClientRect();
+    const style = getComputedStyle(text);
+    const label = text.textContent.trim();
+    if (!label || !wordRect.width || !textRect.width) return;
 
-    const speck = document.createElement('i');
-    const kind = Math.random();
-    speck.className = 'onlyfans-glitter-speck' +
-      (kind > .88 ? ' is-flare' : kind > .66 ? ' is-diamond' : '');
-    speck.style.setProperty('--x', Math.max(1, Math.min(99, x)).toFixed(2) + '%');
-    speck.style.setProperty('--y', Math.max(1, Math.min(99, y)).toFixed(2) + '%');
-    speck.style.setProperty('--size', (kind > .88 ? 2 : .8 + Math.random() * 1.5).toFixed(2) + 'px');
-    speck.style.setProperty('--glitter-color', colors[Math.floor(Math.random() * colors.length)]);
-    speck.style.setProperty('--brightness', (.48 + Math.random() * .52).toFixed(2));
-    speck.style.setProperty('--duration', (1.35 + Math.random() * 2.1).toFixed(2) + 's');
-    speck.style.setProperty('--delay', (-Math.random() * 3.2).toFixed(2) + 's');
-    speck.style.setProperty('--angle', Math.floor(Math.random() * 90) + 'deg');
-    field.appendChild(speck);
+    // Render the exact word into a tiny off-screen mask, then sample its real glyph edges.
+    const mask = document.createElement('canvas');
+    const context = mask.getContext('2d', { willReadFrequently: true });
+    if (!context) return;
+    context.font = style.font || (style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily);
+    if ('letterSpacing' in context) context.letterSpacing = style.letterSpacing;
+    const metrics = context.measureText(label);
+    const ascent = metrics.actualBoundingBoxAscent || parseFloat(style.fontSize) * .8;
+    const descent = metrics.actualBoundingBoxDescent || parseFloat(style.fontSize) * .2;
+    const pad = 4;
+    mask.width = Math.ceil((metrics.width + pad * 2) * scale);
+    mask.height = Math.ceil((ascent + descent + pad * 2) * scale);
+
+    context.scale(scale, scale);
+    context.font = style.font || (style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily);
+    if ('letterSpacing' in context) context.letterSpacing = style.letterSpacing;
+    context.textBaseline = 'alphabetic';
+    context.fillStyle = '#fff';
+    context.fillText(label, pad, pad + ascent);
+
+    const pixels = context.getImageData(0, 0, mask.width, mask.height).data;
+    const alphaAt = (x, y) => pixels[(y * mask.width + x) * 4 + 3] || 0;
+    const candidates = [];
+
+    // Each candidate is an empty pixel immediately outside a lit pixel in the letter mask.
+    for (let y = 1; y < mask.height - 1; y++) {
+      for (let x = 1; x < mask.width - 1; x++) {
+        if (alphaAt(x, y) < 100) continue;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            if (!dx && !dy) continue;
+            if (alphaAt(x + dx, y + dy) < 35) {
+              const length = Math.hypot(dx, dy);
+              candidates.push({
+                x: x + dx + .5,
+                y: y + dy + .5,
+                nx: dx / length,
+                ny: dy / length
+              });
+            }
+          }
+        }
+      }
+    }
+    if (!candidates.length) return;
+
+    // Shuffle the contour samples, then space them irregularly to avoid a dotted outline.
+    for (let i = candidates.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+    }
+    const chosen = [];
+    const minGap = 2.1;
+    for (const point of candidates) {
+      const px = point.x / scale;
+      const py = point.y / scale;
+      if (chosen.every(other => Math.hypot(px - other.x / scale, py - other.y / scale) > minGap)) {
+        chosen.push(point);
+        if (chosen.length >= targetCount) break;
+      }
+    }
+
+    const field = document.createElement('span');
+    field.className = 'onlyfans-glitter-field';
+    field.setAttribute('aria-hidden', 'true');
+    const baseX = inset + textRect.left - wordRect.left;
+    const baseY = inset + textRect.top - wordRect.top;
+
+    chosen.forEach(point => {
+      const kind = Math.random();
+      const gap = .35 + Math.random() * 1.7;
+      const speck = document.createElement('i');
+      speck.className = 'onlyfans-glitter-speck' +
+        (kind > .9 ? ' is-flare' : kind > .68 ? ' is-diamond' : '');
+      speck.style.setProperty('--x', (baseX + point.x / scale + point.nx * gap).toFixed(2) + 'px');
+      speck.style.setProperty('--y', (baseY + point.y / scale + point.ny * gap).toFixed(2) + 'px');
+      speck.style.setProperty('--size', (kind > .9 ? 2 : .8 + Math.random() * 1.5).toFixed(2) + 'px');
+      speck.style.setProperty('--glitter-color', colors[Math.floor(Math.random() * colors.length)]);
+      speck.style.setProperty('--brightness', (.48 + Math.random() * .52).toFixed(2));
+      speck.style.setProperty('--duration', (1.35 + Math.random() * 2.1).toFixed(2) + 's');
+      speck.style.setProperty('--delay', (-Math.random() * 3.2).toFixed(2) + 's');
+      speck.style.setProperty('--angle', Math.floor(Math.random() * 90) + 'deg');
+      field.appendChild(speck);
+    });
+    word.prepend(field);
   }
 
-  word.prepend(field);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(addGlitter);
+  else addGlitter();
 })();
 </script>
 <script>
