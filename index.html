@@ -341,6 +341,13 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
 .about-fact-copy small{color:var(--muted);font-size:9px;font-weight:750}
 .about-fact-copy strong{color:var(--ink);font-size:11px;font-weight:850;overflow-wrap:anywhere}
 .about-fact-wide{grid-column:1/-1}
+  
+    .profile-status-link{color:var(--ink-soft);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+    .profile-status-link:hover{color:var(--accent);background:var(--surface-highest);border-color:var(--accent-2)}
+    #onlyfansLink{animation:onlyfans-shine 2.4s ease-in-out infinite;text-decoration-thickness:1.5px!important}
+    @keyframes onlyfans-shine{0%,100%{text-shadow:0 0 3px color-mix(in srgb,var(--accent) 25%,transparent),0 0 8px color-mix(in srgb,var(--accent-2) 18%,transparent)}50%{text-shadow:0 0 7px var(--accent),0 0 17px color-mix(in srgb,var(--accent-2) 72%,transparent),0 0 27px color-mix(in srgb,var(--pink) 38%,transparent)}}
+    @media(prefers-reduced-motion:reduce){#onlyfansLink{animation:none;text-shadow:0 0 8px color-mix(in srgb,var(--accent) 55%,transparent)}}
+
   </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -374,7 +381,7 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
       <div>
         <div class="profile-name">Kira</div>
         <div class="profile-handle">@lesbunny · she/her</div>
-        <div class="profile-status"><span></span> professionally unemployed</div>
+        <a class="profile-status profile-status-link" href="#footer"><span></span> professionally unemployed</a>
       </div>
     </div>
     <div class="rule"></div>
@@ -471,7 +478,7 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
     <p>I'm @lesbuny on Discord. ♡</p>
   </div>
 </div>
-  <footer class="footer">
+  <footer class="footer" id="footer">
   <div class="footer-links">
     <a href="#home">back to top ↑</a><a href="#about">about</a><a href="#links">links</a>
     <a href="https://github.com/lesbunny" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
