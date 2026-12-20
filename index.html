@@ -348,13 +348,18 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
 
 
   
-    /* Twinkling sparkles orbit the lettering; the text itself stays a solid color. */
+    /* Random reflective glitter flecks; no decorative star characters or text gradient. */
     .onlyfans-glitter{position:relative;display:inline-block;color:var(--ink);-webkit-text-fill-color:currentColor;background:none;text-shadow:none;isolation:isolate}
-    .onlyfans-glitter:before,.onlyfans-glitter:after{content:"✧";position:absolute;z-index:1;color:#f4dcff;-webkit-text-fill-color:#f4dcff;pointer-events:none;text-shadow:0 0 5px #f4dcff,0 0 11px color-mix(in srgb,var(--accent-2) 85%,transparent);animation:onlyfans-twinkle 1.8s ease-in-out infinite}
-    .onlyfans-glitter:before{font-size:13px;top:-10px;right:-11px;animation-delay:.15s}
-    .onlyfans-glitter:after{content:"✦";font-size:9px;bottom:-7px;left:-9px;animation-delay:.9s}
-    @keyframes onlyfans-twinkle{0%,100%{opacity:.25;transform:scale(.55) rotate(-18deg)}45%{opacity:1;transform:scale(1.15) rotate(18deg)}}
-    @media(prefers-reduced-motion:reduce){.onlyfans-glitter:before,.onlyfans-glitter:after{animation:none;opacity:.8}}
+    .onlyfans-glitter-text{position:relative;z-index:2}
+    .onlyfans-glitter-field{position:absolute;z-index:1;inset:-13px -17px;pointer-events:none;overflow:visible}
+    .onlyfans-glitter-speck{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:var(--glitter-color);box-shadow:0 0 3px 1px var(--glitter-color),0 0 8px 1px color-mix(in srgb,var(--glitter-color) 65%,transparent);opacity:.12;transform:translate(-50%,-50%) rotate(var(--angle,0deg)) scale(.6);animation:onlyfans-glitter-shimmer var(--duration) ease-in-out var(--delay) infinite}
+    .onlyfans-glitter-speck.is-diamond{border-radius:1px}
+    .onlyfans-glitter-speck.is-flare{width:2px;height:2px;box-shadow:0 0 4px 1px var(--glitter-color),0 0 10px 2px color-mix(in srgb,var(--glitter-color) 70%,transparent)}
+    .onlyfans-glitter-speck.is-flare:before,.onlyfans-glitter-speck.is-flare:after{content:"";position:absolute;left:50%;top:50%;border-radius:2px;background:linear-gradient(transparent,var(--glitter-color) 38%,#fff 50%,var(--glitter-color) 62%,transparent);opacity:.9;pointer-events:none}
+    .onlyfans-glitter-speck.is-flare:before{width:1px;height:10px;transform:translate(-50%,-50%)}
+    .onlyfans-glitter-speck.is-flare:after{width:10px;height:1px;transform:translate(-50%,-50%)}
+    @keyframes onlyfans-glitter-shimmer{0%,100%{opacity:.12;transform:translate(-50%,-50%) rotate(var(--angle,0deg)) scale(.6)}42%{opacity:var(--brightness);transform:translate(-50%,-50%) rotate(var(--angle,0deg)) scale(1.35)}57%{opacity:.38;transform:translate(-50%,-50%) rotate(var(--angle,0deg)) scale(.85)}}
+    @media(prefers-reduced-motion:reduce){.onlyfans-glitter-speck{animation:none;opacity:var(--brightness)}}
 </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -449,7 +454,7 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
     </a>
     <a class="link-card" id="onlyfans-card" href="/OnlyFans/" aria-label="OnlyFans">
       <span class="link-icon" aria-hidden="true">♡</span>
-      <h3><span class="onlyfans-glitter">OnlyFans</span></h3>
+      <h3><span class="onlyfans-glitter"><span class="onlyfans-glitter-text">OnlyFans</span></span></h3>
       <p>I don't need to explain</p>
       <span class="link-meta"><span class="mini-dot"></span> rent is due ;3</span>
     </a>
@@ -623,6 +628,46 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
 
 
 
+
+<script>
+(()=> {
+  const word = document.querySelector('.onlyfans-glitter');
+  if (!word) return;
+
+  const field = document.createElement('span');
+  field.className = 'onlyfans-glitter-field';
+  field.setAttribute('aria-hidden', 'true');
+
+  const colors = ['#fffaff', '#f4ddff', '#e9d4ff', '#ffdff3', '#d9c5ff'];
+  const count = 34;
+
+  for (let i = 0; i < count; i++) {
+    let x = 0, y = 0;
+    for (let attempt = 0; attempt < 40; attempt++) {
+      x = 4 + Math.random() * 92;
+      y = 4 + Math.random() * 92;
+      // Keep the middle clear so the flecks sit around the letters, not over them.
+      if (!(x > 11 && x < 89 && y > 24 && y < 76)) break;
+    }
+
+    const speck = document.createElement('i');
+    const kind = Math.random();
+    speck.className = 'onlyfans-glitter-speck' +
+      (kind > .88 ? ' is-flare' : kind > .66 ? ' is-diamond' : '');
+    speck.style.setProperty('--x', x.toFixed(2) + '%');
+    speck.style.setProperty('--y', y.toFixed(2) + '%');
+    speck.style.setProperty('--size', (kind > .88 ? 2 : .8 + Math.random() * 1.5).toFixed(2) + 'px');
+    speck.style.setProperty('--glitter-color', colors[Math.floor(Math.random() * colors.length)]);
+    speck.style.setProperty('--brightness', (.48 + Math.random() * .52).toFixed(2));
+    speck.style.setProperty('--duration', (1.35 + Math.random() * 2.1).toFixed(2) + 's');
+    speck.style.setProperty('--delay', (-Math.random() * 3.2).toFixed(2) + 's');
+    speck.style.setProperty('--angle', Math.floor(Math.random() * 90) + 'deg');
+    field.appendChild(speck);
+  }
+
+  word.prepend(field);
+})();
+</script>
 <script>
 (()=> {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
