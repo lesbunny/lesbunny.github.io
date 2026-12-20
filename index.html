@@ -345,6 +345,11 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
     .profile-status-link{color:var(--ink-soft);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
     .profile-status-link:hover{color:var(--accent);background:var(--surface-highest);border-color:var(--accent-2)}
     #onlyfansLink{animation:onlyfans-shine 2.4s ease-in-out infinite;text-decoration-thickness:1.5px!important}
+    #onlyfansLink{position:relative;display:inline-block}
+    #onlyfansLink::before,#onlyfansLink::after{content:"✧";position:absolute;pointer-events:none;color:var(--pink);font-size:11px;opacity:0;text-shadow:0 0 7px var(--accent),0 0 13px var(--pink);animation:onlyfans-sparkle 1.8s ease-in-out infinite}
+    #onlyfansLink::before{top:-9px;left:-10px;animation-delay:0s}
+    #onlyfansLink::after{right:-11px;bottom:-7px;font-size:9px;animation-delay:.9s}
+    @keyframes onlyfans-sparkle{0%,100%{opacity:0;transform:scale(.45) rotate(-25deg)}45%,60%{opacity:1;transform:scale(1.15) rotate(20deg)}}
     @keyframes onlyfans-shine{0%,100%{text-shadow:0 0 3px color-mix(in srgb,var(--accent) 25%,transparent),0 0 8px color-mix(in srgb,var(--accent-2) 18%,transparent)}50%{text-shadow:0 0 7px var(--accent),0 0 17px color-mix(in srgb,var(--accent-2) 72%,transparent),0 0 27px color-mix(in srgb,var(--pink) 38%,transparent)}}
     @media(prefers-reduced-motion:reduce){#onlyfansLink{animation:none;text-shadow:0 0 8px color-mix(in srgb,var(--accent) 55%,transparent)}}
 
