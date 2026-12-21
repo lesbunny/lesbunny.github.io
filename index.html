@@ -352,6 +352,9 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
     .onlyfans-glitter{position:relative;display:inline-block;color:var(--ink);-webkit-text-fill-color:currentColor;background:none;text-shadow:none;isolation:isolate}
     .onlyfans-glitter-text{position:relative;z-index:2}
     .onlyfans-glitter-field{position:absolute;z-index:1;inset:-10px;pointer-events:none;overflow:visible}
+    #onlyfans-card .onlyfans-tagline-text{display:inline-block;opacity:1;transform:translateY(0);filter:blur(0);transition:opacity .22s ease,transform .22s ease,filter .22s ease}
+    #onlyfans-card .onlyfans-tagline-text.is-switching{opacity:0;transform:translateY(5px);filter:blur(1px)}
+
     .onlyfans-glitter-speck{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:var(--glitter-color);box-shadow:0 0 3px 1px var(--glitter-color),0 0 8px 1px color-mix(in srgb,var(--glitter-color) 65%,transparent);opacity:.12;transform:translate(-50%,-50%) rotate(var(--angle,0deg)) scale(.6);animation:onlyfans-glitter-shimmer var(--duration) ease-in-out var(--delay) infinite}
     .onlyfans-glitter-speck.is-diamond{border-radius:1px}
     .onlyfans-glitter-speck.is-flare{width:2px;height:2px;box-shadow:0 0 4px 1px var(--glitter-color),0 0 10px 2px color-mix(in srgb,var(--glitter-color) 70%,transparent)}
@@ -455,7 +458,7 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
     <a class="link-card" id="onlyfans-card" href="/OnlyFans/" aria-label="OnlyFans">
       <span class="link-icon" aria-hidden="true">♡</span>
       <h3><span class="onlyfans-glitter"><span class="onlyfans-glitter-text">OnlyFans</span></span></h3>
-      <p>I don't need to explain</p>
+      <p><span class="onlyfans-tagline-text" aria-live="polite">I don't need to explain</span></p>
       <span class="link-meta"><span class="mini-dot"></span> rent is due ;3</span>
     </a>
   </div>
@@ -736,6 +739,66 @@ a.link-card:hover:after{transform:translate(3px,-3px);color:var(--accent)}
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(addGlitter);
   else addGlitter();
+})();
+</script>
+<script>
+(()=> {
+  const card = document.getElementById('onlyfans-card');
+  const tagline = card && card.querySelector('.onlyfans-tagline-text');
+  if (!card || !tagline) return;
+
+  const originalText = "I don't need to explain";
+  const hoverText = "its not real";
+  let hoverTimer = null;
+  let resetTimer = null;
+  let textTimer = null;
+  let showingHoverText = false;
+
+  const clearTimer = timer => {
+    if (timer !== null) window.clearTimeout(timer);
+    return null;
+  };
+
+  function switchText(nextText) {
+    if (tagline.textContent === nextText) {
+      showingHoverText = nextText === hoverText;
+      return;
+    }
+    showingHoverText = nextText === hoverText;
+    textTimer = clearTimer(textTimer);
+    tagline.classList.add('is-switching');
+    textTimer = window.setTimeout(() => {
+      tagline.textContent = nextText;
+      window.requestAnimationFrame(() => {
+        tagline.classList.remove('is-switching');
+        textTimer = null;
+      });
+    }, 180);
+  }
+
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    hoverTimer = clearTimer(hoverTimer);
+    resetTimer = clearTimer(resetTimer);
+    if (showingHoverText) return;
+
+    hoverTimer = window.setTimeout(() => {
+      hoverTimer = null;
+      switchText(hoverText);
+    }, 2000);
+  });
+
+  card.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    hoverTimer = clearTimer(hoverTimer);
+    if (!showingHoverText) return;
+
+    resetTimer = clearTimer(resetTimer);
+    resetTimer = window.setTimeout(() => {
+      resetTimer = null;
+      switchText(originalText);
+    }, 5000);
+  });
 })();
 </script>
 <script>
