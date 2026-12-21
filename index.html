@@ -636,8 +636,8 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
   if (!card || !tagline) return;
 
   const originalText = "I don't need to explain";
-  const hoverMessages = ["it's not real.", "it's fake.", "this isn't a real page.", "you saw nothing."];
-  const idleMessages = ["it's not real.", "it's fake.", "there's nothing here.", "you saw nothing."];
+  const hoverMessages = ["you weren't supposed to find this.", "it noticed you looking.", "go on. i left something in there.", "don't make me ask twice.", "you can look. just don't tell anyone.", "click before it changes its mind.", "i think you already know.", "there's a little surprise inside.", "why are you still reading this?", "it gets lonely when nobody opens it."];
+  const idleMessages = ["psst. over here.", "you came back to this one.", "i put something in there for you.", "it asked me to leave this here.", "not everything is meant to stay hidden.", "you can pretend you didn't see this.", "the link is getting impatient.", "this part is better if you open it.", "i wouldn't leave it unopened.", "just one little click."];
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const randomBetween = (min,max) => min + Math.random() * (max - min);
   let hovered = false, hoverTimer = null, idleTimer = null, idleResetTimer = null;
