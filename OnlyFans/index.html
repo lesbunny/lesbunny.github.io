@@ -1,106 +1,37 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght@17..18,400..700&display=swap" rel="stylesheet">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#100e16">
+  <meta name="theme-color" content="#14111b">
   <title>OnlyFans · Kira ♡</title>
   <style>
-    :root{color-scheme:dark;--bg:#100e16;--surface:#1e1a27;--outline:#51465f;--muted:#b2a6be;--ink:#f5eff8;--accent:#d5c0ff;--pink:#f5bfd8}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 8% 0%,#b69cf426,transparent 36%),radial-gradient(ellipse at 96% 34%,#f5bfd81c,transparent 31%),var(--bg);color:var(--ink);font-family:"Roboto Flex",Roboto,system-ui,sans-serif}
-    main{width:min(100%,560px);padding:clamp(28px,7vw,54px);text-align:center;border:1px solid color-mix(in srgb,var(--outline) 70%,transparent);border-radius:32px;background:linear-gradient(145deg,#211d2bf2,#17141ff0);box-shadow:0 22px 64px #05030a88}
-    .bow{font-size:30px;color:var(--pink);margin-bottom:19px;text-shadow:0 0 22px color-mix(in srgb,var(--pink) 35%,transparent)}
-    .error-message{padding:0 0 29px}
-    h1{margin:0;font-size:clamp(30px,7vw,46px);letter-spacing:-.055em;line-height:1.12;text-wrap:balance}
-    .return-area{padding-top:23px;border-top:1px solid color-mix(in srgb,var(--outline) 48%,transparent)}
-    .return-link{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:48px;margin:0;padding:0 19px 0 12px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--outline));border-radius:16px;background:linear-gradient(135deg,#30283cdd,#211d2bdd);box-shadow:inset 0 1px 0 #ffffff10,0 8px 22px #05030a44;color:var(--ink);font-size:13px;font-weight:800;text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
-    .return-arrow{display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:color-mix(in srgb,var(--accent) 17%,var(--surface-high));color:var(--accent);font-size:17px;line-height:1;transition:transform .22s ease,background .22s ease}
-    .return-link:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 68%,var(--outline));background:linear-gradient(135deg,#3b304b,#25202f);box-shadow:inset 0 1px 0 #ffffff14,0 12px 28px #05030a66}
-    .return-link:hover .return-arrow{transform:translateX(-3px);background:color-mix(in srgb,var(--accent) 25%,var(--surface-high))}
-    .return-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-    @media(max-width:420px){main{border-radius:27px}.return-link{width:100%}}
-    @media(prefers-reduced-motion:reduce){.return-link,.return-arrow{transition:none}}
-    .toast{position:fixed;left:50%;bottom:24px;z-index:10;width:min(calc(100% - 32px),560px);padding:14px 18px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--outline));border-radius:18px;background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--ink);box-shadow:0 12px 38px #05030acc;text-align:center;font-size:13px;line-height:1.55;opacity:0;transform:translateX(-50%);pointer-events:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:toast-fade 4.8s ease both}
-    @keyframes toast-fade{0%{opacity:0}10%{opacity:1}88%{opacity:1}100%{opacity:0}}
-    @media(prefers-reduced-motion:reduce){.toast{animation:toast-fade 4.8s linear both}}
-    a{display:inline-block;margin-top:30px;color:var(--accent);font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:4px}
-
-    /* The uploaded profile screenshot is the full-page backdrop; the blur keeps foreground content readable. */
-    body{position:relative;isolation:isolate;overflow-x:hidden;background:#09090f}
-    .of-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#09090f}
-    .of-backdrop:before{content:"";position:absolute;inset:-24px;background-image:url("/OnlyFans/bg.webp");background-size:cover;background-position:center 47%;filter:blur(11px) brightness(.42) saturate(.88);transform:scale(1.04)}
-    .of-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,12,.28),rgba(8,7,12,.62)),radial-gradient(ellipse at center,transparent 6%,rgba(5,5,10,.4) 100%)}
-    main{position:relative;z-index:2;background:linear-gradient(145deg,#211d2aeb,#17141eed);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-color:#62536f99}
-    .toast{z-index:10}
-    @media(max-width:760px){.of-backdrop:before{background-position:center 50%;filter:blur(12px) brightness(.38) saturate(.86)}}
-
-
-  
-    /* Actual creator screenshot converted to a privacy-safe, permanently blurred backdrop. */
-    body{position:relative;isolation:isolate;overflow-x:hidden;display:grid;place-items:center;min-height:100vh;padding:24px;background:#090a10}
-    .of-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#090a10}
-    .of-backdrop:before{
-      content:"";position:absolute;inset:-26px;background-image:url("/OnlyFans/bg.webp");
-      background-size:cover;background-position:center center;filter:blur(8px) brightness(.82) saturate(.88);transform:scale(1.045);
-    }
-    .of-backdrop:after{
-      content:"";position:absolute;inset:0;
-      background:linear-gradient(180deg,rgba(7,8,13,.38),rgba(7,8,13,.64)),radial-gradient(ellipse at 50% 45%,rgba(7,8,13,.04),rgba(5,5,10,.5) 92%);
-    }
-    .error-card{
-      position:relative;z-index:2;width:min(100%,490px);padding:34px 34px 27px;
-      border:1px solid rgba(174,185,207,.2);border-radius:28px 28px 28px 12px;
-      background:linear-gradient(145deg,rgba(22,25,34,.9),rgba(13,16,24,.92));
-      box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);
-      -webkit-backdrop-filter:blur(25px) saturate(1.16);backdrop-filter:blur(25px) saturate(1.16);
-      text-align:center;
-    }
-    .error-card:before{
-      content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;
-      background:linear-gradient(90deg,transparent,rgba(0,174,239,.62),rgba(194,222,255,.25),transparent);
-    }
-    .bow{
-      display:grid;place-items:center;width:46px;height:46px;margin:0 auto 15px;
-      border:1px solid rgba(0,174,239,.22);border-radius:16px 16px 16px 6px;
-      background:rgba(0,174,239,.09);color:#83d9ff;font-size:23px;text-shadow:0 0 20px rgba(0,174,239,.25);
-    }
-    .error-status{
-      display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;padding:6px 10px;
-      border:1px solid rgba(0,174,239,.2);border-radius:999px;background:rgba(0,174,239,.07);
-      color:#a6dff5;font-size:9px;font-weight:850;letter-spacing:.12em;
-    }
-    .error-dot{width:6px;height:6px;border-radius:50%;background:#00aeef;box-shadow:0 0 11px rgba(0,174,239,.72)}
-    .error-message{padding:0 0 20px}
-    .error-message h1{margin:0;font-size:clamp(30px,6vw,40px);letter-spacing:-.055em;line-height:1.1;text-wrap:balance;color:#f4f6fb}
-    .error-copy{margin:10px 0 0;color:#a8b1c1;font-size:13px;line-height:1.6}
-    .error-progress{height:4px;width:100%;overflow:hidden;margin:0 auto 12px;border-radius:999px;background:rgba(173,190,211,.13)}
-    .error-progress span{
-      display:block;width:72%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#078dca,#00aeef 70%,#78dfff);
-      box-shadow:0 0 13px rgba(0,174,239,.42);animation:stalled-load 3.2s cubic-bezier(.2,.8,.2,1) infinite;
-    }
-    .error-code{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;color:#8491a4;font-size:9px;font-weight:800;letter-spacing:.1em}
-    .error-code code{padding:3px 7px;border:1px solid rgba(173,190,211,.13);border-radius:7px;background:rgba(8,11,18,.3);color:#9eabc0;font:700 10px ui-monospace,monospace;letter-spacing:.04em}
-    .return-area{padding-top:20px;border-top:1px solid rgba(173,190,211,.13)}
-    .return-link{
-      display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;margin:0;padding:0 19px 0 12px;
-      border:1px solid rgba(0,174,239,.42);border-radius:14px 14px 14px 6px;background:linear-gradient(135deg,#079fdc,#087eb8);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(0,124,184,.2);
-      color:#f5fbff;font-size:12px;font-weight:850;text-decoration:none;
-      transition:transform .2s cubic-bezier(.2,.85,.2,1),filter .2s,box-shadow .2s;
-    }
-    .return-arrow{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:rgba(255,255,255,.15);color:white;font-size:16px;line-height:1;transition:transform .2s}
-    .return-link:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 12px 28px rgba(0,124,184,.28)}
-    .return-link:hover .return-arrow{transform:translateX(-3px)}
-    .return-link:focus-visible{outline:2px solid #78dfff;outline-offset:4px}
-    @keyframes stalled-load{0%{width:16%}74%,100%{width:72%}}
-    @media(max-width:520px){
-      body{padding:18px}.error-card{padding:29px 22px 22px;border-radius:24px 24px 24px 10px}
-      .error-message h1{font-size:clamp(28px,8vw,36px)}
-    }
-    @media(prefers-reduced-motion:reduce){.error-progress span{animation:none;width:72%}.return-link,.return-arrow{transition:none}}
-
+:root{color-scheme:dark;--bg:#14111b;--ink:#f7f0fc;--muted:#b8aabf;--primary:#ddc8ff;--primary-container:#49395f;--on-primary:#34234b;--secondary:#f2c6df}
+*{box-sizing:border-box}html{min-height:100%;color-scheme:dark}
+body{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;overflow-x:hidden;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+.of-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#14111b}
+.of-backdrop:before{content:"";position:absolute;inset:-18px;background:url("/OnlyFans/creator-background.webp") center/cover no-repeat;filter:brightness(.54) saturate(.82) contrast(.94);transform:scale(1.025)}
+.of-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#14111b4d,#14111b8a),radial-gradient(ellipse at 50% 48%,#14111b14,#0d0a136b 90%)}
+.error-card{position:relative;z-index:2;width:min(100%,470px);padding:35px 34px 28px;overflow:hidden;border:1px solid #ddc8ff33;border-radius:34px 34px 34px 12px;background:radial-gradient(ellipse at 100% 0%,#ddc8ff29,transparent 48%),linear-gradient(145deg,#2b2337f0,#1d1826f5);box-shadow:0 30px 90px #05030a85,inset 0 1px 0 #ffffff12;backdrop-filter:blur(22px) saturate(1.15);-webkit-backdrop-filter:blur(22px) saturate(1.15);text-align:center}
+.error-card:before{content:"";position:absolute;left:-45px;top:-75px;width:190px;height:190px;pointer-events:none;border-radius:43% 57% 60% 40%/51% 42% 58% 49%;background:radial-gradient(circle at 60% 65%,#ddc8ff33,#f2c6df12 56%,transparent 72%);transform:rotate(20deg)}
+.error-mark{position:relative;display:grid;place-items:center;width:60px;height:60px;margin:0 auto 19px;border:1px solid #ddc8ff3b;border-radius:22px 22px 22px 7px;background:linear-gradient(145deg,#e5d6ff,#c6aaf2 74%,#b391dd);color:#3c2b52;font-size:27px;font-weight:700;box-shadow:inset 0 1px 0 #ffffffb3,0 10px 25px #06030b40;transform:rotate(-4deg)}
+.error-message{position:relative;padding:0 0 19px}.error-message h1{margin:0;color:var(--ink);font-size:clamp(31px,7vw,43px);font-weight:700;letter-spacing:-.06em;line-height:1.08;text-wrap:balance}
+.error-copy{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.65}
+.error-code{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin:0 auto 22px;padding:0 12px;border:1px solid #ddc8ff29;border-radius:999px;background:#ddc8ff14;color:#e7d8ff;font-size:9px;font-weight:700;letter-spacing:.13em}
+.return-area{padding-top:21px;border-top:1px solid #ddc8ff29}
+.return-link{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:50px;padding:0 20px 0 12px;border:1px solid #ddc8ff70;border-radius:17px 17px 17px 7px;background:var(--primary);color:var(--on-primary);box-shadow:inset 0 1px 0 #ffffff7a,0 8px 24px #05030a38;font-size:12px;font-weight:700;text-decoration:none;transition:transform .28s cubic-bezier(.2,.85,.25,1.28),box-shadow .22s,background .2s}
+.return-arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:11px 11px 11px 5px;background:#34234b1a;color:var(--on-primary);font-size:17px;line-height:1;transition:transform .25s cubic-bezier(.2,.85,.25,1.28),background .2s}
+.return-link:hover{transform:translateY(-3px) rotate(-.5deg);background:#eadfff;box-shadow:inset 0 1px 0 #ffffff8f,0 13px 28px #05030a4d}
+.return-link:hover .return-arrow{transform:translateX(-3px);background:#34234b29}
+.return-link:active{transform:scale(.98)}.return-link:focus-visible{outline:3px solid var(--secondary);outline-offset:4px}
+.toast{position:fixed;left:50%;bottom:23px;z-index:10;width:min(calc(100% - 30px),520px);padding:13px 17px;border:1px solid #ddc8ff3b;border-radius:17px 17px 17px 7px;background:#25202fee;color:var(--ink);box-shadow:0 14px 40px #05030a70;text-align:center;font-size:12px;line-height:1.55;opacity:0;transform:translate(-50%,15px);pointer-events:none;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:toast-fade 4.8s ease both}
+@keyframes toast-fade{0%{opacity:0;transform:translate(-50%,15px)}10%{opacity:1;transform:translate(-50%,0)}88%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,15px)}}
+@media(max-width:520px){body{padding:18px}.error-card{padding:29px 22px 23px;border-radius:27px 27px 27px 10px}.error-mark{width:54px;height:54px;margin-bottom:16px}.error-message h1{font-size:clamp(29px,8.5vw,37px)}.return-link{width:100%}.toast{bottom:16px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -108,14 +39,12 @@
   <div class="of-backdrop" aria-hidden="true"></div>
   <div class="toast" role="status" aria-live="polite">if it didn't redirect to my OnlyFans that's probs bc ur a weirdo</div>
   <main class="error-card">
-    <div class="bow" aria-hidden="true">୨୧</div>
-    <div class="error-status"><span class="error-dot" aria-hidden="true"></span> CREATOR PROFILE · UNAVAILABLE</div>
+    <div class="error-mark" aria-hidden="true">୨୧</div>
     <section class="error-message" aria-labelledby="error-title">
       <h1 id="error-title">Error while loading</h1>
-      <p class="error-copy">This creator's page couldn't be loaded right now.</p>
+      <p class="error-copy">This creator page isn't available right now.</p>
     </section>
-    <div class="error-progress" aria-hidden="true"><span></span></div>
-    <div class="error-code"><span>ERROR CODE</span><code>OF-404</code></div>
+    <div class="error-code" aria-label="Error code">OF-404</div>
     <div class="return-area">
       <a class="return-link" href="/">
         <span class="return-arrow" aria-hidden="true">←</span>
