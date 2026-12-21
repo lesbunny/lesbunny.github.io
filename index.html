@@ -880,7 +880,9 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
   if(!card||!warning||!dismiss)return;
   const key='lesbunny.onlyfans.returned.v1';
   let warningOpen=false;
-  function markVisited(){
+  function markVisited(event){
+    if(event && (event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+    if(card.target==='_blank') return;
     try{sessionStorage.setItem(key,'1');}catch(error){}
   }
   function showIfReturned(){
