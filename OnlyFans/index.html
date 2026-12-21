@@ -33,6 +33,24 @@ body{position:relative;isolation:isolate;display:grid;place-items:center;min-hei
 @keyframes toast-fade{0%{opacity:0;transform:translate(-50%,15px)}10%{opacity:1;transform:translate(-50%,0)}88%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,15px)}}
 @media(max-width:520px){body{padding:18px}.error-card{padding:29px 22px 23px;border-radius:27px 27px 27px 10px}.error-mark{width:54px;height:54px;margin-bottom:16px}.error-message h1{font-size:clamp(29px,8.5vw,37px)}.return-link{width:100%}.toast{bottom:16px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Clear screenshot backdrop: only the photo areas are privacy-processed in the asset. */
+.of-backdrop:before{
+  filter:brightness(.99) saturate(.96) contrast(.99);
+  transform:scale(1.005);
+}
+.of-backdrop:after{
+  background:
+    linear-gradient(180deg,#14111b0a,#14111b2d),
+    radial-gradient(ellipse at 50% 48%,#14111b03,#0d0a131c 90%);
+}
+.error-card{
+  background:linear-gradient(145deg,#272330ed,#1d1a25f0);
+  box-shadow:0 18px 52px #05030a65,inset 0 1px 0 #ffffff12;
+  backdrop-filter:blur(2px) saturate(1.04);
+  -webkit-backdrop-filter:blur(2px) saturate(1.04);
+}
+
 </style>
 </head>
 <body>
