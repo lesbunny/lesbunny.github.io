@@ -214,46 +214,25 @@ body:after{animation:site-bloom-drift 34s ease-in-out -11s infinite alternate-re
 @keyframes signoff-heart-drift{0%,100%{transform:translateY(0) rotate(13deg) scale(1)}50%{transform:translateY(-7px) rotate(20deg) scale(1.05)}}
 
 
-/* The OnlyFans card: a quiet lie, then a real fluid simulation. */
-#onlyfans-card{position:relative;transition:transform .32s var(--spring),opacity .42s ease,filter .42s ease,border-color .28s,box-shadow .32s}
-#onlyfans-card .onlyfans-tagline-text{display:inline-block;min-height:1.5em;transition:color .16s,text-shadow .16s,filter .16s}
-#onlyfans-card.is-hovered-message .onlyfans-tagline-text{color:#f8eaff;text-shadow:1px 0 #f09ad8,-1px 0 #9ceaff,0 0 10px #efd8ff9e;animation:onlyfans-lie-flicker .28s steps(2,end) 2}
-#onlyfans-card.is-glitching{border-color:#e8caff;box-shadow:0 0 0 1px #dfc6ff32,0 0 18px #dfc6ff2b,0 13px 36px #04020966;animation:onlyfans-idle-twitch .38s steps(2,end)}
-#onlyfans-card.is-glitching .onlyfans-tagline-text{text-shadow:1px 0 #ff91d7,-1px 0 #95e9ff,0 0 10px #f5d9ffb0}
-@keyframes onlyfans-lie-flicker{0%,100%{opacity:1;transform:translateX(0)}30%{opacity:.72;transform:translateX(1px)}60%{opacity:1;transform:translateX(-1px)}}
-@keyframes onlyfans-idle-twitch{0%,100%{transform:translateY(0)}24%{transform:translate(1px,-1px) skewX(-.55deg)}52%{transform:translate(-1px,0) skewX(.4deg)}78%{transform:translate(.5px,1px)}}
-#onlyfans-card.is-liquefying{opacity:0;transform:translateY(12px) scaleX(.96) scaleY(.78);filter:blur(9px);border-radius:48% 52% 58% 42%/60% 40% 70% 30%;pointer-events:none}
-#onlyfans-card.is-returning{opacity:0;transform:translateY(12px) scale(.94);filter:blur(4px)}
-.onlyfans-liquid-canvas{position:fixed;inset:0;z-index:88;display:block;width:100vw;height:100vh;pointer-events:none;filter:blur(3.6px) contrast(1.82) saturate(1.24) drop-shadow(0 8px 18px #c7a2ef68)}
-.onlyfans-reload{width:100%;font:inherit;text-align:left;color:var(--ink);cursor:pointer;border:1px solid #ddc8ff66;background:radial-gradient(ellipse at 100% 0%,#ddc8ff27,transparent 52%),linear-gradient(145deg,#30273a,#211d2c)}
-.onlyfans-reload .link-icon{display:grid;place-items:center;color:var(--primary);background:var(--primary-container);font-size:26px}
-.onlyfans-reload:hover .link-icon{transform:rotate(180deg) scale(1.08)}
-.onlyfans-reload:after{content:'↻';color:var(--primary)}
-.onlyfans-reload:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
-
-/* Pointer focus: a little pool of light, and everything around it falls away. */
-.onlyfans-focus-shade{position:fixed;inset:0;z-index:48;background:rgba(6,4,11,.66);opacity:0;pointer-events:none;transition:opacity .3s ease;backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
-body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
+/* OnlyFans card: a little lie, and a spotlight that follows you. */
 #onlyfans-card{position:relative;isolation:isolate;z-index:1;transition:transform .32s var(--spring),border-color .28s,box-shadow .32s,opacity .36s,filter .36s}
-#onlyfans-card.is-focused{z-index:52;transform:translateY(-4px) scale(1.018);border-color:#f3e5ff;box-shadow:0 0 0 1px #e5caff66,0 0 16px #e6c9ff9c,0 0 42px #c59af36b,0 26px 60px #040209b3;background:linear-gradient(145deg,#392d49,#241e32)}
-#onlyfans-card .onlyfans-spotlight{position:absolute;z-index:0;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle 190px at var(--spot-x,50%) var(--spot-y,50%),#fff3 0%,#ddc8ff2d 24%,#ddc8ff0c 48%,transparent 76%);mix-blend-mode:screen;transition:opacity .25s ease}
-#onlyfans-card.is-focused .onlyfans-spotlight{opacity:1}
-#onlyfans-card .onlyfans-edge-shine{position:absolute;z-index:3;top:0;left:-75%;width:70%;height:2px;border-radius:50%;background:linear-gradient(90deg,transparent,#fff,#e7caff,transparent);box-shadow:0 0 9px #e3c4ff;opacity:0;pointer-events:none}
-#onlyfans-card.is-focused .onlyfans-edge-shine{opacity:1;animation:onlyfans-edge-sweep 2.6s ease-in-out infinite}
-@keyframes onlyfans-edge-sweep{0%{left:-75%;opacity:0}12%{opacity:1}78%{opacity:.9}100%{left:110%;opacity:0}}
-#onlyfans-card>.link-icon,#onlyfans-card>h3,#onlyfans-card>p,#onlyfans-card>.link-meta{position:relative;z-index:4}
-#onlyfans-card .onlyfans-tagline-text{display:inline-block;min-height:1.5em;transition:color .14s,text-shadow .14s}
-#onlyfans-card.is-hovered-message .onlyfans-tagline-text{color:#f8eaff;text-shadow:1px 0 #f09ad8,-1px 0 #9ceaff,0 0 10px #efd8ff9e;animation:onlyfans-lie-flicker .28s steps(2,end) 2}
-#onlyfans-card.is-glitching{border-color:#e8caff;box-shadow:0 0 0 1px #dfc6ff32,0 0 18px #dfc6ff2b,0 13px 36px #04020966;animation:onlyfans-idle-twitch .38s steps(2,end)}
-#onlyfans-card.is-glitching .onlyfans-tagline-text{text-shadow:1px 0 #ff91d7,-1px 0 #95e9ff,0 0 10px #f5d9ffb0}
+#onlyfans-card .onlyfans-tagline-text{display:inline-block;min-height:1.5em;transition:color .16s,text-shadow .16s,filter .16s}
+#onlyfans-card.is-hovered-message .onlyfans-tagline-text{color:#fff8ff;text-shadow:1px 0 #ff91d7,-1px 0 #95e9ff,0 0 13px #f2d7ffdd;animation:onlyfans-lie-flicker .28s steps(2,end) 2}
+#onlyfans-card.is-glitching{border-color:#f0d9ff;box-shadow:0 0 0 1px #dfc6ff55,0 0 24px #dfc6ff44,0 13px 36px #04020966;animation:onlyfans-idle-twitch .38s steps(2,end)}
+#onlyfans-card.is-glitching .onlyfans-tagline-text{text-shadow:1px 0 #ff91d7,-1px 0 #95e9ff,0 0 12px #f5d9ffcc}
 @keyframes onlyfans-lie-flicker{0%,100%{opacity:1;transform:translateX(0)}30%{opacity:.72;transform:translateX(1px)}60%{opacity:1;transform:translateX(-1px)}}
 @keyframes onlyfans-idle-twitch{0%,100%{transform:translateY(0)}24%{transform:translate(1px,-1px) skewX(-.55deg)}52%{transform:translate(-1px,0) skewX(.4deg)}78%{transform:translate(.5px,1px)}}
-#onlyfans-card.is-liquefying{opacity:0;transform:translateY(8px) scale(.96);filter:blur(7px);pointer-events:none}
-.onlyfans-liquid-canvas{position:fixed;inset:0;z-index:88;display:block;width:100vw;height:100vh;pointer-events:none;filter:drop-shadow(0 8px 18px #c7a2ef68)}
-.onlyfans-reload{width:100%;font:inherit;text-align:left;color:var(--ink);cursor:pointer;border:1px solid #ddc8ff66;background:radial-gradient(ellipse at 100% 0%,#ddc8ff27,transparent 52%),linear-gradient(145deg,#30273a,#211d2c)}
-.onlyfans-reload .link-icon{display:grid;place-items:center;color:var(--primary);background:var(--primary-container);font-size:26px}
-.onlyfans-reload:hover .link-icon{transform:rotate(180deg) scale(1.08)}
-.onlyfans-reload:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+
+/* Pointer focus: a brighter pool of light, while the rest of the page recedes. */
+.onlyfans-focus-shade{position:fixed;inset:0;z-index:48;background:rgba(5,3,9,.78);opacity:0;pointer-events:none;transition:opacity .32s ease;backdrop-filter:blur(2.5px) brightness(.72);-webkit-backdrop-filter:blur(2.5px) brightness(.72)}
+body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
+#onlyfans-card.is-focused{z-index:52;transform:translateY(-5px) scale(1.025);border-color:#fff8ff;box-shadow:0 0 0 1px #f2ddff99,0 0 24px #f0d3ffcc,0 0 72px #c59af3a8,0 26px 68px #040209d9;background:linear-gradient(145deg,#443452,#251e34)}
+#onlyfans-card .onlyfans-spotlight{position:absolute;z-index:0;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle 310px at var(--spot-x,50%) var(--spot-y,50%),#fff8 0%,#f1ddff9c 10%,#ddc8ff62 26%,#cba5f23d 45%,transparent 74%),radial-gradient(circle 190px at var(--spot-x,50%) var(--spot-y,50%),#fff6 0%,transparent 70%);mix-blend-mode:screen;filter:saturate(1.35);transition:opacity .22s ease}
+#onlyfans-card.is-focused .onlyfans-spotlight{opacity:1}
+#onlyfans-card .onlyfans-edge-shine{position:absolute;z-index:3;top:0;left:-75%;width:76%;height:3px;border-radius:50%;background:linear-gradient(90deg,transparent,#fff,#f5e5ff 45%,#d9baff,transparent);box-shadow:0 0 12px 2px #e3c4ff;opacity:0;pointer-events:none}
+#onlyfans-card.is-focused .onlyfans-edge-shine{opacity:1;animation:onlyfans-edge-sweep 2.3s ease-in-out infinite}
+@keyframes onlyfans-edge-sweep{0%{left:-75%;opacity:0}12%{opacity:1}78%{opacity:.95}100%{left:110%;opacity:0}}
+#onlyfans-card>.link-icon,#onlyfans-card>h3,#onlyfans-card>p,#onlyfans-card>.link-meta{position:relative;z-index:4}
 
 /* Back-button return notice: only opened when the visitor actually follows the card. */
 .onlyfans-return-warning{position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:22px}
@@ -369,18 +348,6 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
       <p><span class="onlyfans-tagline-text" aria-live="off">I don't need to explain</span></p>
       <span class="link-meta"><span class="mini-dot"></span> rent is due ;3</span>
     </a>
-    <button class="link-card onlyfans-reload" id="onlyfans-reload" type="button" hidden>
-      <span class="link-icon" aria-hidden="true">↻</span>
-      <h3>Reload the card</h3>
-      <p>Put it back together.</p>
-      <span class="link-meta"><span class="mini-dot"></span> reconstruct</span>
-    </button>
-    <button class="link-card onlyfans-reload" id="onlyfans-reload" type="button" hidden>
-      <span class="link-icon" aria-hidden="true">↻</span>
-      <h3>Reload the card</h3>
-      <p>Put it back together.</p>
-      <span class="link-meta"><span class="mini-dot"></span> reconstruct</span>
-    </button>
   </div>
 </section>
   <section id="learning">
@@ -666,17 +633,14 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
 (()=> {
   const card = document.getElementById('onlyfans-card');
   const tagline = card && card.querySelector('.onlyfans-tagline-text');
-  const reloadButton = document.getElementById('onlyfans-reload');
-  if (!card || !tagline || !reloadButton) return;
+  if (!card || !tagline) return;
 
   const originalText = "I don't need to explain";
   const hoverMessages = ["it's not real.", "it's fake.", "this isn't a real page.", "you saw nothing."];
   const idleMessages = ["it's not real.", "it's fake.", "there's nothing here.", "you saw nothing."];
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const randomBetween = (min,max) => min + Math.random() * (max - min);
-  let hovered = false, armed = false, melting = false;
-  let hoverTimer = null, meltTimer = null, idleTimer = null, idleResetTimer = null;
-  let liquidWorker = null, liquidCanvas = null;
+  let hovered = false, hoverTimer = null, idleTimer = null, idleResetTimer = null;
 
   function clearTimer(id){ if(id!==null) window.clearTimeout(id); return null; }
   function setOriginalText(){
@@ -684,19 +648,22 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
     card.classList.remove('is-hovered-message','is-glitching');
   }
   function clearIdleGlitches(){
-    idleTimer=clearTimer(idleTimer); idleResetTimer=clearTimer(idleResetTimer);
+    idleTimer=clearTimer(idleTimer);
+    idleResetTimer=clearTimer(idleResetTimer);
     card.classList.remove('is-glitching');
   }
   function scheduleIdleGlitch(delay){
     idleTimer=clearTimer(idleTimer);
-    if(!finePointer||hovered||melting||card.hidden||document.hidden) return;
+    if(!finePointer||hovered||document.hidden) return;
     idleTimer=window.setTimeout(()=>{
       idleTimer=null;
-      if(hovered||melting||card.hidden||document.hidden)return;
+      if(hovered||document.hidden)return;
       tagline.textContent=idleMessages[Math.floor(Math.random()*idleMessages.length)];
       card.classList.add('is-glitching');
       idleResetTimer=window.setTimeout(()=>{
-        idleResetTimer=null;setOriginalText();scheduleIdleGlitch(randomBetween(17000,34000));
+        idleResetTimer=null;
+        setOriginalText();
+        scheduleIdleGlitch(randomBetween(17000,34000));
       },randomBetween(390,620));
     },typeof delay==='number'?delay:randomBetween(18000,34000));
   }
@@ -705,131 +672,38 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
     card.style.setProperty('--spot-x',(event.clientX-r.left)+'px');
     card.style.setProperty('--spot-y',(event.clientY-r.top)+'px');
   }
-  function removeLiquidObjects(){
-    if(liquidWorker){liquidWorker.terminate();liquidWorker=null;}
-    if(liquidCanvas){liquidCanvas.remove();liquidCanvas=null;}
-  }
-  function showReloadButton(){
-    removeLiquidObjects();
-    card.classList.remove('is-liquefying');
-    card.removeAttribute('aria-busy');
-    card.hidden=true;
-    reloadButton.hidden=false;
-    melting=false;
-  }
-  let liquidErrorTimer=null;
-  function showLiquidError(message){
-    const toast=document.getElementById('toast');
-    if(!toast)return;
-    toast.textContent=message;
-    toast.classList.add('show');
-    liquidErrorTimer=clearTimer(liquidErrorTimer);
-    liquidErrorTimer=window.setTimeout(()=>toast.classList.remove('show'),3600);
-  }
-  function liquidFailed(message){
-    removeLiquidObjects();
-    card.classList.remove('is-liquefying');
-    card.removeAttribute('aria-busy');
-    card.hidden=false;
-    melting=false;armed=false;
-    setOriginalText();
-    console.error('[OnlyFans liquid]',message);
-    showLiquidError('Liquid effect failed: '+message);
-    scheduleIdleGlitch(randomBetween(17000,28000));
-  }
-  function startLiquidSimulation(){
-    if(melting||card.hidden)return;
-    melting=true;armed=false;
-    clearIdleGlitches();setOriginalText();
-    if(typeof Worker!=='function'||!HTMLCanvasElement.prototype.transferControlToOffscreen){
-      liquidFailed('This browser does not support OffscreenCanvas workers.');return;
-    }
-    const r=card.getBoundingClientRect();
-    if(!r.width||!r.height){liquidFailed('Could not measure the OnlyFans card.');return;}
-    const canvas=document.createElement('canvas');
-    canvas.className='onlyfans-liquid-canvas';
-    canvas.setAttribute('aria-hidden','true');
-    canvas.width=window.innerWidth;canvas.height=window.innerHeight;
-    liquidCanvas=canvas;document.body.appendChild(canvas);
-    card.setAttribute('aria-busy','true');card.classList.add('is-liquefying');
-    try{
-      liquidWorker=new Worker('/onlyfans-liquid-engine.js?v=4');
-      const offscreen=canvas.transferControlToOffscreen();
-      let started=false;
-      const startTimeout=window.setTimeout(()=>{
-        if(!started&&melting) liquidFailed('The liquid worker did not start. Check the browser console.');
-      },5000);
-      liquidWorker.onmessage=event=>{
-        const data=event.data||{};
-        if(data.type==='started'){started=true;window.clearTimeout(startTimeout);}
-        else if(data.type==='progress'){started=true;window.clearTimeout(startTimeout);}
-        else if(data.type==='finished')showReloadButton();
-        else if(data.type==='error'){window.clearTimeout(startTimeout);liquidFailed(data.message||'The liquid simulation failed.');}
-      };
-      liquidWorker.onerror=event=>{
-        window.clearTimeout(startTimeout);
-        liquidFailed(event.message||'The liquid worker could not load.');
-      };
-      liquidWorker.onmessageerror=()=>{
-        window.clearTimeout(startTimeout);
-        liquidFailed('The liquid worker sent an unreadable message.');
-      };
-      liquidWorker.postMessage({
-        type:'start',canvas:offscreen,width:window.innerWidth,height:window.innerHeight,
-        pixelRatio:Math.min(window.devicePixelRatio||1,1.75),
-        rect:{left:r.left,top:r.top,width:r.width,height:r.height}
-      },[offscreen]);
-    }catch(error){liquidFailed('The liquid simulation could not start: '+(error&&error.message?error.message:'unknown error'));}
-  }
   function enterFocus(event){
-    if(!finePointer||event.pointerType!=='mouse'||melting)return;
-    hovered=true;meltTimer=clearTimer(meltTimer);
-    clearIdleGlitches();setOriginalText();
-    card.classList.add('is-focused');document.body.classList.add('onlyfans-focus-mode');
+    if(!finePointer||event.pointerType!=='mouse')return;
+    hovered=true;
+    clearIdleGlitches();
+    setOriginalText();
+    card.classList.add('is-focused');
+    document.body.classList.add('onlyfans-focus-mode');
     updateSpotlight(event);
     hoverTimer=clearTimer(hoverTimer);
-    if(!armed){
-      hoverTimer=window.setTimeout(()=>{
-        hoverTimer=null;
-        if(!hovered||melting)return;
-        armed=true;
-        tagline.textContent=hoverMessages[Math.floor(Math.random()*hoverMessages.length)];
-        card.classList.add('is-hovered-message');
-      },2000);
-    }
+    hoverTimer=window.setTimeout(()=>{
+      hoverTimer=null;
+      if(!hovered)return;
+      tagline.textContent=hoverMessages[Math.floor(Math.random()*hoverMessages.length)];
+      card.classList.add('is-hovered-message');
+    },2000);
   }
   function moveFocus(event){
     if(hovered&&event.pointerType==='mouse')updateSpotlight(event);
   }
   function leaveFocus(event){
-    if(!finePointer||event.pointerType!=='mouse'||melting)return;
-    hovered=false;hoverTimer=clearTimer(hoverTimer);
+    if(!finePointer||event.pointerType!=='mouse')return;
+    hovered=false;
+    hoverTimer=clearTimer(hoverTimer);
     document.body.classList.remove('onlyfans-focus-mode');
     card.classList.remove('is-focused');
-    if(armed){
-      // No reset and no return animation: leave once armed and it dissolves permanently.
-      startLiquidSimulation();
-    }else{
-      setOriginalText();
-      scheduleIdleGlitch(randomBetween(17000,28000));
-    }
+    setOriginalText();
+    scheduleIdleGlitch(randomBetween(17000,28000));
   }
 
   card.addEventListener('pointerenter',enterFocus);
   card.addEventListener('pointermove',moveFocus);
   card.addEventListener('pointerleave',leaveFocus);
-
-  reloadButton.addEventListener('click',()=>{
-    if(!card.hidden||melting)return;
-    reloadButton.hidden=true;card.hidden=false;melting=false;armed=false;hovered=false;
-    setOriginalText();
-    card.classList.add('is-returning');void card.offsetWidth;
-    window.requestAnimationFrame(()=>card.classList.remove('is-returning'));
-    scheduleIdleGlitch(randomBetween(18000,30000));
-  });
-  window.addEventListener('resize',()=>{
-    if(liquidWorker&&melting)liquidWorker.postMessage({type:'resize',width:window.innerWidth,height:window.innerHeight,pixelRatio:Math.min(window.devicePixelRatio||1,1.75)});
-  });
   if(finePointer)scheduleIdleGlitch(randomBetween(18000,30000));
 })();
 </script>
