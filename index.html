@@ -216,7 +216,7 @@ body:after{animation:site-bloom-drift 34s ease-in-out -11s infinite alternate-re
 
 /* OnlyFans card: a little lie, and a spotlight that follows you. */
 #onlyfans-card{position:relative;isolation:isolate;z-index:1;transition:transform .32s var(--spring),border-color .28s,box-shadow .32s,opacity .36s,filter .36s}
-#onlyfans-card .onlyfans-tagline-text{display:inline-block;min-height:1.5em;transition:color .16s,text-shadow .16s,filter .16s}
+#onlyfans-card .onlyfans-tagline-text{display:inline-block;min-height:1.5em;transition:opacity .32s cubic-bezier(.2,.75,.25,1),transform .32s cubic-bezier(.2,.75,.25,1),filter .32s ease,color .16s,text-shadow .16s}
 #onlyfans-card.is-hovered-message .onlyfans-tagline-text{color:#fff8ff;text-shadow:1px 0 #ff91d7,-1px 0 #95e9ff,0 0 13px #f2d7ffdd;animation:onlyfans-lie-flicker .28s steps(2,end) 2}
 #onlyfans-card.is-glitching{border-color:#f0d9ff;box-shadow:0 0 0 1px #dfc6ff55,0 0 24px #dfc6ff44,0 13px 36px #04020966;animation:onlyfans-idle-twitch .38s steps(2,end)}
 #onlyfans-card.is-glitching .onlyfans-tagline-text{text-shadow:1px 0 #ff91d7,-1px 0 #95e9ff,0 0 12px #f5d9ffcc}
@@ -1054,36 +1054,49 @@ main.wrap>section:not(.hero){padding:19px 0}
   if (!card || !tagline) return;
 
   const originalText = "I don't need to explain";
+  const fakeText = "it's fake";
   const hoverMessages = ["you weren't supposed to find this.", "it noticed you looking.", "go on. i left something in there.", "don't make me ask twice.", "you can look. just don't tell anyone.", "click before it changes its mind.", "i think you already know.", "there's a little surprise inside.", "why are you still reading this?", "it gets lonely when nobody opens it."];
-  const idleMessages = ["psst. over here.", "you came back to this one.", "i put something in there for you.", "it asked me to leave this here.", "not everything is meant to stay hidden.", "you can pretend you didn't see this.", "the link is getting impatient.", "this part is better if you open it.", "i wouldn't leave it unopened.", "just one little click."];
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const randomBetween = (min,max) => min + Math.random() * (max - min);
-  let hovered = false, hoverTimer = null, idleTimer = null, idleResetTimer = null;
+  let hovered = false, hoverTimer = null, idleTimer = null, fakeResetTimer = null, transitionTimer = null;
 
   function clearTimer(id){ if(id!==null) window.clearTimeout(id); return null; }
+  function setTaglineText(nextText){
+    transitionTimer=clearTimer(transitionTimer);
+    if(tagline.textContent===nextText){
+      tagline.classList.remove('is-switching');
+      return;
+    }
+    tagline.classList.add('is-switching');
+    transitionTimer=window.setTimeout(()=>{
+      tagline.textContent=nextText;
+      tagline.classList.remove('is-switching');
+      transitionTimer=null;
+    },300);
+  }
   function setOriginalText(){
-    tagline.textContent = originalText;
-    card.classList.remove('is-hovered-message','is-glitching');
+    setTaglineText(originalText);
+    card.classList.remove('is-hovered-message');
   }
-  function clearIdleGlitches(){
+  function clearIdleChange(){
     idleTimer=clearTimer(idleTimer);
-    idleResetTimer=clearTimer(idleResetTimer);
-    card.classList.remove('is-glitching');
+    fakeResetTimer=clearTimer(fakeResetTimer);
   }
-  function scheduleIdleGlitch(delay){
+  function scheduleIdleChange(delay){
     idleTimer=clearTimer(idleTimer);
-    if(!finePointer||hovered||document.hidden) return;
+    if(hovered||document.hidden) return;
     idleTimer=window.setTimeout(()=>{
       idleTimer=null;
-      if(hovered||document.hidden)return;
-      tagline.textContent=idleMessages[Math.floor(Math.random()*idleMessages.length)];
-      card.classList.add('is-glitching');
-      idleResetTimer=window.setTimeout(()=>{
-        idleResetTimer=null;
-        setOriginalText();
-        scheduleIdleGlitch(randomBetween(17000,34000));
-      },randomBetween(390,620));
-    },typeof delay==='number'?delay:randomBetween(18000,34000));
+      if(hovered||document.hidden) return;
+      card.classList.remove('is-hovered-message');
+      setTaglineText(fakeText);
+      fakeResetTimer=window.setTimeout(()=>{
+        fakeResetTimer=null;
+        if(hovered||document.hidden) return;
+        setTaglineText(originalText);
+        scheduleIdleChange(randomBetween(14000,30000));
+      },randomBetween(2600,4200));
+    },typeof delay==='number'?delay:randomBetween(16000,30000));
   }
   function updateSpotlight(event){
     const r=card.getBoundingClientRect();
@@ -1093,7 +1106,7 @@ main.wrap>section:not(.hero){padding:19px 0}
   function enterFocus(event){
     if(!finePointer||event.pointerType!=='mouse')return;
     hovered=true;
-    clearIdleGlitches();
+    clearIdleChange();
     setOriginalText();
     card.classList.add('is-focused');
     document.body.classList.add('onlyfans-focus-mode');
@@ -1102,7 +1115,7 @@ main.wrap>section:not(.hero){padding:19px 0}
     hoverTimer=window.setTimeout(()=>{
       hoverTimer=null;
       if(!hovered)return;
-      tagline.textContent=hoverMessages[Math.floor(Math.random()*hoverMessages.length)];
+      setTaglineText(hoverMessages[Math.floor(Math.random()*hoverMessages.length)]);
       card.classList.add('is-hovered-message');
     },2000);
   }
@@ -1116,13 +1129,23 @@ main.wrap>section:not(.hero){padding:19px 0}
     document.body.classList.remove('onlyfans-focus-mode');
     card.classList.remove('is-focused');
     setOriginalText();
-    scheduleIdleGlitch(randomBetween(17000,28000));
+    scheduleIdleChange(randomBetween(14000,26000));
+  }
+  function handleVisibilityChange(){
+    if(document.hidden){
+      clearIdleChange();
+      if(!hovered)setOriginalText();
+    } else if(!hovered){
+      setOriginalText();
+      scheduleIdleChange(randomBetween(14000,26000));
+    }
   }
 
   card.addEventListener('pointerenter',enterFocus);
   card.addEventListener('pointermove',moveFocus);
   card.addEventListener('pointerleave',leaveFocus);
-  if(finePointer)scheduleIdleGlitch(randomBetween(18000,30000));
+  document.addEventListener('visibilitychange',handleVisibilityChange);
+  scheduleIdleChange(randomBetween(15000,27000));
 })();
 </script>
 <script>
