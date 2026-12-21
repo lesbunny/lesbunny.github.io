@@ -37,17 +37,85 @@
     @media(max-width:760px){.of-backdrop:before{background-position:center 50%;filter:blur(12px) brightness(.38) saturate(.86)}}
 
 
-  </style>
+  
+    /* Actual creator screenshot converted to a privacy-safe, permanently blurred backdrop. */
+    body{position:relative;isolation:isolate;overflow-x:hidden;display:grid;place-items:center;min-height:100vh;padding:24px;background:#090a10}
+    .of-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#090a10}
+    .of-backdrop:before{
+      content:"";position:absolute;inset:-26px;background-image:url("/OnlyFans/bg.webp");
+      background-size:cover;background-position:center center;filter:blur(8px) brightness(.82) saturate(.88);transform:scale(1.045);
+    }
+    .of-backdrop:after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(7,8,13,.38),rgba(7,8,13,.64)),radial-gradient(ellipse at 50% 45%,rgba(7,8,13,.04),rgba(5,5,10,.5) 92%);
+    }
+    .error-card{
+      position:relative;z-index:2;width:min(100%,490px);padding:34px 34px 27px;
+      border:1px solid rgba(174,185,207,.2);border-radius:28px 28px 28px 12px;
+      background:linear-gradient(145deg,rgba(22,25,34,.9),rgba(13,16,24,.92));
+      box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.07);
+      -webkit-backdrop-filter:blur(25px) saturate(1.16);backdrop-filter:blur(25px) saturate(1.16);
+      text-align:center;
+    }
+    .error-card:before{
+      content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;
+      background:linear-gradient(90deg,transparent,rgba(0,174,239,.62),rgba(194,222,255,.25),transparent);
+    }
+    .bow{
+      display:grid;place-items:center;width:46px;height:46px;margin:0 auto 15px;
+      border:1px solid rgba(0,174,239,.22);border-radius:16px 16px 16px 6px;
+      background:rgba(0,174,239,.09);color:#83d9ff;font-size:23px;text-shadow:0 0 20px rgba(0,174,239,.25);
+    }
+    .error-status{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;padding:6px 10px;
+      border:1px solid rgba(0,174,239,.2);border-radius:999px;background:rgba(0,174,239,.07);
+      color:#a6dff5;font-size:9px;font-weight:850;letter-spacing:.12em;
+    }
+    .error-dot{width:6px;height:6px;border-radius:50%;background:#00aeef;box-shadow:0 0 11px rgba(0,174,239,.72)}
+    .error-message{padding:0 0 20px}
+    .error-message h1{margin:0;font-size:clamp(30px,6vw,40px);letter-spacing:-.055em;line-height:1.1;text-wrap:balance;color:#f4f6fb}
+    .error-copy{margin:10px 0 0;color:#a8b1c1;font-size:13px;line-height:1.6}
+    .error-progress{height:4px;width:100%;overflow:hidden;margin:0 auto 12px;border-radius:999px;background:rgba(173,190,211,.13)}
+    .error-progress span{
+      display:block;width:72%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#078dca,#00aeef 70%,#78dfff);
+      box-shadow:0 0 13px rgba(0,174,239,.42);animation:stalled-load 3.2s cubic-bezier(.2,.8,.2,1) infinite;
+    }
+    .error-code{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;color:#8491a4;font-size:9px;font-weight:800;letter-spacing:.1em}
+    .error-code code{padding:3px 7px;border:1px solid rgba(173,190,211,.13);border-radius:7px;background:rgba(8,11,18,.3);color:#9eabc0;font:700 10px ui-monospace,monospace;letter-spacing:.04em}
+    .return-area{padding-top:20px;border-top:1px solid rgba(173,190,211,.13)}
+    .return-link{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;margin:0;padding:0 19px 0 12px;
+      border:1px solid rgba(0,174,239,.42);border-radius:14px 14px 14px 6px;background:linear-gradient(135deg,#079fdc,#087eb8);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 22px rgba(0,124,184,.2);
+      color:#f5fbff;font-size:12px;font-weight:850;text-decoration:none;
+      transition:transform .2s cubic-bezier(.2,.85,.2,1),filter .2s,box-shadow .2s;
+    }
+    .return-arrow{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:rgba(255,255,255,.15);color:white;font-size:16px;line-height:1;transition:transform .2s}
+    .return-link:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 12px 28px rgba(0,124,184,.28)}
+    .return-link:hover .return-arrow{transform:translateX(-3px)}
+    .return-link:focus-visible{outline:2px solid #78dfff;outline-offset:4px}
+    @keyframes stalled-load{0%{width:16%}74%,100%{width:72%}}
+    @media(max-width:520px){
+      body{padding:18px}.error-card{padding:29px 22px 22px;border-radius:24px 24px 24px 10px}
+      .error-message h1{font-size:clamp(28px,8vw,36px)}
+    }
+    @media(prefers-reduced-motion:reduce){.error-progress span{animation:none;width:72%}.return-link,.return-arrow{transition:none}}
+
+</style>
 </head>
 <body>
 
   <div class="of-backdrop" aria-hidden="true"></div>
   <div class="toast" role="status" aria-live="polite">if it didn't redirect to my OnlyFans that's probs bc ur a weirdo</div>
-  <main>
+  <main class="error-card">
     <div class="bow" aria-hidden="true">୨୧</div>
+    <div class="error-status"><span class="error-dot" aria-hidden="true"></span> CREATOR PROFILE · UNAVAILABLE</div>
     <section class="error-message" aria-labelledby="error-title">
       <h1 id="error-title">Error while loading</h1>
+      <p class="error-copy">This creator's page couldn't be loaded right now.</p>
     </section>
+    <div class="error-progress" aria-hidden="true"><span></span></div>
+    <div class="error-code"><span>ERROR CODE</span><code>OF-404</code></div>
     <div class="return-area">
       <a class="return-link" href="/">
         <span class="return-arrow" aria-hidden="true">←</span>
