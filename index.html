@@ -199,10 +199,58 @@ section[id]{scroll-margin-top:104px}main.wrap>section:not(.hero){padding:21px 0}
  .profile-card{padding:15px}.about-facts,.interests{grid-template-columns:minmax(0,1fr)}.about-fact-wide{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* A little extra personality across the whole page. */
+body:before{animation:site-bloom-drift 28s ease-in-out infinite alternate}
+body:after{animation:site-bloom-drift 34s ease-in-out -11s infinite alternate-reverse}
+.section-head{position:relative;padding-bottom:11px}
+.section-head:after{content:"";position:absolute;left:0;bottom:0;width:58px;height:1px;background:linear-gradient(90deg,var(--primary),#f2c6df44,transparent)}
+.section-kicker:before{content:"✧";display:inline-block;margin-right:7px;color:var(--primary);font-size:10px;text-shadow:0 0 12px #ddc8ff80}
+.section-head h2{text-shadow:0 0 22px #ddc8ff16}
+.profile-card,.content-card,.learning-card,.note-card{transition:transform .36s var(--spring),border-color .3s,box-shadow .36s}
+.profile-card:hover,.content-card:hover,.learning-card:hover,.note-card:hover{transform:translateY(-3px);border-color:#ddc8ff48;box-shadow:0 20px 48px #04020959}
+.signoff:after{animation:signoff-heart-drift 8s ease-in-out infinite}
+@keyframes site-bloom-drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(24px,20px,0) scale(1.08)}100%{transform:translate3d(-18px,34px,0) scale(.96)}}
+@keyframes signoff-heart-drift{0%,100%{transform:translateY(0) rotate(13deg) scale(1)}50%{transform:translateY(-7px) rotate(20deg) scale(1.05)}}
+
+/* The OnlyFans card has a second, stranger little life. */
+.onlyfans-focus-shade{position:fixed;inset:0;z-index:48;background:rgba(6,4,11,.62);opacity:0;pointer-events:none;transition:opacity .32s ease;backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
+#onlyfans-card{position:relative;isolation:isolate;transform-origin:50% 50%;will-change:transform,filter,opacity;transition:transform .34s var(--spring),border-color .28s,box-shadow .34s,background .3s}
+#onlyfans-card.is-hovered{z-index:52;transform:translateY(-4px) scale(1.018);border-color:#f3e5ff;box-shadow:0 0 0 1px #e5caff66,0 0 16px #e6c9ff9c,0 0 42px #c59af36b,0 26px 60px #040209b3;background:linear-gradient(145deg,#392d49,#241e32)}
+#onlyfans-card .onlyfans-spotlight{position:absolute;z-index:0;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle 190px at var(--spot-x,50%) var(--spot-y,50%),#fff3 0%,#ddc8ff2d 24%,#ddc8ff0c 48%,transparent 76%);mix-blend-mode:screen;transition:opacity .28s ease}
+#onlyfans-card.is-hovered .onlyfans-spotlight{opacity:1}
+#onlyfans-card .onlyfans-edge-shine{position:absolute;z-index:3;top:0;left:-75%;width:70%;height:2px;border-radius:50%;background:linear-gradient(90deg,transparent,#fff,#e7caff,transparent);box-shadow:0 0 9px #e3c4ff;opacity:0;pointer-events:none}
+#onlyfans-card.is-hovered .onlyfans-edge-shine{opacity:1;animation:onlyfans-edge-sweep 2.6s ease-in-out infinite}
+@keyframes onlyfans-edge-sweep{0%{left:-75%;opacity:0}12%{opacity:1}78%{opacity:.9}100%{left:110%;opacity:0}}
+#onlyfans-card .onlyfans-glitch-scan{position:absolute;z-index:3;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,transparent 0 7px,#f3d9ff18 8px,#fff0 10px);mix-blend-mode:screen}
+#onlyfans-card>.link-icon,#onlyfans-card>h3,#onlyfans-card>p,#onlyfans-card>.link-meta{position:relative;z-index:4}
+#onlyfans-card .onlyfans-tagline-text{display:inline-block;min-height:1.5em;transition:opacity .12s,filter .12s,color .12s;text-wrap:balance}
+#onlyfans-card.is-glitching{border-color:#e8caff;animation:onlyfans-glitch-twitch .42s steps(2,end);box-shadow:0 0 0 1px #dfc6ff35,0 0 19px #dfc6ff31,0 13px 36px #04020966}
+#onlyfans-card.is-glitching .onlyfans-tagline-text{color:#f9eaff;text-shadow:1px 0 #ff91d7,-1px 0 #95e9ff,0 0 12px #f5d9ffb0;letter-spacing:.035em;filter:blur(.12px)}
+#onlyfans-card.is-glitching .onlyfans-glitch-scan{opacity:.7;animation:onlyfans-scan-flicker .42s steps(3,end)}
+@keyframes onlyfans-glitch-twitch{0%,100%{transform:translateY(0)}18%{transform:translate(1px,-1px) skewX(-.7deg)}36%{transform:translate(-1px,0) skewX(.5deg)}62%{transform:translate(1px,1px)}82%{transform:translate(-.5px,0)}}
+@keyframes onlyfans-scan-flicker{0%,100%{opacity:0}20%,58%{opacity:.72}38%,76%{opacity:.2}}
+#onlyfans-card.is-melting{z-index:52;overflow:visible;pointer-events:none;filter:url(#onlyfans-liquid-filter);border-color:#e7caff;box-shadow:0 0 28px #dfbaff75;transition:transform 1.08s cubic-bezier(.48,.02,.83,.32),opacity .82s ease .18s,border-radius .8s ease,box-shadow .7s ease;transform:translateY(112px) scaleY(.075) scaleX(.9) rotate(2deg);transform-origin:50% 72%;opacity:0;border-radius:48% 52% 60% 40%/60% 40% 70% 30%}
+#onlyfans-card.is-reforming{z-index:1;animation:onlyfans-resurface .72s cubic-bezier(.18,.9,.26,1.2) both;filter:url(#onlyfans-liquid-filter)}
+@keyframes onlyfans-resurface{0%{opacity:0;transform:translateY(48px) scaleY(.18) scaleX(.9);border-radius:50% 50% 64% 36%}52%{opacity:.9;transform:translateY(-5px) scaleY(1.05) scaleX(1.02);border-radius:35% 65% 40% 60%}76%{transform:translateY(2px) scaleY(.96)}100%{opacity:1;transform:translateY(0) scale(1);border-radius:28px 28px 11px 28px}}
+.onlyfans-liquid-droplet{position:fixed;z-index:54;display:block;width:var(--drop-width,12px);height:var(--drop-height,23px);left:var(--drop-x);top:var(--drop-y);border-radius:54% 46% 62% 38%/42% 45% 55% 58%;background:linear-gradient(145deg,#fff0ff,#e1c5ff 42%,#bb91e8 78%,#f2c6df);box-shadow:inset 1px 1px 3px #fff9,0 5px 14px #bb91e85c;pointer-events:none;animation:onlyfans-liquid-fall 1.24s cubic-bezier(.48,.02,.7,.48) forwards}
+@keyframes onlyfans-liquid-fall{0%{opacity:0;transform:translate3d(0,-5px,0) scale(.48,.28)}13%{opacity:.96;transform:translate3d(0,-1px,0) scale(.88,1.45)}36%{opacity:.92;transform:translate3d(var(--drop-drift),17px,0) scale(1.08,.94)}68%{opacity:.68;transform:translate3d(calc(var(--drop-drift)*1.35),calc(var(--drop-fall)*.62),0) scale(.82,1.5)}100%{opacity:0;transform:translate3d(calc(var(--drop-drift)*1.7),var(--drop-fall),0) scale(.48,1.9)}}
+@media(hover:none),(pointer:coarse){.onlyfans-focus-shade{display:none}#onlyfans-card{will-change:auto}}
+
+/* Respect reduced-motion settings: keep the spotlight, skip the glitches and melt. */
+@media(prefers-reduced-motion:reduce){
+ body:before,body:after{animation:none!important}
+ .signoff:after{animation:none!important}
+ .onlyfans-focus-shade{backdrop-filter:none;-webkit-backdrop-filter:none}
+ #onlyfans-card,#onlyfans-card.is-hovered,#onlyfans-card.is-melting,#onlyfans-card.is-reforming{animation:none!important;transition:none!important;filter:none!important;transform:none!important;opacity:1!important}
+ #onlyfans-card .onlyfans-edge-shine{animation:none!important}
+}
 </style>
 
 </head>
 <body class="">
+<div class="onlyfans-focus-shade" aria-hidden="true"></div>
 
 
 
@@ -292,9 +340,12 @@ section[id]{scroll-margin-top:104px}main.wrap>section:not(.hero){padding:21px 0}
       <span class="link-meta"><span class="mini-dot"></span> spotify profile</span>
     </a>
     <a class="link-card" id="onlyfans-card" href="/OnlyFans/" aria-label="OnlyFans">
+      <span class="onlyfans-spotlight" aria-hidden="true"></span>
+      <span class="onlyfans-edge-shine" aria-hidden="true"></span>
+      <span class="onlyfans-glitch-scan" aria-hidden="true"></span>
       <span class="link-icon" aria-hidden="true">♡</span>
       <h3><span class="onlyfans-glitter"><span class="onlyfans-glitter-text">OnlyFans</span></span></h3>
-      <p><span class="onlyfans-tagline-text" aria-live="polite">I don't need to explain</span></p>
+      <p><span class="onlyfans-tagline-text" aria-live="off">I don't need to explain</span></p>
       <span class="link-meta"><span class="mini-dot"></span> rent is due ;3</span>
     </a>
   </div>
@@ -582,59 +633,189 @@ section[id]{scroll-margin-top:104px}main.wrap>section:not(.hero){padding:21px 0}
 (()=> {
   const card = document.getElementById('onlyfans-card');
   const tagline = card && card.querySelector('.onlyfans-tagline-text');
-  if (!card || !tagline) return;
+  const shade = document.querySelector('.onlyfans-focus-shade');
+  const displacement = document.getElementById('onlyfans-liquid-displacement');
+  if (!card || !tagline || !shade) return;
 
   const originalText = "I don't need to explain";
-  const hoverText = "its not real";
-  let hoverTimer = null;
-  let resetTimer = null;
-  let textTimer = null;
-  let showingHoverText = false;
+  const glitchMessages = [
+    "it's not real.",
+    "it's fake.",
+    "this isn't a real page.",
+    "you saw nothing.",
+    "there's nothing here."
+  ];
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let hovered = false;
+  let focused = false;
+  let glitchTimer = null;
+  let glitchResetTimer = null;
+  let meltTimer = null;
+  let reformTimer = null;
+  let filterFrame = 0;
 
-  const clearTimer = timer => {
-    if (timer !== null) window.clearTimeout(timer);
+  const randomBetween = (min,max) => min + Math.random() * (max - min);
+  const clearTimer = key => {
+    if (key !== null) window.clearTimeout(key);
     return null;
   };
 
-  function switchText(nextText) {
-    if (tagline.textContent === nextText) {
-      showingHoverText = nextText === hoverText;
-      return;
-    }
-    showingHoverText = nextText === hoverText;
-    textTimer = clearTimer(textTimer);
-    tagline.classList.add('is-switching');
-    textTimer = window.setTimeout(() => {
-      tagline.textContent = nextText;
-      window.requestAnimationFrame(() => {
-        tagline.classList.remove('is-switching');
-        textTimer = null;
-      });
-    }, 180);
+  function clearGlitch(){
+    glitchTimer = clearTimer(glitchTimer);
+    glitchResetTimer = clearTimer(glitchResetTimer);
+    card.classList.remove('is-glitching');
+    tagline.textContent = originalText;
   }
 
-  card.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse') return;
-    hoverTimer = clearTimer(hoverTimer);
-    resetTimer = clearTimer(resetTimer);
-    if (showingHoverText) return;
+  function scheduleGlitch(delay){
+    glitchTimer = clearTimer(glitchTimer);
+    if (!finePointer || reducedMotion || hovered || focused || document.hidden) return;
+    glitchTimer = window.setTimeout(runGlitch, typeof delay === 'number' ? delay : randomBetween(10500,20500));
+  }
 
-    hoverTimer = window.setTimeout(() => {
-      hoverTimer = null;
-      switchText(hoverText);
-    }, 2000);
+  function runGlitch(){
+    glitchTimer = null;
+    if (!finePointer || reducedMotion || hovered || focused || document.hidden) return;
+    const message = glitchMessages[Math.floor(Math.random() * glitchMessages.length)];
+    tagline.textContent = message;
+    card.classList.add('is-glitching');
+    glitchResetTimer = window.setTimeout(() => {
+      glitchResetTimer = null;
+      card.classList.remove('is-glitching');
+      tagline.textContent = originalText;
+      scheduleGlitch(randomBetween(11000,23000));
+    }, randomBetween(420,690));
+  }
+
+  function updateSpotlight(event){
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', (event.clientX - rect.left) + 'px');
+    card.style.setProperty('--spot-y', (event.clientY - rect.top) + 'px');
+  }
+
+  function stopFilterAnimation(){
+    if (filterFrame) window.cancelAnimationFrame(filterFrame);
+    filterFrame = 0;
+    if (displacement) displacement.setAttribute('scale','0');
+  }
+
+  function animateDisplacement(from,to,duration){
+    if (!displacement || reducedMotion) return;
+    if (filterFrame) window.cancelAnimationFrame(filterFrame);
+    const start = performance.now();
+    function frame(now){
+      const progress = Math.min(1,(now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 2.2);
+      const value = from + (to - from) * eased;
+      displacement.setAttribute('scale', String(value.toFixed(2)));
+      if (progress < 1) filterFrame = window.requestAnimationFrame(frame);
+      else filterFrame = 0;
+    }
+    filterFrame = window.requestAnimationFrame(frame);
+  }
+
+  function releaseDroplets(rect){
+    const count = 6;
+    for (let i = 0; i < count; i++){
+      const drop = document.createElement('span');
+      drop.className = 'onlyfans-liquid-droplet';
+      drop.setAttribute('aria-hidden','true');
+      const x = rect.left + rect.width * (0.13 + (0.74 * i / (count - 1))) + randomBetween(-10,10);
+      const y = rect.bottom - randomBetween(8,22);
+      drop.style.setProperty('--drop-x', x + 'px');
+      drop.style.setProperty('--drop-y', y + 'px');
+      drop.style.setProperty('--drop-width', randomBetween(8,16) + 'px');
+      drop.style.setProperty('--drop-height', randomBetween(16,28) + 'px');
+      drop.style.setProperty('--drop-drift', randomBetween(-22,22) + 'px');
+      drop.style.setProperty('--drop-fall', randomBetween(115,190) + 'px');
+      document.body.appendChild(drop);
+      window.setTimeout(() => drop.remove(),1450);
+    }
+  }
+
+  function cancelLiquid(){
+    meltTimer = clearTimer(meltTimer);
+    reformTimer = clearTimer(reformTimer);
+    card.classList.remove('is-melting','is-reforming');
+    stopFilterAnimation();
+  }
+
+  function beginMelt(){
+    if (reducedMotion || !finePointer) {
+      scheduleGlitch(randomBetween(9000,16000));
+      return;
+    }
+    const rect = card.getBoundingClientRect();
+    clearGlitch();
+    card.setAttribute('aria-busy','true');
+    card.classList.remove('is-hovered');
+    card.classList.add('is-melting');
+    releaseDroplets(rect);
+    animateDisplacement(0,48,980);
+
+    meltTimer = window.setTimeout(() => {
+      meltTimer = null;
+      card.classList.remove('is-melting');
+      card.classList.add('is-reforming');
+      animateDisplacement(48,0,560);
+      reformTimer = window.setTimeout(() => {
+        reformTimer = null;
+        card.classList.remove('is-reforming');
+        card.removeAttribute('aria-busy');
+        stopFilterAnimation();
+        scheduleGlitch(randomBetween(9000,17000));
+      },740);
+    },1080);
+  }
+
+  function enterFocus(event){
+    if (event && event.pointerType && event.pointerType !== 'mouse') return;
+    hovered = true;
+    cancelLiquid();
+    clearGlitch();
+    stopFilterAnimation();
+    card.classList.add('is-hovered');
+    document.body.classList.add('onlyfans-focus-mode');
+    if (event && typeof event.clientX === 'number') updateSpotlight(event);
+  }
+
+  function leaveFocus(event){
+    if (event && event.pointerType && event.pointerType !== 'mouse') return;
+    hovered = false;
+    if (focused) return;
+    document.body.classList.remove('onlyfans-focus-mode');
+    card.classList.remove('is-hovered');
+    beginMelt();
+  }
+
+  if (finePointer && !reducedMotion) scheduleGlitch(randomBetween(8500,15000));
+
+  card.addEventListener('pointerenter',enterFocus);
+  card.addEventListener('pointermove',event => {
+    if (hovered && event.pointerType === 'mouse') updateSpotlight(event);
+  });
+  card.addEventListener('pointerleave',leaveFocus);
+
+  card.addEventListener('focus',() => {
+    focused = true;
+    hovered = false;
+    clearGlitch();
+    cancelLiquid();
+    card.classList.add('is-hovered');
+    document.body.classList.add('onlyfans-focus-mode');
+  });
+  card.addEventListener('blur',() => {
+    focused = false;
+    if (hovered) return;
+    document.body.classList.remove('onlyfans-focus-mode');
+    card.classList.remove('is-hovered');
+    scheduleGlitch(randomBetween(10000,17000));
   });
 
-  card.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse') return;
-    hoverTimer = clearTimer(hoverTimer);
-    if (!showingHoverText) return;
-
-    resetTimer = clearTimer(resetTimer);
-    resetTimer = window.setTimeout(() => {
-      resetTimer = null;
-      switchText(originalText);
-    }, 5000);
+  document.addEventListener('visibilitychange',() => {
+    if (document.hidden) clearGlitch();
+    else if (!hovered && !focused) scheduleGlitch(randomBetween(9000,16000));
   });
 })();
 </script>
@@ -677,4 +858,11 @@ section[id]{scroll-margin-top:104px}main.wrap>section:not(.hero){padding:21px 0}
 <script>
 
 </script>
+
+<svg class="onlyfans-filter-defs" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;overflow:hidden">
+  <filter id="onlyfans-liquid-filter" x="-25%" y="-25%" width="150%" height="180%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018 0.085" numOctaves="2" seed="13" result="liquid-noise"/>
+    <feDisplacementMap id="onlyfans-liquid-displacement" in="SourceGraphic" in2="liquid-noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 </body></html>
