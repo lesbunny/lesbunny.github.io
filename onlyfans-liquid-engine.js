@@ -87,7 +87,7 @@ function render(){
 }
 function seed(rect){
   spacing=clamp(Math.min(rect.width,rect.height)/21,8.2,9.2);radius=spacing*2.2;radius2=radius*radius;mass=spacing*spacing;
-  poly=4/(Math.PI*Math.pow(radius,8));spiky=30/(Math.PI*Math.pow(radius,5));rho0=restDensity();
+  poly=4/(Math.PI*Math.pow(radius,8));spiky=30/(Math.PI*Math.pow(radius,5));rho0=restDensity();cols=Math.max(1,Math.ceil(w/radius)+1);rows=Math.max(1,Math.ceil((h+radius*8)/radius)+1);
   const corner=clamp(Math.min(rect.width,rect.height)*.15,12,32),palette=['#e9d8ff','#d7baff','#cba7f0','#e7bdda','#b99be9','#f1d8ee'],xs=[],ys=[];
   for(let y=spacing*.55;y<rect.height-spacing*.35;y+=spacing)for(let x=spacing*.55;x<rect.width-spacing*.35;x+=spacing){
     const nx=clamp(x,corner,rect.width-corner),ny=clamp(y,corner,rect.height-corner),dx=x-nx,dy=y-ny;if(dx*dx+dy*dy>corner*corner)continue;

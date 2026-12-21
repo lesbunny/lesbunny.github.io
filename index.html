@@ -228,6 +228,7 @@ body:after{animation:site-bloom-drift 34s ease-in-out -11s infinite alternate-re
 .onlyfans-reload{width:100%;font:inherit;text-align:left;color:var(--ink);cursor:pointer;border:1px solid #ddc8ff66;background:radial-gradient(ellipse at 100% 0%,#ddc8ff27,transparent 52%),linear-gradient(145deg,#30273a,#211d2c)}
 .onlyfans-reload .link-icon{display:grid;place-items:center;color:var(--primary);background:var(--primary-container);font-size:26px}
 .onlyfans-reload:hover .link-icon{transform:rotate(180deg) scale(1.08)}
+.onlyfans-reload:after{content:'↻';color:var(--primary)}
 .onlyfans-reload:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
 </style>
 
@@ -626,6 +627,15 @@ body:after{animation:site-bloom-drift 34s ease-in-out -11s infinite alternate-re
   const hoverMessages = ["it's not real.", "it's fake.", "this isn't a real page.", "you saw nothing."];
   const idleMessages = ["it's not real.", "it's fake.", "there's nothing here.", "you saw nothing."];
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const toast = document.getElementById('toast');
+  let noticeTimer = null;
+  function showNotice(message){
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    noticeTimer = clearTimer(noticeTimer);
+    noticeTimer = window.setTimeout(() => toast.classList.remove('show'), 2800);
+  }
   let hovered = false;
   let melting = false;
   let hoverTimer = null;
@@ -684,7 +694,7 @@ body:after{animation:site-bloom-drift 34s ease-in-out -11s infinite alternate-re
     card.hidden = false;
     melting = false;
     setOriginalText();
-    if (typeof window.showToast === 'function') window.showToast(message);
+    showNotice(message);
     scheduleIdleGlitch(randomBetween(17000,28000));
   }
   function startLiquidSimulation(){
