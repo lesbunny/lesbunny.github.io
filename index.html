@@ -1094,9 +1094,9 @@ main.wrap>section:not(.hero){padding:19px 0}
         fakeResetTimer=null;
         if(hovered||document.hidden) return;
         setTaglineText(originalText);
-        scheduleIdleChange(randomBetween(14000,30000));
+        scheduleIdleChange(randomBetween(7000,11000));
       },randomBetween(2600,4200));
-    },typeof delay==='number'?delay:randomBetween(16000,30000));
+    },typeof delay==='number'?delay:randomBetween(7000,11000));
   }
   function updateSpotlight(event){
     const r=card.getBoundingClientRect();
@@ -1129,7 +1129,7 @@ main.wrap>section:not(.hero){padding:19px 0}
     document.body.classList.remove('onlyfans-focus-mode');
     card.classList.remove('is-focused');
     setOriginalText();
-    scheduleIdleChange(randomBetween(14000,26000));
+    scheduleIdleChange(randomBetween(7000,11000));
   }
   function handleVisibilityChange(){
     if(document.hidden){
@@ -1137,7 +1137,7 @@ main.wrap>section:not(.hero){padding:19px 0}
       if(!hovered)setOriginalText();
     } else if(!hovered){
       setOriginalText();
-      scheduleIdleChange(randomBetween(14000,26000));
+      scheduleIdleChange(randomBetween(7000,11000));
     }
   }
 
@@ -1145,7 +1145,7 @@ main.wrap>section:not(.hero){padding:19px 0}
   card.addEventListener('pointermove',moveFocus);
   card.addEventListener('pointerleave',leaveFocus);
   document.addEventListener('visibilitychange',handleVisibilityChange);
-  scheduleIdleChange(randomBetween(15000,27000));
+  scheduleIdleChange(randomBetween(7000,11000));
 })();
 </script>
 <script>
