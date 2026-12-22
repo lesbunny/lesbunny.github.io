@@ -158,7 +158,7 @@
       const parameters = new URLSearchParams(window.location.search);
 
       if (parameters.get("redirect") === "1") {
-        window.location.replace(destination.href);
+        document.documentElement.dataset.redirectTarget = destination.href;
       }
     })();
   </script>
