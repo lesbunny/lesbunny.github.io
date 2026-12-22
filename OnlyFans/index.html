@@ -1,75 +1,94 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght@17..18,400..700&display=swap" rel="stylesheet">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#14111b">
-    <link rel="icon" type="image/png" href="https://static2.onlyfans.com/static/prod/f/202612181411-3969ebaa88/icons/favicon-32x32.png" sizes="32x32">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="https://static2.onlyfans.com/static/prod/f/202612181411-3969ebaa88/icons/favicon-32x32.png" sizes="32x32">
   <title>OnlyFans</title>
   <style>
-:root{color-scheme:dark;--bg:#14111b;--ink:#f7f0fc;--muted:#b8aabf;--primary:#ddc8ff;--primary-container:#49395f;--on-primary:#34234b;--secondary:#f2c6df}
-*{box-sizing:border-box}html{min-height:100%;color-scheme:dark}
-body{position:relative;isolation:isolate;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;overflow-x:hidden;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
-.of-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#14111b}
-.of-backdrop:before{content:"";position:absolute;inset:-18px;background:url("/OnlyFans/creator-background.webp") center/cover no-repeat;filter:brightness(.94) saturate(.94) contrast(.98);transform:scale(1.005)}
-.of-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#14111b14,#14111b38),radial-gradient(ellipse at 50% 48%,#14111b05,#0d0a132b 90%)}
-.error-card{position:relative;z-index:2;width:min(100%,470px);padding:35px 34px 28px;overflow:hidden;border:1px solid #ddc8ff33;border-radius:34px 34px 34px 12px;background:radial-gradient(ellipse at 100% 0%,#ddc8ff22,transparent 48%),linear-gradient(145deg,#2b2337e8,#1d1826ed);box-shadow:0 30px 90px #05030a70,inset 0 1px 0 #ffffff12;backdrop-filter:blur(8px) saturate(1.08);-webkit-backdrop-filter:blur(8px) saturate(1.08);text-align:center}
-.error-card:before{content:"";position:absolute;left:-45px;top:-75px;width:190px;height:190px;pointer-events:none;border-radius:43% 57% 60% 40%/51% 42% 58% 49%;background:radial-gradient(circle at 60% 65%,#ddc8ff33,#f2c6df12 56%,transparent 72%);transform:rotate(20deg)}
-.error-mark{position:relative;display:grid;place-items:center;width:60px;height:60px;margin:0 auto 19px;border:1px solid #ddc8ff3b;border-radius:22px 22px 22px 7px;background:linear-gradient(145deg,#e5d6ff,#c6aaf2 74%,#b391dd);color:#3c2b52;font-size:27px;font-weight:700;box-shadow:inset 0 1px 0 #ffffffb3,0 10px 25px #06030b40;transform:rotate(-4deg)}
-.error-message{position:relative;padding:0 0 19px}.error-message h1{margin:0;color:var(--ink);font-size:clamp(31px,7vw,43px);font-weight:700;letter-spacing:-.06em;line-height:1.08;text-wrap:balance}
-.error-copy{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.65}
-.error-code{display:inline-flex;align-items:center;justify-content:center;min-height:32px;margin:0 auto 22px;padding:0 12px;border:1px solid #ddc8ff29;border-radius:999px;background:#ddc8ff14;color:#e7d8ff;font-size:9px;font-weight:700;letter-spacing:.13em}
-.return-area{padding-top:21px;border-top:1px solid #ddc8ff29}
-.return-link{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:50px;padding:0 20px 0 12px;border:1px solid #ddc8ff70;border-radius:17px 17px 17px 7px;background:var(--primary);color:var(--on-primary);box-shadow:inset 0 1px 0 #ffffff7a,0 8px 24px #05030a38;font-size:12px;font-weight:700;text-decoration:none;transition:transform .28s cubic-bezier(.2,.85,.25,1.28),box-shadow .22s,background .2s}
-.return-arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:11px 11px 11px 5px;background:#34234b1a;color:var(--on-primary);font-size:17px;line-height:1;transition:transform .25s cubic-bezier(.2,.85,.25,1.28),background .2s}
-.return-link:hover{transform:translateY(-3px) rotate(-.5deg);background:#eadfff;box-shadow:inset 0 1px 0 #ffffff8f,0 13px 28px #05030a4d}
-.return-link:hover .return-arrow{transform:translateX(-3px);background:#34234b29}
-.return-link:active{transform:scale(.98)}.return-link:focus-visible{outline:3px solid var(--secondary);outline-offset:4px}
-.toast{position:fixed;left:50%;bottom:23px;z-index:10;width:min(calc(100% - 30px),520px);padding:13px 17px;border:1px solid #ddc8ff3b;border-radius:17px 17px 17px 7px;background:#25202fee;color:var(--ink);box-shadow:0 14px 40px #05030a70;text-align:center;font-size:12px;line-height:1.55;opacity:0;transform:translate(-50%,15px);pointer-events:none;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:toast-fade 4.8s ease both}
-@keyframes toast-fade{0%{opacity:0;transform:translate(-50%,15px)}10%{opacity:1;transform:translate(-50%,0)}88%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,15px)}}
-@media(max-width:520px){body{padding:18px}.error-card{padding:29px 22px 23px;border-radius:27px 27px 27px 10px}.error-mark{width:54px;height:54px;margin-bottom:16px}.error-message h1{font-size:clamp(29px,8.5vw,37px)}.return-link{width:100%}.toast{bottom:16px;font-size:10px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-
-/* Clear screenshot backdrop: only the photo areas are privacy-processed in the asset. */
-.of-backdrop:before{
-  filter:brightness(.99) saturate(.96) contrast(.99);
-  transform:scale(1.005);
-}
-.of-backdrop:after{
-  background:
-    linear-gradient(180deg,#14111b0a,#14111b2d),
-    radial-gradient(ellipse at 50% 48%,#14111b03,#0d0a131c 90%);
-}
-.error-card{
-  background:linear-gradient(145deg,#272330ed,#1d1a25f0);
-  box-shadow:0 18px 52px #05030a65,inset 0 1px 0 #ffffff12;
-  backdrop-filter:blur(2px) saturate(1.04);
-  -webkit-backdrop-filter:blur(2px) saturate(1.04);
-}
-
-</style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      color: #24262b;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      border-top: 1px solid #f1f1f1;
+      background: #fff;
+      display: grid;
+      place-items: start center;
+      padding: 49px 22px 40px;
+    }
+    main {
+      width: min(100%, 760px);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 15px;
+      color: #24262b;
+      font-size: 30px;
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -.55px;
+    }
+    h2 {
+      margin: 0 0 32px;
+      color: #24262b;
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 8px;
+      color: #8b98a9;
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+    a {
+      display: inline-block;
+      color: #00a9ed;
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 400;
+      text-decoration: none;
+      transition: color .16s ease, transform .2s cubic-bezier(.2,.8,.2,1);
+    }
+    a:hover {
+      color: #008cc9;
+      transform: translateY(-1px);
+      text-decoration: underline;
+    }
+    a:active { transform: translateY(0); }
+    a:focus-visible {
+      border-radius: 3px;
+      outline: 2px solid #00a9ed;
+      outline-offset: 4px;
+    }
+    @media (max-width: 520px) {
+      body { padding: 48px 20px 32px; }
+      h1 { font-size: 29px; }
+      h2 { margin-bottom: 29px; font-size: 17px; }
+      p, a { font-size: 15px; }
+    }
+  </style>
 </head>
 <body>
-
-  <div class="of-backdrop" aria-hidden="true"></div>
-  <div class="toast" role="status" aria-live="polite">if it didn't redirect to my OnlyFans that's probs bc ur a weirdo</div>
-  <main class="error-card">
-    <div class="error-mark" aria-hidden="true">୨୧</div>
-    <section class="error-message" aria-labelledby="error-title">
-      <h1 id="error-title">Error while loading</h1>
-      <p class="error-copy">This creator page isn't available right now.</p>
-    </section>
-    <div class="error-code" aria-label="Error code">OF-404</div>
-    <div class="return-area">
-      <a class="return-link" href="/">
-        <span class="return-arrow" aria-hidden="true">←</span>
-        <span>Return to my website</span>
-      </a>
-    </div>
+  <main aria-labelledby="page-title">
+    <h1 id="page-title">Sorry</h1>
+    <h2>this page is not available</h2>
+    <p>The link you followed may be broken, or the page may have been removed.</p>
+    <a href="/">Go back to OnlyFans.com</a>
   </main>
 </body>
 </html>
