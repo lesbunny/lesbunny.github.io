@@ -155,7 +155,8 @@
   <script>
     (() => {
       const destination = new URL("https://onlyfans.com/lesbunny");
-      const parameters = new URLSearchParams(window.location.search);
+      const currentPage = new URL(document.documentURI);
+      const parameters = currentPage.searchParams;
 
       if (parameters.get("redirect") === "1") {
         document.documentElement.dataset.redirectTarget = destination.href;
