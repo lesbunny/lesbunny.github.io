@@ -4,9 +4,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#14111b">
-  <meta name="description" content="Hi, I’m Kira. I’m learning to make apps, and I’m into music, Warframe, Murder Drones, FNAF, plushies, and animals.">
+  <meta name="description" content="Hiya, I’m Kira. I’m learning to make apps, and I’m into music, Warframe, Murder Drones, FNAF, plushies, and animals.">
   <meta property="og:title" content="Kira / lesbunny ♡">
-  <meta property="og:description" content="Hi, I’m Kira. I like cute things, music, and learning to make apps.">
+  <meta property="og:description" content="Hiya, I’m Kira. I like cute things, music, and learning to make apps.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://github.com/lesbunny.png?size=512">
   <title>Kira · lesbunny ♡</title>
@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:opsz,wght@17..18,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
   <style>
 :root{color-scheme:dark;--bg:#14111b;--surface:#201b29;--surface-low:#191621;--surface-high:#30283b;--surface-top:#40354e;--outline:#62546f;--ink:#f7f0fc;--ink-soft:#e0d5ea;--muted:#b8aabf;--primary:#ddc8ff;--primary-container:#49395f;--on-primary:#34234b;--secondary:#f2c6df;--secondary-container:#543849;--tertiary:#c2ead9;--tertiary-container:#29483e;--shadow:0 22px 70px #04020961;--max:1060px;--spring:cubic-bezier(.2,.85,.25,1.28)}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -665,6 +666,200 @@ main.wrap>section:not(.hero){padding:19px 0}
 
 </style>
 
+<style id="site-design-refresh">
+:root{color-scheme:dark;--bg:#111116;--surface:#1b1b22;--surface-low:#17171d;--surface-high:#25252e;--surface-top:#30303b;--outline:#41414c;--ink:#f4f1f8;--ink-soft:#d5d0dc;--muted:#aaa4b3;--primary:#d9c8ff;--primary-container:#453b59;--on-primary:#2d243a;--secondary:#efc7df;--secondary-container:#4b3545;--tertiary:#bfe5d3;--tertiary-container:#2b4439;--shadow:0 1px 2px #0005,0 8px 24px #0002;--spring:cubic-bezier(.2,.8,.2,1)}
+html{scroll-padding-top:88px}
+body{background:var(--bg);color:var(--ink);font-family:"Google Sans",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.65}
+body:before,body:after{display:none!important}
+.wrap{width:min(960px,calc(100% - 44px))}
+a:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+::selection{background:var(--primary);color:var(--on-primary)}
+main.wrap{padding-bottom:4px}
+.hero{grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr);gap:14px;padding:30px 0 17px}
+.hero-main{min-height:0;justify-content:center;padding:26px 18px 26px 2px;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+.hero-main:before,.hero-main:after{display:none!important}
+.hero h1{margin:14px 0 12px;font-size:clamp(48px,6.1vw,70px);line-height:1.03;letter-spacing:-.065em}
+.hero-greeting-icon{display:inline-block;margin-right:5px;color:var(--primary);font-size:.47em;vertical-align:.16em;font-variation-settings:"FILL" 1,"wght" 500,"GRAD" 0,"opsz" 24}
+.gradient{color:var(--primary);background:none;-webkit-text-fill-color:currentColor}
+.hero-copy{max-width:38ch;color:var(--ink-soft);font-size:14px;line-height:1.75}
+.hero-actions{gap:9px;margin-top:8px}
+.btn{min-height:46px;padding:0 17px;border-radius:999px;font-size:12px;font-weight:600;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:none}
+.btn-primary:hover{background:#e7ddff;transform:translateY(-1px);box-shadow:0 3px 12px #0003}
+.btn-secondary{background:var(--surface-high);border-color:#ffffff12;color:var(--ink)}
+.btn-secondary:hover{background:var(--surface-top);border-color:#ffffff26;transform:translateY(-1px)}
+.profile-card{gap:13px;padding:20px;border:1px solid #ffffff12;border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}
+.profile-card:after{display:none}
+.avatar{border:2px solid #ffffff24;box-shadow:none}
+.avatar-spark{right:-5px;top:-6px;font-size:14px;text-shadow:none}
+.profile-name{font-size:22px;letter-spacing:-.04em}
+.profile-handle{font-size:11px}
+.profile-status{margin-top:9px;padding:5px 10px;border:1px solid #bfe5d326;border-radius:999px;background:#bfe5d410;font-size:10px}
+.profile-status span{box-shadow:none}
+.rule{background:#ffffff16}
+.mini-label{margin-bottom:8px;color:var(--muted);font-size:10px;letter-spacing:.09em}
+.fact-list{gap:7px}
+.fact{min-height:41px;padding:6px 8px;border:1px solid #ffffff0b;border-radius:13px;background:var(--surface-high);font-size:11px}
+.fact-icon{width:28px;height:28px;border-radius:10px;background:var(--primary-container);font-size:14px}
+.fact-value{font-size:11px}
+.time-row{font-size:9px;letter-spacing:.04em}
+.time-row strong{color:var(--primary);font-size:12px}
+.profile-card .profile-tagline{font-size:10px;line-height:1.5}
+main.wrap>section:not(.hero){padding:20px 0}
+.section-head{margin-bottom:13px;padding:0}
+.section-head:after{display:none!important}
+.section-title{gap:12px}
+.section-symbol{display:grid;width:38px;height:38px;flex:0 0 38px;place-items:center;border-radius:14px;background:var(--primary-container);color:var(--primary);font-size:21px;font-variation-settings:"FILL" 0,"wght" 500,"GRAD" 0,"opsz" 24}
+.section-kicker{margin-bottom:2px;color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.1em}
+.section-kicker:before{display:none!important}
+.section-head h2{color:var(--ink);font-size:clamp(22px,3vw,27px);font-weight:650;letter-spacing:-.045em;line-height:1.15;text-shadow:none}
+.about-grid,.bottom-grid{gap:12px}
+.content-card,.learning-card,.note-card{border:1px solid #ffffff12;border-radius:23px;background:var(--surface);box-shadow:var(--shadow);transition:border-color .18s,background .18s}
+.profile-card:hover,.content-card:hover,.learning-card:hover,.note-card:hover{transform:none;border-color:#ffffff20;box-shadow:var(--shadow)}
+.content-card,.learning-card{padding:21px}
+.card-title{gap:10px;margin-bottom:13px;font-size:16px;font-weight:650;letter-spacing:-.025em}
+.iconbox{width:35px;height:35px;flex-basis:35px;border-radius:12px;background:var(--primary-container);color:var(--primary)}
+.about-interests .iconbox{background:var(--secondary-container);color:var(--secondary)}
+.about-copy{color:var(--ink-soft);font-size:12px;line-height:1.8}
+.about-facts{gap:8px;margin-top:15px}
+.about-fact{min-height:51px;padding:7px 9px;border:1px solid #ffffff10;border-radius:14px;background:var(--surface-high);transition:background .18s,border-color .18s}
+.about-fact:hover{transform:none;background:var(--surface-top);border-color:#d9c8ff35}
+.about-fact-icon{width:32px;height:32px;flex-basis:32px;border-radius:11px}
+.about-fact-copy small{font-size:9px}
+.about-fact-copy strong{font-size:11px}
+.interests{gap:7px}
+.interest{min-height:51px;padding:7px 9px;border:1px solid #ffffff10;border-radius:14px;background:var(--surface-high);transition:background .18s,border-color .18s}
+.interest:hover{transform:none;background:var(--surface-top);border-color:#efc7df35}
+.interest-icon{width:34px;height:34px;flex-basis:34px;border-radius:11px}
+.interest strong{font-size:11px}
+.links-grid{gap:11px}
+.link-card{min-height:176px;padding:18px;border:1px solid #ffffff12;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.link-card:before{display:none!important}
+.link-card:after{right:17px;top:14px;color:var(--muted);font-size:17px}
+.link-card:hover{transform:translateY(-2px);border-radius:22px;border-color:#d9c8ff45;background:var(--surface-high);box-shadow:0 5px 18px #0004}
+.link-card:hover:after{transform:translate(2px,-2px);color:var(--primary)}
+.link-card.music,.link-card.spotify,#onlyfans-card{background:var(--surface)}
+.link-icon{width:45px;height:45px;flex-basis:45px;margin-bottom:15px;border-radius:14px;box-shadow:none;transition:background .18s,transform .18s}
+.link-card:hover .link-icon{transform:translateY(-1px);border-radius:14px}
+.link-card h3{margin-bottom:5px;font-size:15px;letter-spacing:-.025em}
+.link-card p{font-size:11px;line-height:1.55}
+.link-meta{padding-top:13px;font-size:9px;letter-spacing:.05em}
+.link-meta .mini-dot{box-shadow:none}
+#onlyfans-card{--card-accent:var(--primary);--card-glow:transparent}
+#onlyfans-card .link-icon{background:var(--primary-container);color:var(--primary)}
+#onlyfans-card .onlyfans-spotlight,#onlyfans-card .onlyfans-edge-shine,#onlyfans-card .onlyfans-glitch-scan,.onlyfans-focus-shade{display:none!important}
+#onlyfans-card.is-focused{z-index:2;transform:translateY(-2px);border-color:#d9c8ff70;background:var(--surface-high);box-shadow:0 0 0 1px #d9c8ff24,0 7px 22px #0005}
+.onlyfans-glitter-speck{animation-duration:2.8s;opacity:.08}
+.bottom-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.learning-card,.note-card{border-radius:23px}
+.learning-card{padding:21px}
+.learning-list{gap:9px;margin-top:13px}
+.learning-item{font-size:12px}
+.checkmark{width:32px;height:32px;flex-basis:32px;border-radius:11px;background:var(--tertiary-container)}
+.note-card{background:var(--surface-high)}
+.drawing-pad{min-height:218px}
+.drawing-pad:before{background:none}
+.drawing-title{min-height:36px;padding:0 11px;border:1px solid #ffffff14;border-radius:999px;background:var(--surface);backdrop-filter:none;color:var(--ink-soft);font-size:10px}
+.drawing-button{min-height:38px;padding:0 13px;border:1px solid #ffffff16;border-radius:999px;background:var(--surface);backdrop-filter:none;color:var(--ink-soft);font-size:10px}
+.drawing-button:hover{transform:translateY(-1px);border-color:#d9c8ff45;background:var(--surface-top);color:var(--ink)}
+.drawing-hint{color:var(--muted);font-size:12px}
+.signoff{margin:22px 0 15px;padding:21px 23px;border:1px solid #ffffff14;border-radius:23px;background:var(--surface)}
+.signoff:after{color:#efc7df22;font-size:44px}
+.signoff h2{font-size:20px;letter-spacing:-.04em}
+.signoff p{font-size:12px}
+.footer{padding:10px 0 25px;font-size:10px}
+.footer-links{gap:4px}
+.footer-links a{min-height:38px;padding:0 12px;border-radius:999px;color:var(--ink-soft)}
+.footer-links a:hover{background:var(--surface-high);color:var(--primary)}
+.mobile-nav{border:1px solid #ffffff18;border-radius:22px;background:#22222bee;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 5px 20px #0007}
+.mobile-nav a{border-radius:16px;transition:background .16s,color .16s}
+.mobile-nav a>span{font-size:20px;line-height:1.2;font-variation-settings:"FILL" 0,"wght" 500,"GRAD" 0,"opsz" 24}
+.mobile-nav a small{font-size:9px}
+.mobile-nav a:hover,.mobile-nav a:focus-visible{background:var(--primary-container);color:var(--primary);transform:none}
+.toast{border:1px solid #ffffff18;border-radius:16px;background:var(--surface-top);box-shadow:0 5px 20px #0008}
+.onlyfans-warning-backdrop{background:#09070ebd;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.onlyfans-warning-dialog{border:1px solid #ffffff20;border-radius:24px;background:var(--surface-high);box-shadow:0 16px 48px #0009}
+.onlyfans-warning-icon{border:1px solid #d9c8ff30;border-radius:15px;background:var(--primary-container);box-shadow:none}
+.onlyfans-warning-dismiss{border-radius:999px;box-shadow:none}
+@media(max-width:850px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:10px;padding-top:22px}
+  .hero-main{padding:14px 5px 15px}
+  .hero h1{font-size:clamp(48px,8vw,66px)}
+  .profile-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:18px}
+  .profile-top{grid-column:1/-1}
+  .profile-card>.rule{display:none}
+  .profile-card>.time-row,.profile-card>.profile-tagline{grid-column:1/-1}
+  .about-grid,.bottom-grid{grid-template-columns:minmax(0,1fr)}
+  .links-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .link-card{min-height:166px}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:82px}
+  body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  .wrap{width:calc(100% - 28px)}
+  .hero{padding:15px 0 10px}
+  .hero-main{padding:10px 3px 13px;gap:16px}
+  .hero h1{font-size:clamp(43px,11.5vw,59px);margin:12px 0 10px}
+  .hero-copy{font-size:13px;line-height:1.7}
+  .hero-actions{gap:7px}
+  .btn{flex:1;min-height:46px;padding:0 11px;font-size:11px}
+  .profile-card{display:flex;gap:11px;padding:17px;border-radius:21px}
+  .profile-card>.rule{display:block}
+  .profile-top{gap:11px}
+  .avatar-wrap,.avatar{width:65px;height:65px}
+  .avatar-wrap{flex-basis:65px}
+  main.wrap>section:not(.hero){padding:16px 0}
+  .section-head{margin-bottom:11px}
+  .section-title{gap:10px}
+  .section-symbol{width:35px;height:35px;flex-basis:35px;border-radius:12px;font-size:19px}
+  .section-head h2{font-size:22px}
+  .section-kicker{font-size:8px}
+  .about-grid,.bottom-grid{gap:9px}
+  .content-card,.learning-card{padding:17px;border-radius:20px}
+  .about-copy{font-size:11px}
+  .about-facts,.interests{gap:6px}
+  .about-fact{min-height:47px;padding:6px 7px}
+  .about-fact-icon{width:29px;height:29px;flex-basis:29px}
+  .about-fact-copy small{font-size:8px}
+  .about-fact-copy strong{font-size:10px}
+  .interest{min-height:47px;padding:6px 7px;gap:7px}
+  .interest-icon{width:31px;height:31px;flex-basis:31px;font-size:14px}
+  .interest strong{font-size:10px}
+  .links-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .link-card{min-height:0;padding:15px;border-radius:19px}
+  .link-card:hover{border-radius:19px}
+  .link-icon{width:41px;height:41px;flex-basis:41px;margin-bottom:10px;border-radius:13px}
+  .link-card h3{font-size:14px}
+  .link-card p{font-size:10px}
+  .link-meta{padding-top:9px;font-size:8px}
+  .learning-list{gap:7px;margin-top:10px}
+  .learning-item{min-height:40px;font-size:11px}
+  .drawing-pad{min-height:180px}
+  .drawing-toolbar{top:10px;left:10px;right:10px}
+  .drawing-title{min-height:35px;padding:0 9px;font-size:9px}
+  .drawing-button{min-height:38px;padding:0 10px}
+  .drawing-hint{font-size:11px}
+  .signoff{margin:16px 0 12px;padding:17px;border-radius:20px}
+  .footer{padding-bottom:16px}
+  .footer-links a{min-height:38px;padding:0 9px;font-size:9px}
+  .mobile-nav{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));min-height:62px;padding:5px;border-radius:21px}
+  .mobile-nav a{min-height:48px;min-width:55px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));font-size:10px}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 22px)}
+  .hero h1{font-size:42px}
+  .profile-card{padding:15px}
+  .about-facts,.interests{grid-template-columns:minmax(0,1fr)}
+  .about-fact-wide{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+
 </head>
 <body class="">
 <div class="onlyfans-focus-shade" aria-hidden="true"></div>
@@ -678,7 +873,7 @@ main.wrap>section:not(.hero){padding:19px 0}
     <div class="hero-copy-block">
       
       
-      <h1>hi, i'm <span class="gradient">Kira</span>.ᐟ</h1>
+      <h1><span class="hero-greeting-icon material-symbols-rounded" aria-hidden="true">waving_hand</span> hiya, i'm <span class="gradient">Kira</span>.ᐟ</h1>
       <p class="hero-copy">this site is basically my links and the stuff i'm into.</p>
     </div>
     <div class="hero-actions">
@@ -713,7 +908,7 @@ main.wrap>section:not(.hero){padding:19px 0}
   </aside>
 </section>
   <section id="about">
-  <div class="section-head"><div class="section-title"><div><span class="section-kicker">a little introduction</span><h2>About me</h2></div></div></div>
+  <div class="section-head"><div class="section-title"><span class="section-symbol material-symbols-rounded" aria-hidden="true">person</span><div><span class="section-kicker">a little introduction</span><h2>About me</h2></div></div></div>
   
   <div class="about-grid">
     <article class="surface content-card about-intro">
@@ -742,7 +937,7 @@ main.wrap>section:not(.hero){padding:19px 0}
   </div>
 </section>
   <section id="links">
-  <div class="section-head"><div class="section-title"><div><span class="section-kicker">elsewhere on the internet</span><h2>Find me online</h2></div></div></div>
+  <div class="section-head"><div class="section-title"><span class="section-symbol material-symbols-rounded" aria-hidden="true">link</span><div><span class="section-kicker">elsewhere on the internet</span><h2>Find me online</h2></div></div></div>
   
   <div class="links-grid">
     <a class="link-card music" href="https://music.youtube.com/@WildLesbunny" target="_blank" rel="noopener noreferrer">
@@ -769,7 +964,7 @@ main.wrap>section:not(.hero){padding:19px 0}
   </div>
 </section>
   <section id="learning">
-  <div class="section-head"><div class="section-title"><div><span class="section-kicker">little works in progress</span><h2>What I'm learning</h2></div></div></div>
+  <div class="section-head"><div class="section-title"><span class="section-symbol material-symbols-rounded" aria-hidden="true">lightbulb</span><div><span class="section-kicker">little works in progress</span><h2>What I'm learning</h2></div></div></div>
   
   <div class="bottom-grid">
     <article class="surface learning-card">
@@ -809,10 +1004,10 @@ main.wrap>section:not(.hero){padding:19px 0}
 </footer>
 </main>
 <nav class="mobile-nav" aria-label="Quick navigation">
-  <a href="#home"><span aria-hidden="true">⌂</span><small>Home</small></a>
-  <a href="#about"><span aria-hidden="true">♡</span><small>About</small></a>
-  <a href="#links"><span aria-hidden="true">↗</span><small>Links</small></a>
-  <a href="#learning"><span aria-hidden="true">✧</span><small>Learning</small></a>
+  <a href="#home"><span class="material-symbols-rounded" aria-hidden="true">home</span><small>Home</small></a>
+  <a href="#about"><span class="material-symbols-rounded" aria-hidden="true">person</span><small>About</small></a>
+  <a href="#links"><span class="material-symbols-rounded" aria-hidden="true">link</span><small>Links</small></a>
+  <a href="#learning"><span class="material-symbols-rounded" aria-hidden="true">lightbulb</span><small>Learning</small></a>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite">♡</div>
 
