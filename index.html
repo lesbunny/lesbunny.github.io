@@ -209,14 +209,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--md-sys-color-primar
 .profile-top{display:flex;align-items:center;gap:11px}
 .profile-name{font-family:"Google Sans Flex",sans-serif;font-size:1.45rem;font-weight:570;letter-spacing:-.045em;line-height:1.1}
 .profile-handle{margin-top:3px;color:var(--md-sys-color-outline);font-size:.82rem}
-.profile-status{
-  display:inline-flex;align-items:center;gap:7px;
-  width:fit-content;margin-top:10px;padding:5px 10px;
-  border:1px solid #c0dfc94a;border-radius:999px;
-  background:#c0dfc914;color:var(--md-sys-color-on-tertiary-container);
-  font-size:.75rem;font-weight:600;
-}
-.profile-status span{width:7px;height:7px;border-radius:50%;background:var(--md-sys-color-tertiary)}
 .profile-facts{display:grid;gap:2px;overflow:hidden;border-radius:14px}
 .profile-fact{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -512,7 +504,7 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
       <article class="card hero-main">
         <div class="card-heading">
           <span class="card-icon"><span class="material-symbols-outlined">waving_hand</span></span>
-          <span class="hero-eyebrow">a little corner of the internet</span>
+          
         </div>
         <h1>hiya, i'm <span class="gradient">Kira</span>.ᐟ</h1>
         <p class="hero-copy">this site is basically my links and the stuff i'm into.</p>
@@ -527,7 +519,6 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
           <div>
             <div class="profile-name">Kira</div>
             <div class="profile-handle">@lesbunny · she/her</div>
-            <a class="profile-status profile-status-link" href="#onlyfans-card"><span></span> it's not real</a>
           </div>
         </div>
         <div class="profile-facts">
@@ -644,7 +635,6 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
         </div>
         <canvas id="guestDrawingCanvas" class="drawing-canvas" aria-label="Drawing area. Draw with a mouse, finger, or stylus."></canvas>
         <div class="drawing-toolbar">
-          <span class="drawing-title"><span class="material-symbols-outlined">edit</span> draw something ♡</span>
           <div class="drawing-actions">
             <button id="drawingSave" class="drawing-button" type="button">save</button>
             <button id="drawingClear" class="drawing-button" type="button">clear</button>
