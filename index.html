@@ -148,13 +148,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--md-sys-color-primar
   isolation:isolate;
 }
 .avatar-shape-stack{
-  position:absolute;inset:-15px;
-  width:calc(100% + 30px);height:calc(100% + 30px);
+  position:absolute;inset:-35px;
+  width:calc(100% + 70px);height:calc(100% + 70px);
   overflow:visible;
   filter:drop-shadow(0 9px 19px color-mix(in srgb,var(--md-sys-color-primary) 24%,transparent));
   pointer-events:none;
 }
 .avatar-shape{
+  opacity:0;
   fill:url(#avatarShapeGradient);
   stroke:var(--md-sys-color-surface-container-lowest);
   stroke-width:5;
@@ -162,9 +163,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--md-sys-color-primar
   transform-box:view-box;
   transform-origin:120px 120px;
 }
-.avatar-shape--flower{animation:avatar-flower-cycle 18s cubic-bezier(.2,0,0,1) infinite}
-.avatar-shape--clover{animation:avatar-clover-cycle 18s cubic-bezier(.2,0,0,1) infinite}
-.avatar-shape--burst{animation:avatar-burst-cycle 18s cubic-bezier(.2,0,0,1) infinite}
+.avatar-shape--flower{opacity:1;animation:avatar-flower-cycle 18s cubic-bezier(.2,0,0,1) infinite}
+.avatar-shape--clover{opacity:0;animation:avatar-clover-cycle 18s cubic-bezier(.2,0,0,1) infinite}
+.avatar-shape--burst{opacity:0;animation:avatar-burst-cycle 18s cubic-bezier(.2,0,0,1) infinite}
 .hero-avatar{
   position:relative;z-index:1;
   width:154px;height:154px;
@@ -529,7 +530,7 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
             </linearGradient>
           </defs>
           <path class="avatar-shape avatar-shape--flower" d="M120 13 C136 13 140 30 145 43 C157 33 175 28 186 40 C198 52 188 69 179 81 C194 88 207 101 201 117 C195 133 177 135 163 131 C168 147 167 166 153 175 C139 184 126 171 120 157 C114 171 101 184 87 175 C73 166 72 147 77 131 C63 135 45 133 39 117 C33 101 46 88 61 81 C52 69 42 52 54 40 C65 28 83 33 95 43 C100 30 104 13 120 13 Z"/>
-          <path class="avatar-shape avatar-shape--clover" d="M120 18 C146 18 157 42 139 76 C173 58 198 70 198 96 C198 122 173 134 139 116 C157 150 146 174 120 174 C94 174 83 150 101 116 C67 134 42 122 42 96 C42 70 67 58 101 76 C83 42 94 18 120 18 Z"/>
+          <path class="avatar-shape avatar-shape--clover" d="M120 14 C151 14 166 43 140 93 C190 67 226 80 226 120 C226 160 190 173 140 147 C166 197 151 226 120 226 C89 226 74 197 100 147 C50 173 14 160 14 120 C14 80 50 67 100 93 C74 43 89 14 120 14 Z"/>
           <path class="avatar-shape avatar-shape--burst" d="M120 8 C134 8 137 26 149 31 C160 36 175 23 185 33 C195 43 181 58 185 70 C189 82 208 87 207 100 C206 113 187 117 181 128 C175 139 186 157 176 166 C166 175 151 162 139 166 C127 170 122 190 109 190 C96 190 91 170 79 166 C67 162 52 175 42 166 C32 157 45 139 39 128 C33 117 14 113 13 100 C12 87 31 82 35 70 C39 58 25 43 35 33 C45 23 60 36 71 31 C83 26 86 8 100 8 C110 8 114 16 120 8 Z"/>
         </svg>
         <img id="profileAvatar" class="hero-avatar" src="https://github.com/lesbunny.png?size=320" alt="Kira's GitHub profile picture" loading="eager" referrerpolicy="no-referrer">
