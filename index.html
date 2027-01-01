@@ -139,58 +139,30 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--md-sys-color-primar
 .hero-star:nth-child(3n){font-size:calc(var(--size,10px) * 1.35);color:var(--md-sys-color-secondary)}
 .hero-star:nth-child(4n){color:var(--md-sys-color-tertiary)}
 @keyframes star-twinkle{0%,100%{opacity:.18;transform:scale(.72) rotate(0)}50%{opacity:.88;transform:scale(1.22) rotate(35deg)}}
-/* M3 Expressive avatar: a bold, animated shape-library moment behind the photo. */
+/* M3 Expressive avatar: real MaterialShapes geometry, used as an image mask. */
 .hero-avatar-frame{
   position:absolute;left:50%;top:48%;z-index:2;
   width:190px;height:190px;
-  display:grid;place-items:center;
   transform:translate(-50%,-50%);
   isolation:isolate;
 }
-.avatar-shape-stack{
-  position:absolute;inset:-35px;
-  width:calc(100% + 70px);height:calc(100% + 70px);
-  overflow:visible;
-  filter:drop-shadow(0 9px 19px color-mix(in srgb,var(--md-sys-color-primary) 24%,transparent));
-  pointer-events:none;
+.hero-avatar-art{
+  display:block;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 9px 16px #0005);
 }
-.avatar-shape{
-  opacity:0;
-  fill:url(#avatarShapeGradient);
-  stroke:var(--md-sys-color-surface-container-lowest);
-  stroke-width:5;
+.avatar-shape-back{fill:var(--md-sys-color-secondary-container)}
+.avatar-shape-main{
+  fill:var(--md-sys-color-primary-container);
+  stroke:var(--md-sys-color-outline-variant);
+  stroke-width:2;
   stroke-linejoin:round;
-  transform-box:view-box;
-  transform-origin:120px 120px;
 }
-.avatar-shape--flower{opacity:1;animation:avatar-flower-cycle 18s cubic-bezier(.2,0,0,1) infinite}
-.avatar-shape--clover{opacity:0;animation:avatar-clover-cycle 18s cubic-bezier(.2,0,0,1) infinite}
-.avatar-shape--burst{opacity:0;animation:avatar-burst-cycle 18s cubic-bezier(.2,0,0,1) infinite}
-.hero-avatar{
-  position:relative;z-index:1;
-  width:154px;height:154px;
-  object-fit:cover;
-  border:5px solid var(--md-sys-color-surface-container-lowest);
-  border-radius:50%;
-  background:var(--md-sys-color-primary-container);
-  box-shadow:0 5px 18px #0005;
-}
-.avatar-fallback{display:grid;place-items:center;color:var(--md-sys-color-on-primary-container);font-size:48px}
-@keyframes avatar-flower-cycle{
-  0%,27%{opacity:1;transform:rotate(-7deg) scale(1)}
-  34%{opacity:0;transform:rotate(8deg) scale(.88)}
-  96%{opacity:0;transform:rotate(8deg) scale(.88)}
-  100%{opacity:1;transform:rotate(-7deg) scale(1)}
-}
-@keyframes avatar-clover-cycle{
-  0%,29%{opacity:0;transform:rotate(-28deg) scale(.84)}
-  36%,59%{opacity:1;transform:rotate(0deg) scale(1.02)}
-  66%,100%{opacity:0;transform:rotate(24deg) scale(.88)}
-}
-@keyframes avatar-burst-cycle{
-  0%,61%{opacity:0;transform:rotate(-18deg) scale(.84)}
-  68%,91%{opacity:1;transform:rotate(5deg) scale(1)}
-  98%,100%{opacity:0;transform:rotate(18deg) scale(.88)}
+.hero-avatar-image{pointer-events:none}
+.avatar-fallback{
+  fill:var(--md-sys-color-on-primary-container);
+  font-family:"Google Sans Flex","Google Sans",system-ui,sans-serif;
+  font-size:58px;font-weight:550;
+  text-anchor:middle;dominant-baseline:central;
 }
 .hero-content{
   position:relative;z-index:5;
@@ -434,7 +406,6 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
   body{padding-bottom:calc(79px + env(safe-area-inset-bottom))}
   .hero-banner{height:225px}
   .hero-avatar-frame{width:152px;height:152px;top:45%}
-  .hero-avatar{width:118px;height:118px}
   .hero-content{width:calc(100% - 24px);margin-top:-38px;gap:9px}
   .card{padding:18px;border-radius:23px;gap:12px}
   .hero-main{padding:20px}
@@ -521,23 +492,26 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
       <span class="hero-star" style="--x:91%;--y:20%;--size:9px;--duration:5.8s;--delay:-1.3s">✧</span>
       <span class="hero-star" style="--x:95%;--y:79%;--size:7px;--duration:3.9s;--delay:-2.7s">✦</span>
       <div class="hero-avatar-frame">
-        <svg class="avatar-shape-stack" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <svg class="hero-avatar-art" viewBox="0 0 240 240" role="img" aria-labelledby="profileAvatarTitle">
+          <title id="profileAvatarTitle">Kira's profile picture in a morphing Material 3 Expressive shape</title>
           <defs>
-            <linearGradient id="avatarShapeGradient" x1="8%" y1="4%" x2="92%" y2="96%">
-              <stop offset="0%" stop-color="var(--md-sys-color-primary)"/>
-              <stop offset="52%" stop-color="var(--md-sys-color-secondary)"/>
-              <stop offset="100%" stop-color="var(--md-sys-color-tertiary)"/>
-            </linearGradient>
+            <clipPath id="profileAvatarClip" clipPathUnits="userSpaceOnUse">
+              <path id="profileAvatarClipPath"></path>
+            </clipPath>
           </defs>
-          <path class="avatar-shape avatar-shape--flower" d="M120 13 C136 13 140 30 145 43 C157 33 175 28 186 40 C198 52 188 69 179 81 C194 88 207 101 201 117 C195 133 177 135 163 131 C168 147 167 166 153 175 C139 184 126 171 120 157 C114 171 101 184 87 175 C73 166 72 147 77 131 C63 135 45 133 39 117 C33 101 46 88 61 81 C52 69 42 52 54 40 C65 28 83 33 95 43 C100 30 104 13 120 13 Z"/>
-          <path class="avatar-shape avatar-shape--clover" d="M120 14 C151 14 166 43 140 93 C190 67 226 80 226 120 C226 160 190 173 140 147 C166 197 151 226 120 226 C89 226 74 197 100 147 C50 173 14 160 14 120 C14 80 50 67 100 93 C74 43 89 14 120 14 Z"/>
-          <path class="avatar-shape avatar-shape--burst" d="M120 8 C134 8 137 26 149 31 C160 36 175 23 185 33 C195 43 181 58 185 70 C189 82 208 87 207 100 C206 113 187 117 181 128 C175 139 186 157 176 166 C166 175 151 162 139 166 C127 170 122 190 109 190 C96 190 91 170 79 166 C67 162 52 175 42 166 C32 157 45 139 39 128 C33 117 14 113 13 100 C12 87 31 82 35 70 C39 58 25 43 35 33 C45 23 60 36 71 31 C83 26 86 8 100 8 C110 8 114 16 120 8 Z"/>
+          <path id="avatarShapeBack" class="avatar-shape-back" transform="translate(0 4)"></path>
+          <path id="avatarShapeMain" class="avatar-shape-main"></path>
+          <image id="profileAvatar" class="hero-avatar-image"
+            href="https://github.com/lesbunny.png?size=320"
+            x="0" y="0" width="240" height="240"
+            preserveAspectRatio="xMidYMid slice"
+            clip-path="url(#profileAvatarClip)"
+            referrerpolicy="no-referrer" aria-hidden="true"></image>
+          <text id="avatarFallback" class="avatar-fallback"
+            x="120" y="120" text-anchor="middle" dominant-baseline="central"
+            display="none" aria-hidden="true">୨୧</text>
         </svg>
-        <img id="profileAvatar" class="hero-avatar" src="https://github.com/lesbunny.png?size=320" alt="Kira's GitHub profile picture" loading="eager" referrerpolicy="no-referrer">
-        <div class="hero-avatar avatar-fallback" id="avatarFallback" hidden aria-label="Bunny avatar fallback">୨୧</div>
       </div>
-    </div>
-
     <div class="hero-content">
       <article class="card hero-main">
         <div class="card-heading">
@@ -714,7 +688,7 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
  html.dataset.theme='dark';
  document.querySelector('meta[name="theme-color"]').content='#100e16';
  function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove('show'),2400)}
- const avatar=document.getElementById('profileAvatar'),fallback=document.getElementById('avatarFallback');avatar.addEventListener('error',()=>{avatar.hidden=true;fallback.hidden=false});
+ const avatar=document.getElementById('profileAvatar'),fallback=document.getElementById('avatarFallback');avatar.addEventListener('error',()=>{avatar.setAttribute('display','none');fallback.removeAttribute('display')});
  function updateClock(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});document.getElementById('year').textContent=now.getFullYear()}updateClock();setInterval(updateClock,30000);
  // Lightweight guest drawing pad (local to this visitor's browser; nothing is uploaded).
  (function initGuestDrawing(){
@@ -1093,4 +1067,247 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
   document.addEventListener('keydown',event=>{if(event.key==='Escape')dismissWarning();});
   window.addEventListener('pageshow',showIfReturned);
 })();
-</script></body></html>
+</script>
+<script>
+/*
+ * Material 3 Expressive avatar morph.
+ * Shape point definitions follow AndroidX MaterialShapes.kt
+ * (Copyright 2024 The Android Open Source Project, Apache-2.0).
+ * Rounded corners follow the CornerRounding geometry in AndroidX RoundedPolygon.kt.
+ * This browser implementation morphs sampled SVG outlines because M3's built-in
+ * shape-morph API is platform-specific and is not currently provided for the web.
+ */
+(()=> {
+  const frame=document.querySelector('.hero-avatar-frame');
+  const back=document.getElementById('avatarShapeBack');
+  const main=document.getElementById('avatarShapeMain');
+  const clip=document.getElementById('profileAvatarClipPath');
+  if(!frame||!back||!main||!clip)return;
+
+  const TAU=Math.PI*2;
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+  const mul=(a,k)=>[a[0]*k,a[1]*k];
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+  const distance=a=>Math.hypot(a[0],a[1]);
+  const unit=a=>{const d=distance(a);return d?[a[0]/d,a[1]/d]:[0,0]};
+
+  function repeatPoints(points,reps,mirroring,center){
+    const out=[];
+    if(mirroring){
+      const angles=points.map(p=>Math.atan2(p[1]-center[1],p[0]-center[0])*180/Math.PI);
+      const distances=points.map(p=>Math.hypot(p[0]-center[0],p[1]-center[1]));
+      const actualReps=reps*2,section=360/actualReps;
+      for(let copy=0;copy<actualReps;copy++){
+        for(let index=0;index<points.length;index++){
+          const i=copy%2===0?index:points.length-1-index;
+          if(i>0||copy%2===0){
+            const degrees=section*copy+(copy%2===0?angles[i]:section-angles[i]+2*angles[0]);
+            const angle=degrees*Math.PI/180;
+            out.push([
+              Math.cos(angle)*distances[i]+center[0],
+              Math.sin(angle)*distances[i]+center[1],
+              points[i][2]
+            ]);
+          }
+        }
+      }
+    }else{
+      const n=points.length;
+      for(let index=0;index<n*reps;index++){
+        const p=points[index%n],angle=Math.floor(index/n)*TAU/reps;
+        const dx=p[0]-center[0],dy=p[1]-center[1];
+        out.push([
+          dx*Math.cos(angle)-dy*Math.sin(angle)+center[0],
+          dx*Math.sin(angle)+dy*Math.cos(angle)+center[1],
+          p[2]
+        ]);
+      }
+    }
+    return out;
+  }
+
+  function roundedContour(vertices){
+    const n=vertices.length;
+    const corners=vertices.map((p,i)=>{
+      const previous=vertices[(i+n-1)%n],next=vertices[(i+1)%n];
+      const d1=unit(sub(previous,p)),d2=unit(sub(next,p));
+      const cosine=clamp(dot(d1,d2),-1,1);
+      const sine=Math.sqrt(Math.max(0,1-cosine*cosine));
+      const radius=p[2]||0;
+      return {
+        p:[p[0],p[1]],d1,d2,radius,
+        expectedCut:sine>1e-3?radius*(cosine+1)/sine:0
+      };
+    });
+    const sideRatios=vertices.map((p,i)=>{
+      const next=vertices[(i+1)%n];
+      const need=corners[i].expectedCut+corners[(i+1)%n].expectedCut;
+      const side=Math.hypot(next[0]-p[0],next[1]-p[1]);
+      return need>side&&need>0?side/need:1;
+    });
+    corners.forEach((corner,i)=>{
+      const cut0=corner.expectedCut*sideRatios[(i+n-1)%n];
+      const cut1=corner.expectedCut*sideRatios[i];
+      corner.cut=Math.min(cut0,cut1);
+      corner.actualRadius=corner.expectedCut>0?corner.radius*corner.cut/corner.expectedCut:0;
+    });
+
+    const outline=[];
+    corners.forEach((corner,i)=>{
+      const p=corner.p,d1=corner.d1,d2=corner.d2,cut=corner.cut,radius=corner.actualRadius;
+      let arc;
+      if(cut<1e-6||radius<1e-6){
+        arc=[p];
+      }else{
+        const bisector=unit(add(d1,d2));
+        const center=add(p,mul(bisector,Math.sqrt(radius*radius+cut*cut)));
+        const start=add(p,mul(d1,cut)),end=add(p,mul(d2,cut));
+        const a0=Math.atan2(start[1]-center[1],start[0]-center[0]);
+        let a1=Math.atan2(end[1]-center[1],end[0]-center[0]);
+        const incoming=sub(p,vertices[(i+n-1)%n]);
+        const outgoing=sub(vertices[(i+1)%n],p);
+        const clockwise=incoming[0]*outgoing[1]-incoming[1]*outgoing[0]>=0;
+        if(clockwise){while(a1<a0)a1+=TAU;}
+        else{while(a1>a0)a1-=TAU;}
+        const count=Math.max(5,Math.ceil(Math.abs(a1-a0)*radius*90));
+        arc=Array.from({length:count+1},(_,j)=>{
+          const angle=a0+(a1-a0)*j/count;
+          return [center[0]+radius*Math.cos(angle),center[1]+radius*Math.sin(angle)];
+        });
+      }
+      outline.push(...arc);
+      const nextCorner=corners[(i+1)%n];
+      const nextStart=add(nextCorner.p,mul(nextCorner.d1,nextCorner.cut));
+      const last=arc[arc.length-1];
+      const lineCount=Math.max(2,Math.ceil(distance(sub(nextStart,last))*70));
+      for(let j=1;j<=lineCount;j++){
+        const t=j/lineCount;
+        outline.push([
+          last[0]+(nextStart[0]-last[0])*t,
+          last[1]+(nextStart[1]-last[1])*t
+        ]);
+      }
+    });
+
+    let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+    outline.forEach(p=>{
+      minX=Math.min(minX,p[0]);minY=Math.min(minY,p[1]);
+      maxX=Math.max(maxX,p[0]);maxY=Math.max(maxY,p[1]);
+    });
+    const width=maxX-minX,height=maxY-minY,side=Math.max(width,height);
+    const offsetX=(side-width)/2-minX,offsetY=(side-height)/2-minY;
+    return outline.map(p=>[(p[0]+offsetX)/side,(p[1]+offsetY)/side]);
+  }
+
+  function resampleClosed(points,count){
+    const lengths=[];
+    let total=0;
+    for(let i=0;i<points.length;i++){
+      const d=distance(sub(points[(i+1)%points.length],points[i]));
+      lengths.push(d);total+=d;
+    }
+    const result=[];
+    let edge=0,edgeStart=0;
+    for(let j=0;j<count;j++){
+      const target=total*j/count;
+      while(edge<points.length-1&&edgeStart+lengths[edge]<target){
+        edgeStart+=lengths[edge];edge++;
+      }
+      const lengthOnEdge=lengths[edge]||1;
+      const t=(target-edgeStart)/lengthOnEdge;
+      const p0=points[edge],p1=points[(edge+1)%points.length];
+      result.push([
+        p0[0]+(p1[0]-p0[0])*t,
+        p0[1]+(p1[1]-p0[1])*t
+      ]);
+    }
+    let start=0,best=Infinity;
+    result.forEach((p,i)=>{
+      const score=p[1]*p[1]+(p[0]-.5)*(p[0]-.5)*.08;
+      if(score<best){best=score;start=i;}
+    });
+    return result.map((_,i)=>result[(i+start)%result.length]);
+  }
+
+  function makeShape(points,reps,mirroring){
+    return resampleClosed(
+      roundedContour(repeatPoints(points,reps,mirroring,[.5,.5])),
+      256
+    );
+  }
+
+  const shapes=[
+    makeShape([[.370,.187,0],[.416,.049,.381],[.479,.001,.095]],8,true), // Flower
+    makeShape([[.500,.074,0],[.725,-.099,.476]],4,true),                 // Clover4Leaf
+    makeShape([[.193,.277,.053],[.176,.055,.053]],10,false)              // SoftBurst
+  ];
+
+  function pathFor(points,inset){
+    const scale=1-(inset||0);
+    let d='';
+    for(let i=0;i<points.length;i++){
+      const x=(120+(points[i][0]-.5)*240*scale).toFixed(2);
+      const y=(120+(points[i][1]-.5)*240*scale).toFixed(2);
+      d+=(i===0?'M':'L')+x+' '+y;
+    }
+    return d+'Z';
+  }
+
+  function render(points){
+    const outer=pathFor(points,0);
+    back.setAttribute('d',outer);
+    main.setAttribute('d',outer);
+    clip.setAttribute('d',pathFor(points,.10));
+  }
+
+  let currentIndex=0,frameRequest=0,holdTimer=null;
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function stop(){
+    if(holdTimer!==null){clearTimeout(holdTimer);holdTimer=null;}
+    if(frameRequest){cancelAnimationFrame(frameRequest);frameRequest=0;}
+  }
+
+  function scheduleNext(){
+    if(document.hidden||reducedMotion.matches)return;
+    holdTimer=window.setTimeout(morphNext,2100);
+  }
+
+  function morphNext(){
+    if(document.hidden||reducedMotion.matches)return;
+    const nextIndex=(currentIndex+1)%shapes.length;
+    const from=shapes[currentIndex],to=shapes[nextIndex];
+    const started=performance.now(),duration=1250;
+    function draw(now){
+      const raw=Math.min(1,(now-started)/duration);
+      const eased=raw<.5?4*raw*raw*raw:1-Math.pow(-2*raw+2,3)/2;
+      const mixed=from.map((p,i)=>[
+        p[0]+(to[i][0]-p[0])*eased,
+        p[1]+(to[i][1]-p[1])*eased
+      ]);
+      render(mixed);
+      if(raw<1){frameRequest=requestAnimationFrame(draw);}
+      else{frameRequest=0;currentIndex=nextIndex;scheduleNext();}
+    }
+    frameRequest=requestAnimationFrame(draw);
+  }
+
+  function syncMotion(){
+    stop();
+    if(reducedMotion.matches){
+      currentIndex=0;render(shapes[0]);
+    }else if(!document.hidden){
+      render(shapes[currentIndex]);scheduleNext();
+    }
+  }
+
+  render(shapes[0]);
+  syncMotion();
+  document.addEventListener('visibilitychange',syncMotion);
+  if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',syncMotion);
+  else if(reducedMotion.addListener)reducedMotion.addListener(syncMotion);
+})();
+</script>
+</body></html>
