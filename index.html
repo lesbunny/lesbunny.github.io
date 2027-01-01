@@ -602,7 +602,7 @@ body{
     radial-gradient(ellipse at 18% 24%,color-mix(in srgb,var(--md-sys-color-secondary) 11%,transparent),transparent 33%),
     radial-gradient(ellipse at 82% 77%,color-mix(in srgb,var(--md-sys-color-tertiary) 8%,transparent),transparent 29%);
 }
-.hero-banner:after{height:104px}
+.hero-banner:after{height:104px;z-index:1}
 .hero-star{opacity:.36;text-shadow:0 0 13px currentColor}
 .hero-avatar-frame{
   position:absolute;left:50%;top:47%;z-index:2;
@@ -665,11 +665,21 @@ body{
   position:relative;z-index:3;
   display:grid;place-items:center;
   width:158px;height:158px;padding:6px;
+  border:0;appearance:none;-webkit-appearance:none;
+  font:inherit;line-height:normal;text-align:initial;
+  cursor:pointer;
   overflow:visible;
   background:linear-gradient(135deg,var(--md-sys-color-primary),var(--md-sys-color-secondary) 58%,var(--md-sys-color-tertiary));
   clip-path:url(#avatarPhotoClip);
   filter:drop-shadow(0 8px 16px #0006);
+  transition:filter 180ms var(--effects-fast),transform 350ms var(--spring-fast);
 }
+.avatar-photo-shell:focus-visible{
+  outline:3px solid var(--md-sys-color-primary);
+  outline-offset:5px;
+  filter:drop-shadow(0 0 5px var(--md-sys-color-primary));
+}
+.avatar-photo-shell:active{transform:scale(.98)}
 .hero-avatar{
   display:block;
   width:100%;height:100%;
@@ -1011,7 +1021,7 @@ html.has-scroll-reveal .reveal-on-scroll.is-revealed{opacity:1;transform:transla
         <svg class="avatar-shape-art" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
           <defs>
             <clipPath id="avatarPhotoClip" clipPathUnits="objectBoundingBox">
-              <path id="avatarPhotoClipPath" d="M37,18.6C37.9,16 38.7,13.4 39.6,10.7C40.9,6.9 43.3,3.5 46.5,1C47.4,0.4 48.5,0 49.6,0C49.8,0 50.1,0 50.3,0C51.4,0 52.5,0.4 53.4,1C56.6,3.5 59,6.9 60.3,10.7C61.2,13.3 62.1,16 63,18.6C65.5,17.4 67.9,16.1 70.4,14.9C74.1,13.1 78.2,12.4 82.2,12.9C83.3,13.1 84.3,13.6 85.1,14.4C85.2,14.5 85.4,14.7 85.6,14.9C86.3,15.6 86.9,16.7 87,17.8C87.6,21.8 86.9,25.9 85.1,29.5C83.8,32 82.6,34.5 81.4,37C84,37.9 86.6,38.7 89.3,39.6C93.1,40.9 96.5,43.3 99,46.5C99.6,47.4 100,48.5 100,49.6C100,49.8 100,50.1 100,50.3C100,51.4 99.6,52.5 99,53.4C96.5,56.6 93.1,59 89.3,60.3C86.7,61.2 84,61.9 81.4,63C82.6,65.5 83.9,67.9 85.1,70.4C86.9,74.1 87.6,78.2 87.1,82.2C86.9,83.3 86.4,84.3 85.6,85.1C85.5,85.2 85.3,85.4 85.1,85.6C84.4,86.3 83.3,86.9 82.3,87C78.2,87.6 74.1,86.9 70.5,85.1C68,83.8 65.5,82.6 63,81.4C62.1,84 61.3,86.6 60.4,89.3C59.1,93.1 56.7,96.5 53.5,99C52.6,99.6 51.5,100 50.4,100C50.2,100 49.9,100 49.7,100C48.6,100 47.5,99.6 46.6,99C43.4,96.5 41,93.1 39.7,89.3C38.8,86.7 37.9,84 37,81.4C34.5,82.6 32.1,83.9 29.6,85.1C25.9,86.9 21.9,87.6 17.8,87.1C16.7,86.9 15.7,86.4 14.9,85.6C14.8,85.5 14.6,85.3 14.4,85.1C13.7,84.4 13.1,83.3 13,82.3C12.4,78.2 13.1,74.1 14.9,70.5C16.2,68 17.4,65.5 18.6,63C16,62.1 13.4,61.3 10.7,60.4C6.9,59.1 3.5,56.7 1,53.5C0.4,52.6 0,51.5 0,50.4C0,50.2 0,49.9 0,49.7C0,48.6 0.4,47.5 1,46.6C3.5,43.4 6.9,41 10.7,39.7C13.3,38.8 16,37.9 18.6,37C17.4,34.5 16.1,32.1 14.9,29.6C13.1,25.9 12.4,21.9 12.9,17.8C13.1,16.7 13.6,15.7 14.4,14.9C14.5,14.8 14.7,14.6 14.9,14.4C15.6,13.7 16.7,13.1 17.8,13C21.8,12.4 25.9,13.1 29.5,14.9C32,16.2 34.5,17.4 37,18.6Z" transform="scale(.01)"/>
+              <path id="avatarPhotoClipPath" d="M37,18.6C37.9,16 38.7,13.4 39.6,10.7C40.9,6.9 43.3,3.5 46.5,1C47.4,0.4 48.5,0 49.6,0C49.8,0 50.1,0 50.3,0C51.4,0 52.5,0.4 53.4,1C56.6,3.5 59,6.9 60.3,10.7C61.2,13.3 62.1,16 63,18.6C65.5,17.4 67.9,16.1 70.4,14.9C74.1,13.1 78.2,12.4 82.2,12.9C83.3,13.1 84.3,13.6 85.1,14.4C85.2,14.5 85.4,14.7 85.6,14.9C86.3,15.6 86.9,16.7 87,17.8C87.6,21.8 86.9,25.9 85.1,29.5C83.8,32 82.6,34.5 81.4,37C84,37.9 86.6,38.7 89.3,39.6C93.1,40.9 96.5,43.3 99,46.5C99.6,47.4 100,48.5 100,49.6C100,49.8 100,50.1 100,50.3C100,51.4 99.6,52.5 99,53.4C96.5,56.6 93.1,59 89.3,60.3C86.7,61.2 84,62.1 81.4,63C82.6,65.5 83.9,67.9 85.1,70.4C86.9,74.1 87.6,78.2 87.1,82.2C86.9,83.3 86.4,84.3 85.6,85.1C85.5,85.2 85.3,85.4 85.1,85.6C84.4,86.3 83.3,86.9 82.3,87C78.2,87.6 74.1,86.9 70.5,85.1C68,83.8 65.5,82.6 63,81.4C62.1,84 61.3,86.6 60.4,89.3C59.1,93.1 56.7,96.5 53.5,99C52.6,99.6 51.5,100 50.4,100C50.2,100 49.9,100 49.7,100C48.6,100 47.5,99.6 46.6,99C43.4,96.5 41,93.1 39.7,89.3C38.8,86.7 37.9,84 37,81.4C34.5,82.6 32.1,83.9 29.6,85.1C25.9,86.9 21.9,87.6 17.8,87.1C16.7,86.9 15.7,86.4 14.9,85.6C14.8,85.5 14.6,85.3 14.4,85.1C13.7,84.4 13.1,83.3 13,82.3C12.4,78.2 13.1,74.1 14.9,70.5C16.2,68 17.4,65.5 18.6,63C16,62.1 13.4,61.3 10.7,60.4C6.9,59.1 3.5,56.7 1,53.5C0.4,52.6 0,51.5 0,50.4C0,50.2 0,49.9 0,49.7C0,48.6 0.4,47.5 1,46.6C3.5,43.4 6.9,41 10.7,39.7C13.3,38.8 16,37.9 18.6,37C17.4,34.5 16.1,32.1 14.9,29.6C13.1,25.9 12.4,21.9 12.9,17.8C13.1,16.7 13.6,15.7 14.4,14.9C14.5,14.8 14.7,14.6 14.9,14.4C15.6,13.7 16.7,13.1 17.8,13C21.8,12.4 25.9,13.1 29.5,14.9C32,16.2 34.5,17.4 37,18.6Z" transform="scale(.01)"/>
             </clipPath>
           </defs>
           <path id="avatarShapeBack" class="avatar-shape-back" d="M50,7.1C50.7,6.7 51.5,6.4 52.2,6C63.2,0.1 76.8,6.1 79.9,18.2C80.1,18.7 80.2,19.2 80.3,19.7C81.1,19.9 81.9,20.2 82.7,20.4C94.6,24.1 100,37.9 93.6,48.7C93.4,49.1 93.1,49.6 92.9,50C93.3,50.7 93.6,51.5 94,52.2C99.9,63.2 93.9,76.8 81.8,79.9C81.3,80.1 80.8,80.2 80.3,80.3C80.1,81.1 79.8,81.9 79.6,82.7C75.9,94.6 62.1,100 51.3,93.6C50.9,93.4 50.4,93.1 50,92.9C49.3,93.3 48.5,93.6 47.8,94C36.8,99.9 23.2,93.9 20.1,81.8C19.9,81.3 19.8,80.8 19.7,80.3C18.9,80.1 18.1,79.8 17.3,79.6C5.4,75.9 0,62.1 6.4,51.3C6.6,50.9 6.9,50.4 7.1,50C6.7,49.3 6.4,48.5 6,47.8C0.1,36.8 6.1,23.2 18.2,20.1C18.7,19.9 19.2,19.8 19.7,19.7C19.9,18.9 20.2,18.1 20.4,17.3C24.1,5.4 37.9,0 48.7,6.4C49.1,6.6 49.6,6.9 50,7.1Z" transform="translate(5 5) scale(.9)"/>
@@ -1023,10 +1033,10 @@ html.has-scroll-reveal .reveal-on-scroll.is-revealed{opacity:1;transform:transla
             <path id="avatarAccentSmall" class="avatar-accent avatar-accent--small" d="M50,100C47.3,100 44.5,99.3 42.1,97.8C39.8,96.3 37.2,92.9 31.9,86.1C25.2,77.4 18.5,68.7 11.8,60C7.4,54.3 7.4,46.4 11.8,40.7C18.5,32 25.2,23.3 31.9,14.6C37.2,7.8 39.8,4.4 42.1,3C47,0 53,0 57.9,3C60.2,4.4 62.8,7.8 68.1,14.6C74.8,23.3 81.5,32 88.2,40.7C92.6,46.4 92.6,54.3 88.2,60C81.5,68.7 74.8,77.4 68.1,86.1C62.8,92.9 60.2,96.3 57.9,97.8C55.5,99.3 52.7,100 50,100Z"/>
           </g>
         </svg>
-        <div class="avatar-photo-shell">
+        <button class="avatar-photo-shell" id="avatarMorphControl" type="button" aria-label="Press and hold to morph the profile picture" aria-pressed="false">
           <img id="profileAvatar" class="hero-avatar" src="https://github.com/lesbunny.png?size=320" alt="Kira's GitHub profile picture" loading="eager" referrerpolicy="no-referrer">
           <div class="hero-avatar avatar-fallback" id="avatarFallback" hidden aria-label="Bunny avatar fallback">୨୧</div>
-        </div>
+        </button>
       </div>
     </div>
 
@@ -1622,113 +1632,133 @@ html.has-scroll-reveal .reveal-on-scroll.is-revealed{opacity:1;transform:transla
 })();
 </script><script type="module">
 /*
- * M3 Expressive avatar, following the site's supplied web reference:
- * shape-morph 0.4.0 (35 Material shapes / feature-matched morphs),
- * plus the fixed-step spring integrator from the supplied animation demo.
+ * M3 Expressive MorphAvatar:
+ * - Shape geometry and feature-matched interpolation: shape-morph 0.4.0.
+ * - Press/hold interaction and spring integration: supplied M3E demo pattern.
  */
 (async()=>{
   const frame=document.getElementById('heroAvatarFrame');
+  const control=document.getElementById('avatarMorphControl');
   const main=document.getElementById('avatarShapeMain');
   const back=document.getElementById('avatarShapeBack');
   const photoClip=document.getElementById('avatarPhotoClipPath');
   const accent=document.getElementById('avatarAccent');
   const accentSmall=document.getElementById('avatarAccentSmall');
-  if(!frame||!main||!back||!photoClip||!accent||!accentSmall)return;
+  if(!frame||!control||!main||!back||!photoClip||!accent||!accentSmall)return;
 
   try{
     const {getShape,Morph,toPathD,toSvgPath}=await import('https://esm.sh/shape-morph@0.4.0');
-    const stages=[
-      {main:'Flower',back:'Clover8Leaf',tone:'primary'},
-      {main:'Clover4Leaf',back:'Puffy',tone:'secondary'},
-      {main:'Cookie9Sided',back:'Flower',tone:'tertiary'},
-      {main:'Ghostish',back:'Clover8Leaf',tone:'primary'},
-      {main:'Bun',back:'VerySunny',tone:'secondary'},
-      {main:'Puffy',back:'Cookie9Sided',tone:'tertiary'},
-      {main:'Heart',back:'Clover4Leaf',tone:'primary'}
-    ];
-    const pathFor=name=>toSvgPath(getShape(name),100);
+    const restingMain=getShape('Flower');
+    const pressedMain=getShape('Cookie9Sided');
+    const restingBack=getShape('Clover8Leaf');
+    const pressedBack=getShape('SoftBurst');
+    const mainMorph=new Morph(restingMain,pressedMain);
+    const backMorph=new Morph(restingBack,pressedBack);
+
+    const pathFor=shape=>toSvgPath(shape,100);
     const morphPath=(morph,progress)=>toPathD(morph.asCubics(progress),100);
+    const render=progress=>{
+      const mainD=morphPath(mainMorph,progress);
+      main.setAttribute('d',mainD);
+      photoClip.setAttribute('d',mainD);
+      back.setAttribute('d',morphPath(backMorph,progress));
+    };
 
-    // Keep the clipPath's objectBoundingBox scale(.01) transform in place:
-    // shape-morph outputs the guide's 0–100 path coordinates.
-    accent.setAttribute('d',pathFor('Sunny'));
-    accentSmall.setAttribute('d',pathFor('Diamond'));
+    accent.setAttribute('d',pathFor(getShape('Sunny')));
+    accentSmall.setAttribute('d',pathFor(getShape('Diamond')));
 
-    let current=0,timer=null,raf=0;
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-    const dampingRatio=.8;
-    const stiffness=380;
+    const dampingRatio=.6;
+    const stiffness=800;
     const damping=2*dampingRatio*Math.sqrt(stiffness);
     const fixedStep=1/240;
+    let progress=0,velocity=0,target=0,last=0,raf=0,pointerDown=false;
 
-    function render(stage){
-      const d=pathFor(stage.main);
-      main.setAttribute('d',d);
-      photoClip.setAttribute('d',d);
-      back.setAttribute('d',pathFor(stage.back));
-      frame.dataset.shapeTone=stage.tone;
+    function finishFrame(){
+      progress=target;
+      velocity=0;
+      render(progress);
+      raf=0;
     }
-    function stop(){
-      if(timer!==null){clearTimeout(timer);timer=null;}
-      if(raf){cancelAnimationFrame(raf);raf=0;}
+    function animate(now){
+      const elapsed=Math.min((now-last)/1000,.05);
+      last=now;
+      const steps=Math.max(1,Math.ceil(elapsed/fixedStep));
+      const dt=elapsed/steps;
+      for(let i=0;i<steps;i++){
+        const force=-stiffness*(progress-target)-damping*velocity;
+        velocity+=force*dt;
+        progress+=velocity*dt;
+      }
+      render(progress);
+      if(Math.abs(velocity)<.005&&Math.abs(progress-target)<.002){
+        finishFrame();
+        return;
+      }
+      raf=requestAnimationFrame(animate);
     }
-    function schedule(){
-      if(document.hidden||motion.matches)return;
-      timer=window.setTimeout(advance,3200);
-    }
-    function advance(){
-      if(document.hidden||motion.matches)return;
-      const next=(current+1)%stages.length;
-      const mainMorph=new Morph(getShape(stages[current].main),getShape(stages[next].main));
-      const backMorph=new Morph(getShape(stages[current].back),getShape(stages[next].back));
-      let progress=0,velocity=0,last=performance.now();
-      frame.dataset.shapeTone=stages[next].tone;
-
-      const tick=now=>{
-        const elapsed=Math.min((now-last)/1000,.05);
-        last=now;
-        const steps=Math.max(1,Math.ceil(elapsed/fixedStep));
-        const dt=elapsed/steps;
-        for(let i=0;i<steps;i++){
-          const force=-stiffness*(progress-1)-damping*velocity;
-          velocity+=force*dt;
-          progress+=velocity*dt;
-        }
-        const d=morphPath(mainMorph,progress);
-        main.setAttribute('d',d);
-        photoClip.setAttribute('d',d);
-        back.setAttribute('d',morphPath(backMorph,progress));
-
-        if(Math.abs(velocity)<.005&&Math.abs(progress-1)<.002){
-          render(stages[next]);
-          current=next;
-          raf=0;
-          schedule();
-          return;
-        }
-        raf=requestAnimationFrame(tick);
-      };
-      raf=requestAnimationFrame(tick);
-    }
-    function syncMotion(){
-      stop();
+    function setPressed(pressed){
+      control.setAttribute('aria-pressed',String(pressed));
+      frame.dataset.shapeTone=pressed?'secondary':'primary';
+      target=pressed?1:0;
       if(motion.matches){
-        current=0;
-        render(stages[0]);
-      }else if(!document.hidden){
-        render(stages[current]);
-        schedule();
+        if(raf)cancelAnimationFrame(raf);
+        finishFrame();
+        return;
+      }
+      if(!raf){
+        last=performance.now();
+        raf=requestAnimationFrame(animate);
       }
     }
+    function release(){
+      if(!pointerDown)return;
+      pointerDown=false;
+      setPressed(false);
+    }
 
-    render(stages[0]);
+    control.addEventListener('pointerdown',event=>{
+      if(event.pointerType==='mouse'&&event.button!==0)return;
+      pointerDown=true;
+      try{control.setPointerCapture(event.pointerId)}catch(error){}
+      setPressed(true);
+    });
+    control.addEventListener('pointerup',release);
+    control.addEventListener('pointercancel',release);
+    control.addEventListener('lostpointercapture',release);
+    control.addEventListener('blur',release);
+    control.addEventListener('keydown',event=>{
+      if((event.key===' '||event.key==='Enter')&&!event.repeat){
+        event.preventDefault();
+        pointerDown=true;
+        setPressed(true);
+      }
+    });
+    control.addEventListener('keyup',event=>{
+      if(event.key===' '||event.key==='Enter')release();
+    });
+
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){
+        pointerDown=false;
+        if(raf)cancelAnimationFrame(raf);
+        target=0;
+        control.setAttribute('aria-pressed','false');
+        frame.dataset.shapeTone='primary';
+        finishFrame();
+      }
+    });
+    if(motion.addEventListener)motion.addEventListener('change',()=>{
+      if(motion.matches){
+        if(raf)cancelAnimationFrame(raf);
+        finishFrame();
+      }
+    });
     frame.dataset.shapeLibrary='shape-morph@0.4.0';
-    syncMotion();
-    document.addEventListener('visibilitychange',syncMotion);
-    if(motion.addEventListener)motion.addEventListener('change',syncMotion);
-    else if(motion.addListener)motion.addListener(syncMotion);
+    frame.dataset.shapeTone='primary';
+    render(0);
   }catch(error){
-    // The shipped SVG fallback is already a real Flower + Clover M3 shape.
+    // The inline SVG retains the guide's real Flower and Clover8Leaf paths.
     frame.dataset.shapeLibrary='static-material-shape-fallback';
     frame.dataset.shapeError=String(error?.message||error);
   }
