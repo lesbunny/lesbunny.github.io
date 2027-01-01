@@ -1282,7 +1282,8 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
     const started=performance.now(),duration=1250;
     function draw(now){
       const raw=Math.min(1,(now-started)/duration);
-      const eased=raw<.5?4*raw*raw*raw:1-Math.pow(-2*raw+2,3)/2;
+      const springEnd=1-Math.exp(-10)*(Math.cos(9)+.5*Math.sin(9));
+      const eased=(1-Math.exp(-10*raw)*(Math.cos(9*raw)+.5*Math.sin(9*raw)))/springEnd;
       const mixed=from.map((p,i)=>[
         p[0]+(to[i][0]-p[0])*eased,
         p[1]+(to[i][1]-p[1])*eased
