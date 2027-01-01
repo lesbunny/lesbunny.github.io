@@ -18,33 +18,33 @@
   <style>
 :root{
   color-scheme:dark;
-  --md-sys-color-primary:#d8c5ff;
-  --md-sys-color-on-primary:#32175f;
-  --md-sys-color-primary-container:#563b88;
-  --md-sys-color-on-primary-container:#f0e7ff;
-  --md-sys-color-secondary:#c9b9f4;
-  --md-sys-color-on-secondary:#302447;
-  --md-sys-color-secondary-container:#45365f;
-  --md-sys-color-on-secondary-container:#eadfff;
-  --md-sys-color-tertiary:#f1bcd3;
-  --md-sys-color-on-tertiary:#492337;
-  --md-sys-color-tertiary-container:#63394f;
-  --md-sys-color-on-tertiary-container:#ffdae9;
-  --md-sys-color-background:#120e19;
-  --md-sys-color-on-background:#f2edf5;
-  --md-sys-color-surface:#191421;
-  --md-sys-color-on-surface:#f2edf5;
-  --md-sys-color-surface-variant:#51445f;
-  --md-sys-color-on-surface-variant:#d6c9e4;
-  --md-sys-color-outline:#ab9bb8;
-  --md-sys-color-outline-variant:#51445f;
-  --md-sys-color-surface-container-lowest:#0f0b15;
-  --md-sys-color-surface-container-low:#201a2b;
-  --md-sys-color-surface-container:#292237;
-  --md-sys-color-surface-container-high:#352b47;
-  --md-sys-color-surface-container-highest:#433653;
+  --md-sys-color-primary:#d0bcff;
+  --md-sys-color-on-primary:#381e72;
+  --md-sys-color-primary-container:#4f378b;
+  --md-sys-color-on-primary-container:#e9ddff;
+  --md-sys-color-secondary:#ccc2dc;
+  --md-sys-color-on-secondary:#332d41;
+  --md-sys-color-secondary-container:#4a4458;
+  --md-sys-color-on-secondary-container:#e8def8;
+  --md-sys-color-tertiary:#c5b6e8;
+  --md-sys-color-on-tertiary:#302447;
+  --md-sys-color-tertiary-container:#493b61;
+  --md-sys-color-on-tertiary-container:#e9ddff;
+  --md-sys-color-background:#141118;
+  --md-sys-color-on-background:#e6e0e9;
+  --md-sys-color-surface:#19151e;
+  --md-sys-color-on-surface:#e6e0e9;
+  --md-sys-color-surface-variant:#514653;
+  --md-sys-color-on-surface-variant:#d5c8d9;
+  --md-sys-color-outline:#a394a5;
+  --md-sys-color-outline-variant:#514653;
+  --md-sys-color-surface-container-lowest:#100d14;
+  --md-sys-color-surface-container-low:#201b26;
+  --md-sys-color-surface-container:#28222f;
+  --md-sys-color-surface-container-high:#332b3b;
+  --md-sys-color-surface-container-highest:#403748;
   --md-sys-color-shadow:#000;
-  --accent:#d8c5ff;
+  --accent:#d0bcff;
   --page-width:880px;
   --card-radius:28px;
   --list-radius:16px;
@@ -120,9 +120,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--md-sys-color-primar
 .hero-banner:before{
   content:"";position:absolute;inset:0;z-index:-1;
   background:
-    radial-gradient(ellipse at 50% 46%,#f1bfd91b 0,transparent 34%),
-    radial-gradient(ellipse at 18% 25%,#d5c4fa17 0,transparent 33%),
-    radial-gradient(ellipse at 83% 78%,#c0dfc912 0,transparent 30%);
+    radial-gradient(ellipse at 50% 46%,#d0bcff1b 0,transparent 34%),
+    radial-gradient(ellipse at 18% 25%,#c5b6e817 0,transparent 33%),
+    radial-gradient(ellipse at 83% 78%,#b6a5df12 0,transparent 30%);
 }
 .hero-banner:after{
   content:"";position:absolute;inset:auto 0 0;height:85px;z-index:4;
@@ -158,6 +158,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--md-sys-color-primar
   border-radius:0;background:transparent;
   color:inherit;line-height:0;
   appearance:none;-webkit-appearance:none;
+  transform-origin:center;
+  will-change:transform;
   touch-action:manipulation;
 }
 .hero-avatar-control:focus-visible{
@@ -210,7 +212,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--md-sys-color-primar
   transition:transform .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease);
 }
 .btn-primary{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
-.btn-primary:hover{background:#ffd2e6;transform:translateY(-2px);box-shadow:0 5px 16px #0004}
+.btn-primary:hover{background:var(--md-sys-color-on-primary-container);transform:translateY(-2px);box-shadow:0 5px 16px #0004}
 .btn-secondary{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
 .btn-secondary:hover{background:var(--md-sys-color-surface-container-high);transform:translateY(-2px)}
 .btn:active{transform:scale(.98)}
@@ -645,7 +647,7 @@ body{
   height:330px;
   background:
     radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--md-sys-color-primary) 24%,transparent),transparent 45%),
-    linear-gradient(135deg,#171122,#20152a 55%,#171321);
+    linear-gradient(135deg,#17141e,#211b2a 55%,#17141e);
 }
 .hero-banner:before{
   inset:0;
@@ -658,10 +660,9 @@ body{
     radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--md-sys-color-primary) 24%,transparent),transparent 28%),
     radial-gradient(ellipse at 25% 70%,color-mix(in srgb,var(--md-sys-color-secondary) 15%,transparent),transparent 28%),
     radial-gradient(ellipse at 78% 26%,color-mix(in srgb,var(--md-sys-color-tertiary) 14%,transparent),transparent 26%);
-  animation:banner-breathe 9s ease-in-out infinite alternate;
 }
 .hero-banner:after{height:125px}
-.hero-avatar-frame{top:47%;animation:avatar-float 4.8s ease-in-out infinite}
+.hero-avatar-frame{top:47%}
 .hero-avatar-frame:before{
   content:"";
   position:absolute;
@@ -669,7 +670,6 @@ body{
   border:1px solid color-mix(in srgb,var(--md-sys-color-primary) 58%,transparent);
   border-radius:43% 57% 61% 39% / 51% 39% 61% 49%;
   box-shadow:0 0 42px color-mix(in srgb,var(--md-sys-color-primary) 17%,transparent),inset 0 0 24px color-mix(in srgb,var(--md-sys-color-secondary) 10%,transparent);
-  animation:avatar-shape 8s ease-in-out infinite alternate;
 }
 .hero-avatar-frame:after{
   content:"✦";
@@ -747,18 +747,6 @@ body{
 .mobile-nav a[aria-current="location"]>.material-symbols-outlined{
   font-variation-settings:"FILL" 1,"wght" 600,"GRAD" 0,"opsz" 24;
 }
-@keyframes banner-breathe{
-  from{transform:scale(1);filter:saturate(.9)}
-  to{transform:scale(1.08);filter:saturate(1.18)}
-}
-@keyframes avatar-float{
-  0%,100%{transform:translate(-50%,-50%) rotate(-2deg)}
-  50%{transform:translate(-50%,-54%) rotate(2deg)}
-}
-@keyframes avatar-shape{
-  from{border-radius:43% 57% 61% 39% / 51% 39% 61% 49%;transform:rotate(-8deg) scale(.96)}
-  to{border-radius:57% 43% 39% 61% / 39% 57% 43% 61%;transform:rotate(8deg) scale(1.04)}
-}
 @keyframes hero-arrive{
   0%{opacity:0;transform:translateY(26px) scale(.97)}
   68%{opacity:1;transform:translateY(-4px) scale(1.01)}
@@ -779,6 +767,12 @@ body{
   0%{transform:scale(.65) rotate(-18deg)}
   70%{transform:scale(1.12) rotate(5deg)}
   100%{transform:scale(1) rotate(0)}
+}
+.section-symbol,.card-icon,.interest-icon,.about-fact-icon,.link-icon,.checkmark,.signoff-icon{
+  border-radius:42% 58% 55% 45% / 50% 43% 57% 50%;
+}
+.interest:nth-child(even) .interest-icon,.about-fact:nth-child(3n) .about-fact-icon,.link-row:nth-child(3n) .link-icon{
+  border-radius:58% 42% 45% 55% / 43% 50% 50% 57%;
 }
 @media(hover:hover){
   .content-card,.learning-card,.note-card,.profile-card{transition:transform .45s var(--m3e-fast-spatial),box-shadow .3s var(--m3e-fast-effects)}
@@ -814,8 +808,7 @@ body{
           </defs>
         </svg>
         <button class="hero-avatar-control" id="avatarMorphControl" type="button"
-          aria-label="Kira's profile picture. Press and hold to morph its shape."
-          aria-pressed="false">
+          aria-label="Kira's profile picture. Activate to advance its morphing Material shape.">
           <img id="profileAvatar" class="hero-avatar" src="https://github.com/lesbunny.png?size=320"
             alt="" loading="eager" referrerpolicy="no-referrer">
           <span class="hero-avatar avatar-fallback" id="avatarFallback" hidden aria-hidden="true">୨୧</span>
@@ -1501,16 +1494,13 @@ body{
   window.addEventListener('pageshow',showIfReturned);
 })();
 </script><script type="module">
-/* M3 Expressive shape library + spring motion, based on the supplied guide and demo. */
+/* M3 shape crops for the page icons; avatar motion runs locally below. */
 (async()=>{
-  const control=document.getElementById('avatarMorphControl');
-  const clipPath=document.getElementById('avatarPhotoClipPath');
-  if(!control||!clipPath)return;
+  const frame=document.getElementById('heroAvatarFrame');
+  if(!frame)return;
   const ns='http://www.w3.org/2000/svg';
   try{
     const {getShape,Morph,toPathD}=await import('https://esm.sh/shape-morph@0.4.0');
-    const avatarMorph=new Morph(getShape('Cookie9Sided'),getShape('Heart'));
-    const pathAt=(morph,progress)=>toPathD(morph.asCubics(progress),100);
     const defsSvg=document.createElementNS(ns,'svg');
     defsSvg.setAttribute('aria-hidden','true');
     defsSvg.setAttribute('width','0');defsSvg.setAttribute('height','0');
@@ -1524,7 +1514,7 @@ body{
       cp.id='m3e-shape-'+name.toLowerCase();
       cp.setAttribute('clipPathUnits','objectBoundingBox');
       const path=document.createElementNS(ns,'path');
-      path.setAttribute('d',pathAt(morph,1));
+      path.setAttribute('d',toPathD(morph.asCubics(1),100));
       path.setAttribute('transform','scale(.01)');
       cp.appendChild(path);defs.appendChild(cp);
     }
@@ -1544,45 +1534,62 @@ body{
         node.style.webkitClipPath='url(#m3e-shape-'+name.toLowerCase()+')';
       });
     }
-    let progress=0,velocity=0,target=0,raf=0,last=0,pointerDown=false;
-    const dampingRatio=.6,stiffness=800,damping=2*dampingRatio*Math.sqrt(stiffness),fixedStep=1/240;
-    function render(){clipPath.setAttribute('d',pathAt(avatarMorph,progress))}
-    function finish(){progress=target;velocity=0;render();raf=0}
-    function tick(now){
-      const elapsed=Math.min((now-last)/1000,.05);last=now;
-      const steps=Math.max(1,Math.ceil(elapsed/fixedStep)),dt=elapsed/steps;
-      for(let i=0;i<steps;i++){
-        const force=-stiffness*(progress-target)-damping*velocity;
-        velocity+=force*dt;progress+=velocity*dt;
-      }
-      render();
-      if(Math.abs(velocity)<.005&&Math.abs(progress-target)<.002){finish();return}
-      raf=requestAnimationFrame(tick);
-    }
-    function setPressed(pressed){
-      target=pressed?1:0;control.setAttribute('aria-pressed',String(pressed));
-      if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
-    }
-    function release(){if(!pointerDown)return;pointerDown=false;setPressed(false)}
-    control.addEventListener('pointerdown',event=>{
-      if(event.pointerType==='mouse'&&event.button!==0)return;
-      pointerDown=true;try{control.setPointerCapture(event.pointerId)}catch(error){}
-      setPressed(true);
-    });
-    control.addEventListener('pointerup',release);
-    control.addEventListener('pointercancel',release);
-    control.addEventListener('lostpointercapture',release);
-    control.addEventListener('keydown',event=>{
-      if((event.key===' '||event.key==='Enter')&&!event.repeat){event.preventDefault();pointerDown=true;setPressed(true)}
-    });
-    control.addEventListener('keyup',event=>{if(event.key===' '||event.key==='Enter')release()});
-    control.addEventListener('blur',release);
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
-    render();
-    document.getElementById('heroAvatarFrame').dataset.shapeLibrary='MaterialShapes';
+    frame.dataset.iconShapes='MaterialShapes';
   }catch(error){
-    document.getElementById('heroAvatarFrame').dataset.shapeLibrary='static-Cookie9Sided';
+    frame.dataset.iconShapes='css-fallback';
+    console.warn('Material shape icon crops could not load; using the lavender CSS shapes.',error);
   }
+})();
+</script>
+<script>
+(()=>{
+  const control=document.getElementById('avatarMorphControl');
+  const clipPath=document.getElementById('avatarPhotoClipPath');
+  if(!control||!clipPath)return;
+  const radii=[
+    [100,98,90,83,79,79,83,90,98,100,98,90,83,79,79,83,90,98,100,98,90,83,79,79,83,90,98,100,98,90,83,79,79,83,90,98,100,98,90,83,79,79,83,90,98,100,98,90,83,79,79,83,90,98,100,98,90,83,79,79,83,90,98,100,98,90,83,79,79,83,90,98,100,98,90,83,79,79,83,90,98,100,98,90,83,79,79,83,90,98],
+    [96,96,94,91,89,88,88,91,94,96,97,96,95,93,90,89,89,91,95,97,98,98,96,94,91,90,90,93,96,98,99,99,98,95,92,91,92,94,97,99,100,100,98,95,92,92,92,95,98,100,100,99,97,94,92,91,92,95,98,99,99,98,96,93,90,90,91,94,96,98,98,97,95,91,89,89,90,93,95,96,97,96,94,91,88,88,89,91,94,96],
+    [88,88,87,85,82,81,79,79,78,78,78,79,80,81,83,86,89,92,94,95,95,94,92,90,88,87,86,86,86,87,88,89,91,94,97,99,100,100,99,96,94,92,90,89,88,88,88,89,90,92,94,96,99,100,100,99,97,94,91,89,88,87,86,86,86,87,88,90,92,94,95,95,94,92,89,86,83,81,80,79,78,78,78,79,79,81,82,85,87,88],
+    [94,95,96,96,97,98,98,99,99,100,100,100,100,100,100,99,99,98,97,97,96,95,94,93,92,91,89,88,87,86,84,83,82,82,81,82,82,84,85,86,87,89,90,91,92,94,95,96,96,97,98,98,99,99,100,100,100,100,100,100,99,99,98,97,97,96,95,94,93,92,91,89,88,87,86,84,83,82,82,81,82,82,84,85,86,87,89,90,91,92],
+    [100,99,95,91,88,85,85,87,90,94,98,100,99,96,92,88,86,85,86,89,93,97,100,100,97,93,89,86,85,86,88,92,96,99,100,98,94,90,87,85,85,88,91,95,99,100,99,95,91,88,85,85,87,90,94,98,100,99,96,92,88,86,85,86,89,93,97,100,100,97,93,89,86,85,86,88,92,96,99,100,98,94,90,87,85,85,88,91,95,99],
+    [73,74,75,79,83,87,91,94,97,98,100,100,100,99,98,96,93,89,85,81,77,74,73,73,74,77,81,85,89,93,96,98,99,100,100,100,98,97,94,91,87,83,79,75,74,73,74,75,79,83,87,91,94,97,98,100,100,100,99,98,96,93,89,85,81,77,74,73,73,74,77,81,85,89,93,96,98,99,100,100,100,98,97,94,91,87,83,79,75,74],
+    [76,79,81,84,86,89,92,94,97,98,99,100,100,99,97,96,93,91,88,85,82,80,77,75,73,71,70,68,67,66,65,65,64,64,64,64,64,65,66,67,68,69,70,72,74,76,79,81,84,86,89,92,94,97,98,99,100,100,99,97,96,93,91,88,85,82,80,77,75,73,71,70,68,67,66,65,65,64,64,64,64,64,65,66,67,68,69,70,72,74]
+  ];
+  let shape=0,progress=1,velocity=0,target=1,turn=0,last=performance.now();
+  const dampingRatio=.6,stiffness=200,damping=2*dampingRatio*Math.sqrt(stiffness),step=1/240;
+  function advanceShape(){
+    shape=(shape+1)%radii.length;
+    turn+=90;
+    progress=0;velocity=0;target=1;
+  }
+  function draw(time){
+    const from=radii[(shape+radii.length-1)%radii.length],to=radii[shape];
+    const points=from.map((radius,index)=>{
+      const r=(radius+(to[index]-radius)*progress)*.45;
+      const angle=2*Math.PI*index/from.length-Math.PI/2;
+      return `${(50+r*Math.cos(angle)).toFixed(1)},${(50+r*Math.sin(angle)).toFixed(1)}`;
+    });
+    clipPath.setAttribute('d','M'+points.join('L')+'Z');
+    const rotation=(time/4666*360+turn+progress*90)%360;
+    control.style.transform=`rotate(${rotation}deg)`;
+  }
+  function frame(time){
+    const elapsed=Math.min((time-last)/1000,.05);last=time;
+    const steps=Math.max(1,Math.ceil(elapsed/step)),dt=elapsed/steps;
+    for(let i=0;i<steps;i++){
+      const force=-stiffness*(progress-target)-damping*velocity;
+      velocity+=force*dt;
+      progress+=velocity*dt;
+    }
+    if(Math.abs(velocity)<.005&&Math.abs(progress-target)<.002){progress=target;velocity=0}
+    draw(time);
+    requestAnimationFrame(frame);
+  }
+  control.addEventListener('click',advanceShape);
+  window.setInterval(advanceShape,650);
+  document.getElementById('heroAvatarFrame').dataset.avatarMotion='spring-morph';
+  draw(last);
+  requestAnimationFrame(frame);
 })();
 </script>
 <script>
