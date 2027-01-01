@@ -1555,11 +1555,10 @@ body{
     [73,74,75,79,83,87,91,94,97,98,100,100,100,99,98,96,93,89,85,81,77,74,73,73,74,77,81,85,89,93,96,98,99,100,100,100,98,97,94,91,87,83,79,75,74,73,74,75,79,83,87,91,94,97,98,100,100,100,99,98,96,93,89,85,81,77,74,73,73,74,77,81,85,89,93,96,98,99,100,100,100,98,97,94,91,87,83,79,75,74],
     [76,79,81,84,86,89,92,94,97,98,99,100,100,99,97,96,93,91,88,85,82,80,77,75,73,71,70,68,67,66,65,65,64,64,64,64,64,65,66,67,68,69,70,72,74,76,79,81,84,86,89,92,94,97,98,99,100,100,99,97,96,93,91,88,85,82,80,77,75,73,71,70,68,67,66,65,65,64,64,64,64,64,65,66,67,68,69,70,72,74]
   ];
-  let shape=0,progress=1,velocity=0,target=1,turn=0,last=performance.now();
-  const dampingRatio=.6,stiffness=200,damping=2*dampingRatio*Math.sqrt(stiffness),step=1/240;
+  let shape=0,progress=1,velocity=0,target=1,last=performance.now();
+  const dampingRatio=.8,stiffness=200,damping=2*dampingRatio*Math.sqrt(stiffness),step=1/240;
   function advanceShape(){
     shape=(shape+1)%radii.length;
-    turn+=90;
     progress=0;velocity=0;target=1;
   }
   function draw(time){
@@ -1570,7 +1569,7 @@ body{
       return `${(50+r*Math.cos(angle)).toFixed(1)},${(50+r*Math.sin(angle)).toFixed(1)}`;
     });
     clipPath.setAttribute('d','M'+points.join('L')+'Z');
-    const rotation=(time/4666*360+turn+progress*90)%360;
+    const rotation=(time/24000*360)%360;
     control.style.transform=`rotate(${rotation}deg)`;
   }
   function frame(time){
@@ -1586,7 +1585,7 @@ body{
     requestAnimationFrame(frame);
   }
   control.addEventListener('click',advanceShape);
-  window.setInterval(advanceShape,650);
+  window.setInterval(advanceShape,4500);
   document.getElementById('heroAvatarFrame').dataset.avatarMotion='spring-morph';
   draw(last);
   requestAnimationFrame(frame);
