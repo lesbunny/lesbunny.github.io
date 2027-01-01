@@ -139,45 +139,72 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--md-sys-color-primar
 .hero-star:nth-child(3n){font-size:calc(var(--size,10px) * 1.35);color:var(--md-sys-color-secondary)}
 .hero-star:nth-child(4n){color:var(--md-sys-color-tertiary)}
 @keyframes star-twinkle{0%,100%{opacity:.18;transform:scale(.72) rotate(0)}50%{opacity:.88;transform:scale(1.22) rotate(35deg)}}
-/* M3 Expressive profile surround — official MaterialShapes geometry. */
+/* Layered M3 Expressive avatar: official shape geometry + tonal color roles. */
 .hero-avatar-frame{
-  position:absolute;left:50%;top:48%;z-index:2;
-  width:190px;height:190px;
+  position:absolute;left:50%;top:46%;z-index:2;
+  width:206px;height:206px;
   display:grid;place-items:center;
   transform:translate(-50%,-50%);
   isolation:isolate;
+  --avatar-main-fill:var(--md-sys-color-primary-container);
+  --avatar-main-stroke:var(--md-sys-color-primary);
+  --avatar-back-fill:var(--md-sys-color-secondary-container);
+  --avatar-back-stroke:var(--md-sys-color-secondary);
+  --avatar-accent-fill:var(--md-sys-color-tertiary);
+  --avatar-accent-stroke:var(--md-sys-color-tertiary-container);
+}
+.hero-avatar-frame[data-shape-tone="secondary"]{
+  --avatar-main-fill:var(--md-sys-color-secondary-container);
+  --avatar-main-stroke:var(--md-sys-color-secondary);
+  --avatar-back-fill:var(--md-sys-color-tertiary-container);
+  --avatar-back-stroke:var(--md-sys-color-tertiary);
+  --avatar-accent-fill:var(--md-sys-color-primary);
+  --avatar-accent-stroke:var(--md-sys-color-primary-container);
+}
+.hero-avatar-frame[data-shape-tone="tertiary"]{
+  --avatar-main-fill:var(--md-sys-color-tertiary-container);
+  --avatar-main-stroke:var(--md-sys-color-tertiary);
+  --avatar-back-fill:var(--md-sys-color-primary-container);
+  --avatar-back-stroke:var(--md-sys-color-primary);
+  --avatar-accent-fill:var(--md-sys-color-secondary);
+  --avatar-accent-stroke:var(--md-sys-color-secondary-container);
 }
 .avatar-shape-art{
-  position:absolute;inset:-4px;
-  width:calc(100% + 8px);height:calc(100% + 8px);
+  position:absolute;inset:-7px;
+  width:calc(100% + 14px);height:calc(100% + 14px);
   overflow:visible;
-  filter:drop-shadow(0 8px 14px #0005);
   pointer-events:none;
+  filter:drop-shadow(0 8px 16px #0006);
+  animation:avatar-shape-float 8s cubic-bezier(.2,0,0,1) infinite;
 }
 .avatar-shape-back{
-  fill:var(--md-sys-color-secondary);
-  opacity:.62;
+  fill:var(--avatar-back-fill);
+  stroke:var(--avatar-back-stroke);
+  stroke-width:.018;
+  stroke-linejoin:round;
+  opacity:.98;
+  transition:fill .8s var(--ease),stroke .8s var(--ease);
 }
 .avatar-shape-main{
-  fill:var(--md-sys-color-primary);
-  stroke:var(--md-sys-color-primary-container);
-  stroke-width:.012;
+  fill:var(--avatar-main-fill);
+  stroke:var(--avatar-main-stroke);
+  stroke-width:.021;
   stroke-linejoin:round;
+  transition:fill .8s var(--ease),stroke .8s var(--ease);
 }
-.hero-avatar-frame[data-shape-tone="secondary"] .avatar-shape-main{
-  fill:var(--md-sys-color-secondary);
-  stroke:var(--md-sys-color-secondary-container);
+.avatar-accent{
+  fill:var(--avatar-accent-fill);
+  stroke:var(--avatar-accent-stroke);
+  stroke-width:.04;
+  stroke-linejoin:round;
+  transition:fill .8s var(--ease),stroke .8s var(--ease);
 }
-.hero-avatar-frame[data-shape-tone="secondary"] .avatar-shape-back{
-  fill:var(--md-sys-color-tertiary);
+.avatar-accent-spin{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:avatar-accent-dance 7s cubic-bezier(.2,0,0,1) infinite;
 }
-.hero-avatar-frame[data-shape-tone="tertiary"] .avatar-shape-main{
-  fill:var(--md-sys-color-tertiary);
-  stroke:var(--md-sys-color-tertiary-container);
-}
-.hero-avatar-frame[data-shape-tone="tertiary"] .avatar-shape-back{
-  fill:var(--md-sys-color-primary);
-}
+.avatar-accent-spin--small{animation-delay:-2.2s;animation-duration:9s}
 .hero-avatar{
   position:relative;z-index:2;
   width:136px;height:136px;
@@ -188,7 +215,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--md-sys-color-primar
   box-shadow:0 4px 14px #0005;
 }
 .avatar-fallback{display:grid;place-items:center;color:var(--md-sys-color-on-primary-container);font-size:48px}
-
+@keyframes avatar-shape-float{
+  0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}
+  50%{transform:translateY(-3px) rotate(2.5deg) scale(1.015)}
+}
+@keyframes avatar-accent-dance{
+  0%,100%{transform:rotate(-12deg) scale(.94)}
+  50%{transform:rotate(18deg) scale(1.08)}
+}
 .hero-content{
   position:relative;z-index:5;
   width:min(var(--page-width),calc(100% - 40px));
@@ -430,8 +464,8 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
   html{scroll-padding-top:82px}
   body{padding-bottom:calc(79px + env(safe-area-inset-bottom))}
   .hero-banner{height:225px}
-  .hero-avatar-frame{width:152px;height:152px;top:45%}
-  .hero-avatar{width:108px;height:108px}
+  .hero-avatar-frame{width:170px;height:170px;top:44%}
+  .hero-avatar{width:112px;height:112px}
   .hero-content{width:calc(100% - 24px);margin-top:-38px;gap:9px}
   .card{padding:18px;border-radius:23px;gap:12px}
   .hero-main{padding:20px}
@@ -519,8 +553,14 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
       <span class="hero-star" style="--x:95%;--y:79%;--size:7px;--duration:3.9s;--delay:-2.7s">✦</span>
       <div class="hero-avatar-frame" id="heroAvatarFrame" data-shape-tone="primary">
         <svg class="avatar-shape-art" viewBox="0 0 1 1" aria-hidden="true" focusable="false">
-          <path id="avatarShapeBack" class="avatar-shape-back" d="M .50 .015 C .57 .015 .59 .09 .64 .16 C .70 .10 .78 .07 .83 .12 C .88 .17 .85 .25 .82 .32 C .91 .34 .98 .40 .98 .47 C .98 .54 .91 .59 .82 .62 C .86 .70 .88 .78 .83 .83 C .78 .88 .70 .85 .64 .82 C .59 .91 .57 .985 .50 .985 C .43 .985 .41 .91 .36 .82 C .30 .85 .22 .88 .17 .83 C .12 .78 .14 .70 .18 .62 C .09 .59 .02 .54 .02 .47 C .02 .40 .09 .34 .18 .32 C .14 .25 .12 .17 .17 .12 C .22 .07 .30 .10 .36 .16 C .41 .09 .43 .015 .50 .015 Z" transform="translate(.025 .025)"/>
+          <path id="avatarShapeBack" class="avatar-shape-back" d="M .50 .04 C .64 .04 .70 .18 .60 .36 C .78 .26 .94 .34 .94 .50 C .94 .66 .78 .74 .60 .64 C .70 .82 .64 .96 .50 .96 C .36 .96 .30 .82 .40 .64 C .22 .74 .06 .66 .06 .50 C .06 .34 .22 .26 .40 .36 C .30 .18 .36 .04 .50 .04 Z" transform="translate(.035 .035)"/>
           <path id="avatarShapeMain" class="avatar-shape-main" d="M .50 .015 C .57 .015 .59 .09 .64 .16 C .70 .10 .78 .07 .83 .12 C .88 .17 .85 .25 .82 .32 C .91 .34 .98 .40 .98 .47 C .98 .54 .91 .59 .82 .62 C .86 .70 .88 .78 .83 .83 C .78 .88 .70 .85 .64 .82 C .59 .91 .57 .985 .50 .985 C .43 .985 .41 .91 .36 .82 C .30 .85 .22 .88 .17 .83 C .12 .78 .14 .70 .18 .62 C .09 .59 .02 .54 .02 .47 C .02 .40 .09 .34 .18 .32 C .14 .25 .12 .17 .17 .12 C .22 .07 .30 .10 .36 .16 C .41 .09 .43 .015 .50 .015 Z"/>
+          <g transform="translate(.79 .035) scale(.16)">
+            <g class="avatar-accent-spin"><path id="avatarAccent" class="avatar-accent" d="M .50 .015 C .57 .015 .59 .09 .64 .16 C .70 .10 .78 .07 .83 .12 C .88 .17 .85 .25 .82 .32 C .91 .34 .98 .40 .98 .47 C .98 .54 .91 .59 .82 .62 C .86 .70 .88 .78 .83 .83 C .78 .88 .70 .85 .64 .82 C .59 .91 .57 .985 .50 .985 C .43 .985 .41 .91 .36 .82 C .30 .85 .22 .88 .17 .83 C .12 .78 .14 .70 .18 .62 C .09 .59 .02 .54 .02 .47 C .02 .40 .09 .34 .18 .32 C .14 .25 .12 .17 .17 .12 C .22 .07 .30 .10 .36 .16 C .41 .09 .43 .015 .50 .015 Z"/></g>
+          </g>
+          <g transform="translate(.035 .79) scale(.105)">
+            <g class="avatar-accent-spin avatar-accent-spin--small"><path id="avatarAccentSmall" class="avatar-accent" d="M .50 .04 C .64 .04 .70 .18 .60 .36 C .78 .26 .94 .34 .94 .50 C .94 .66 .78 .74 .60 .64 C .70 .82 .64 .96 .50 .96 C .36 .96 .30 .82 .40 .64 C .22 .74 .06 .66 .06 .50 C .06 .34 .22 .26 .40 .36 C .30 .18 .36 .04 .50 .04 Z"/></g>
+          </g>
         </svg>
         <img id="profileAvatar" class="hero-avatar" src="https://github.com/lesbunny.png?size=320" alt="Kira's GitHub profile picture" loading="eager" referrerpolicy="no-referrer">
         <div class="hero-avatar avatar-fallback" id="avatarFallback" hidden aria-label="Bunny avatar fallback">୨୧</div>
@@ -1084,58 +1124,71 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
 })();
 </script><script type="module">
 /*
- * Material 3 Expressive shape morphing for the profile surround.
- * Preset geometry and corner-aware morphs from material-shapes-ts@0.3.0,
- * an Apache-2.0 port of AndroidX Graphics Shapes and MaterialShapes.
+ * Material 3 Expressive avatar.
+ * Uses the official MaterialShapes preset geometry from AndroidX, through
+ * material-shapes-ts@0.3.0 (Apache-2.0), including its corner-aware Morph API.
  */
 (async()=>{
   const frame=document.getElementById('heroAvatarFrame');
   const main=document.getElementById('avatarShapeMain');
   const back=document.getElementById('avatarShapeBack');
-  if(!frame||!main||!back)return;
+  const accent=document.getElementById('avatarAccent');
+  const accentSmall=document.getElementById('avatarAccentSmall');
+  if(!frame||!main||!back||!accent||!accentSmall)return;
 
   try{
     const {MaterialShapes,animateMorph,roundedPolygonToPath}=await import(
       'https://cdn.jsdelivr.net/npm/material-shapes-ts@0.3.0/+esm'
     );
     const stages=[
-      {shape:MaterialShapes.Flower,tone:'primary'},
-      {shape:MaterialShapes.Clover4Leaf,tone:'secondary'},
-      {shape:MaterialShapes.SoftBurst,tone:'tertiary'}
+      {main:MaterialShapes.Flower,back:MaterialShapes.Clover8Leaf,tone:'primary'},
+      {main:MaterialShapes.Clover4Leaf,back:MaterialShapes.Puffy,tone:'secondary'},
+      {main:MaterialShapes.SoftBurst,back:MaterialShapes.Flower,tone:'tertiary'},
+      {main:MaterialShapes.Puffy,back:MaterialShapes.SoftBurst,tone:'primary'},
+      {main:MaterialShapes.VerySunny,back:MaterialShapes.Clover4Leaf,tone:'secondary'}
     ];
     const pathFor=shape=>roundedPolygonToPath(shape).toSvgPathData();
-    let current=0,animation=null,timer=null;
+    accent.setAttribute('d',pathFor(MaterialShapes.Sunny));
+    accentSmall.setAttribute('d',pathFor(MaterialShapes.Diamond));
+
+    let current=0,timer=null,mainAnimation=null,backAnimation=null,cycle=0;
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    function render(shape){
-      const d=pathFor(shape);
-      main.setAttribute('d',d);
-      back.setAttribute('d',d);
+    function render(shapeSet){
+      main.setAttribute('d',pathFor(shapeSet.main));
+      back.setAttribute('d',pathFor(shapeSet.back));
     }
     function stop(){
+      cycle++;
       if(timer!==null){clearTimeout(timer);timer=null;}
-      if(animation){animation.cancel();animation=null;}
+      if(mainAnimation){mainAnimation.cancel();mainAnimation=null;}
+      if(backAnimation){backAnimation.cancel();backAnimation=null;}
     }
     function schedule(){
       if(document.hidden||motion.matches)return;
-      timer=window.setTimeout(advance,3000);
+      timer=window.setTimeout(advance,2400);
     }
     function advance(){
       if(document.hidden||motion.matches)return;
       const next=(current+1)%stages.length;
+      const token=cycle;
       frame.dataset.shapeTone=stages[next].tone;
-      animation=animateMorph(stages[current].shape,stages[next].shape,{
-        duration:1600,
+      mainAnimation=animateMorph(stages[current].main,stages[next].main,{
+        duration:1500,
         easing:'emphasized',
-        onFrame:d=>{
-          main.setAttribute('d',d);
-          back.setAttribute('d',d);
-        },
-        onComplete:()=>{
-          current=next;
-          animation=null;
-          schedule();
-        }
+        onFrame:d=>main.setAttribute('d',d)
+      });
+      backAnimation=animateMorph(stages[current].back,stages[next].back,{
+        duration:1700,
+        easing:'emphasized',
+        onFrame:d=>back.setAttribute('d',d)
+      });
+      Promise.all([mainAnimation.finished,backAnimation.finished]).then(()=>{
+        if(token!==cycle)return;
+        current=next;
+        mainAnimation=null;
+        backAnimation=null;
+        schedule();
       });
     }
     function syncMotion(){
@@ -1143,15 +1196,14 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
       if(motion.matches){
         current=0;
         frame.dataset.shapeTone='primary';
-        render(stages[0].shape);
+        render(stages[0]);
       }else if(!document.hidden){
-        render(stages[current].shape);
+        render(stages[current]);
         frame.dataset.shapeTone=stages[current].tone;
         schedule();
       }
     }
-
-    render(stages[0].shape);
+    render(stages[0]);
     syncMotion();
     document.addEventListener('visibilitychange',syncMotion);
     if(motion.addEventListener)motion.addEventListener('change',syncMotion);
