@@ -1148,6 +1148,21 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
       {main:MaterialShapes.VerySunny,back:MaterialShapes.Clover4Leaf,tone:'secondary'}
     ];
     const pathFor=shape=>roundedPolygonToPath(shape).toSvgPathData();
+    // Material 3 Expressive default spatial spring (AndroidX MotionScheme):
+    // dampingRatio 0.75, stiffness 350. The 0.5s unit-step is sampled over
+    // the morph duration, allowing the shape itself to overshoot and settle.
+    const expressiveSpatialSpring=progress=>{
+      const damping=.75,stiffness=350;
+      const omega=Math.sqrt(stiffness);
+      const dampedOmega=omega*Math.sqrt(1-damping*damping);
+      const seconds=progress*.5;
+      const amplitude=Math.exp(-damping*omega*seconds);
+      const sineScale=damping/Math.sqrt(1-damping*damping);
+      return 1-amplitude*(
+        Math.cos(dampedOmega*seconds)+
+        sineScale*Math.sin(dampedOmega*seconds)
+      );
+    };
     accent.setAttribute('d',pathFor(MaterialShapes.Sunny));
     accentSmall.setAttribute('d',pathFor(MaterialShapes.Diamond));
 
@@ -1174,13 +1189,13 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
       const token=cycle;
       frame.dataset.shapeTone=stages[next].tone;
       mainAnimation=animateMorph(stages[current].main,stages[next].main,{
-        duration:1500,
-        easing:'emphasized',
+        duration:720,
+        easing:expressiveSpatialSpring,
         onFrame:d=>main.setAttribute('d',d)
       });
       backAnimation=animateMorph(stages[current].back,stages[next].back,{
-        duration:1700,
-        easing:'emphasized',
+        duration:780,
+        easing:expressiveSpatialSpring,
         onFrame:d=>back.setAttribute('d',d)
       });
       Promise.all([mainAnimation.finished,backAnimation.finished]).then(()=>{
