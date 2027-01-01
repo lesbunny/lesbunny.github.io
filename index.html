@@ -484,6 +484,169 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
   html{scroll-behavior:auto}
   *,*:before,*:after{animation:none!important;transition:none!important}
 }
+
+/* Material 3 Expressive layer: tonal emphasis, optical shape variety, and responsive motion. */
+:root{
+  --m3e-fast-spatial:cubic-bezier(.2,0,0,1);
+  --m3e-shape-small:8px;
+  --m3e-shape-medium:12px;
+  --m3e-shape-large:20px;
+  --m3e-shape-xl:32px;
+  --m3e-shape-xxl:48px;
+}
+body{
+  font-variation-settings:"opsz" 14,"wght" 400,"wdth" 100;
+}
+.hero h1{
+  font-size:clamp(2.65rem,6vw,3.65rem);
+  font-weight:650;
+  letter-spacing:-.075em;
+  font-variation-settings:"opsz" 42,"wght" 650,"wdth" 94;
+}
+.hero h1 .gradient{
+  display:inline-block;
+  color:var(--md-sys-color-primary);
+  font-variation-settings:"opsz" 42,"wght" 760,"wdth" 90;
+}
+.hero-main{
+  border:1px solid color-mix(in srgb,var(--md-sys-color-primary) 24%,transparent);
+  border-radius:36px 36px 24px 36px;
+  background:linear-gradient(145deg,var(--md-sys-color-surface-container-high),var(--md-sys-color-surface-container-low));
+}
+.profile-card{
+  border:1px solid color-mix(in srgb,var(--md-sys-color-secondary) 24%,transparent);
+  border-radius:28px 36px 28px 24px;
+  background:linear-gradient(155deg,var(--md-sys-color-surface-container-high),var(--md-sys-color-surface-container));
+}
+.card{
+  box-shadow:0 10px 28px #0003,0 1px 0 #ffffff08 inset;
+  transition:box-shadow .35s var(--m3e-fast-spatial),background-color .35s var(--m3e-fast-spatial);
+}
+.page-section{padding-top:34px}
+.section-head{gap:16px;margin-bottom:20px}
+.section-head h2{
+  font-size:clamp(1.55rem,3vw,1.9rem);
+  font-weight:650;
+  letter-spacing:-.055em;
+  font-variation-settings:"opsz" 28,"wght" 650,"wdth" 94;
+}
+.section-kicker{
+  color:var(--md-sys-color-secondary);
+  font-size:.68rem;
+  letter-spacing:.12em;
+}
+.section-symbol{
+  border-radius:0;
+  background:var(--md-sys-color-primary-container);
+  color:var(--md-sys-color-on-primary-container);
+  filter:drop-shadow(0 5px 10px #0003);
+}
+.section-symbol.secondary{
+  background:var(--md-sys-color-secondary-container);
+  color:var(--md-sys-color-on-secondary-container);
+}
+.card-icon{border-radius:0;background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+.card-icon--alt{background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)}
+.content-card,.learning-card,.note-card{
+  border:1px solid color-mix(in srgb,var(--md-sys-color-outline-variant) 55%,transparent);
+  border-radius:30px 30px 22px 30px;
+}
+.about-intro{background:linear-gradient(145deg,var(--md-sys-color-surface-container-high),var(--md-sys-color-surface-container-low))}
+.about-interests{background:linear-gradient(155deg,var(--md-sys-color-surface-container),var(--md-sys-color-surface-container-low))}
+.about-fact{
+  border-color:color-mix(in srgb,var(--md-sys-color-outline-variant) 72%,transparent);
+  border-radius:var(--m3e-shape-large);
+  background:var(--md-sys-color-surface-container-high);
+}
+.about-fact-icon{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border-radius:0;background:var(--md-sys-color-secondary-container);font-size:.9rem}
+.interest{
+  min-height:54px;
+  border-radius:18px 18px 12px 18px;
+  background:var(--md-sys-color-surface-container-high);
+  transition:background .28s var(--m3e-fast-spatial),transform .42s var(--m3e-fast-spatial);
+}
+.interest:hover{transform:translateY(-3px) scale(1.015)}
+.interest-icon{
+  border-radius:0;
+  background:var(--md-sys-color-secondary-container);
+  color:var(--md-sys-color-on-secondary-container);
+}
+.links-card{
+  border:1px solid color-mix(in srgb,var(--md-sys-color-secondary) 18%,transparent);
+  border-radius:32px;
+  background:var(--md-sys-color-surface-container-low);
+}
+.link-list{gap:5px;border-radius:24px}
+.link-row{
+  min-height:68px;
+  border-radius:18px;
+  transition:background .28s var(--m3e-fast-spatial),transform .42s var(--m3e-fast-spatial);
+}
+.link-row:hover{transform:translateX(3px);background:var(--md-sys-color-surface-container-highest)}
+.link-icon{
+  border-radius:0;
+  background:var(--md-sys-color-tertiary-container);
+  color:var(--md-sys-color-on-tertiary-container);
+}
+#onlyfans-card .link-icon{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+.learning-item{
+  min-height:54px;
+  border-radius:16px 16px 12px 16px;
+  background:var(--md-sys-color-surface-container-high);
+}
+.checkmark{border-radius:0;background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)}
+.note-card{background:linear-gradient(145deg,var(--md-sys-color-surface-container-high),var(--md-sys-color-surface-container-low))}
+.drawing-title{border-radius:14px 14px 8px 14px;background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+.drawing-button{
+  min-height:42px;
+  border-radius:999px;
+  background:var(--md-sys-color-primary);
+  color:var(--md-sys-color-on-primary);
+}
+.drawing-button:hover{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+.btn{
+  min-height:52px;
+  border-radius:999px;
+  padding-inline:23px;
+  font-variation-settings:"opsz" 14,"wght" 650,"wdth" 96;
+  transition:background .25s var(--m3e-fast-spatial),box-shadow .25s var(--m3e-fast-spatial),transform .4s var(--m3e-fast-spatial);
+}
+.btn-primary{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
+.btn-primary:hover{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container);transform:translateY(-2px);box-shadow:0 7px 18px #0005}
+.btn-secondary{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+.btn-secondary:hover{background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container);transform:translateY(-2px)}
+.signoff{
+  border:1px solid color-mix(in srgb,var(--md-sys-color-tertiary) 24%,transparent);
+  border-radius:30px 30px 22px 30px;
+  background:linear-gradient(120deg,var(--md-sys-color-tertiary-container),var(--md-sys-color-surface-container-low));
+}
+.signoff-icon{border-radius:0;background:var(--md-sys-color-tertiary);color:var(--md-sys-color-on-tertiary)}
+.mobile-nav{
+  border:1px solid color-mix(in srgb,var(--md-sys-color-outline) 28%,transparent);
+  border-radius:28px;
+  background:color-mix(in srgb,var(--md-sys-color-surface-container-high) 92%,transparent);
+  box-shadow:0 12px 32px #0007;
+}
+.mobile-nav a{border-radius:18px;transition:background .35s var(--m3e-fast-spatial),color .25s,transform .35s var(--m3e-fast-spatial)}
+.mobile-nav a:active{transform:scale(.94)}
+.mobile-nav a:focus-visible{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+.footer-links a{border-radius:16px 16px 10px 16px}
+.toast{border-radius:20px 20px 12px 20px}
+.hero-avatar-frame{width:218px;height:218px}
+.hero-avatar-control,.hero-avatar{width:154px;height:154px}
+.hero-avatar{box-shadow:0 8px 22px #0006}
+@media(max-width:640px){
+  .hero-avatar-frame{width:178px;height:178px}
+  .hero-avatar-control,.hero-avatar{width:126px;height:126px}
+  .hero h1{font-size:2.7rem}
+  .section-head{gap:13px}
+  .section-head h2{font-size:1.5rem}
+  .link-row{min-height:64px}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.interest,.link-row,.btn,.mobile-nav a{transition:none!important}
+}
+
 </style>
 
 </head>
@@ -513,7 +676,7 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
         <svg class="avatar-shape-defs" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
           <defs>
             <clipPath id="avatarPhotoClip" clipPathUnits="objectBoundingBox">
-              <path id="avatarPhotoClipPath" d="M100,50C100,55.2 99.2,60.4 97.6,65.3C94.3,75.3 88,84 79.6,90.1C71.1,96.3 60.9,99.6 50.4,99.6C39.9,99.6 29.7,96.3 21.3,90.1C12.8,84 6.5,75.3 3.2,65.3C0,55.4 0,44.6 3.2,34.7C6.5,24.7 12.8,16 21.3,9.9C29.7,3.7 39.9,0.4 50.4,0.4C60.9,0.4 71.1,3.7 79.6,9.9C88,16 94.3,24.7 97.6,34.7C99.2,39.6 100,44.8 100,50Z" transform="scale(.01)"/>
+              <path id="avatarPhotoClipPath" d="M50,1.4C53.6,1.4 57.3,2.7 60.2,5.3C63.1,8 67,9.4 71,9.3C78.8,9 85.5,14.6 86.6,22.4C87.1,26.3 89.2,29.9 92.3,32.3C98.5,37.1 100,45.8 95.8,52.4C93.7,55.7 93,59.8 93.8,63.6C95.5,71.3 91.1,78.9 83.7,81.3C79.9,82.5 76.7,85.2 74.9,88.7C71.2,95.6 63,98.6 55.7,95.6C52.1,94.1 47.9,94.1 44.3,95.6C37,98.6 28.8,95.6 25.1,88.7C23.3,85.2 20.1,82.5 16.3,81.3C8.9,78.9 4.5,71.3 6.2,63.6C7,59.8 6.3,55.7 4.2,52.4C0,45.8 1.5,37.1 7.7,32.3C10.8,29.9 12.9,26.3 13.4,22.4C14.5,14.6 21.2,9 29,9.3C33,9.4 36.9,8 39.8,5.3C42.7,2.7 46.4,1.4 50,1.4Z" transform="scale(.01)"/>
             </clipPath>
           </defs>
         </svg>
@@ -1083,108 +1246,126 @@ body.onlyfans-focus-mode .onlyfans-focus-shade{opacity:1}
   window.addEventListener('pageshow',showIfReturned);
 })();
 </script><script type="module">
-/*
- * Material 3 Expressive MorphAvatar.
- * Shape geometry / corner-aware matching: shape-morph 0.4.0, as in the supplied web guide.
- * Motion: the supplied M3E demo's spring integrator (damping ratio 0.6, stiffness 800).
- */
+/* M3 Expressive shape library + spring motion, based on the supplied guide and demo. */
 (async()=>{
   const control=document.getElementById('avatarMorphControl');
   const clipPath=document.getElementById('avatarPhotoClipPath');
   if(!control||!clipPath)return;
-
+  const ns='http://www.w3.org/2000/svg';
   try{
     const {getShape,Morph,toPathD}=await import('https://esm.sh/shape-morph@0.4.0');
-    const morph=new Morph(getShape('Circle'),getShape('Cookie9Sided'));
-    const pathAt=progress=>toPathD(morph.asCubics(progress),100);
+    const avatarMorph=new Morph(getShape('Cookie9Sided'),getShape('Heart'));
+    const pathAt=(morph,progress)=>toPathD(morph.asCubics(progress),100);
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-
+    const defsSvg=document.createElementNS(ns,'svg');
+    defsSvg.setAttribute('aria-hidden','true');
+    defsSvg.setAttribute('width','0');defsSvg.setAttribute('height','0');
+    defsSvg.style.cssText='position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+    const defs=document.createElementNS(ns,'defs');
+    defsSvg.appendChild(defs);document.body.prepend(defsSvg);
+    const shapeNames=['Arch','Clover4Leaf','SoftBurst','Cookie9Sided','Sunny','ClamShell','Pill','Heart'];
+    for(const name of shapeNames){
+      const morph=new Morph(getShape('Circle'),getShape(name));
+      const cp=document.createElementNS(ns,'clipPath');
+      cp.id='m3e-shape-'+name.toLowerCase();
+      cp.setAttribute('clipPathUnits','objectBoundingBox');
+      const path=document.createElementNS(ns,'path');
+      path.setAttribute('d',pathAt(morph,1));
+      path.setAttribute('transform','scale(.01)');
+      cp.appendChild(path);defs.appendChild(cp);
+    }
+    const assignments=[
+      ['.section-symbol',['Arch','Clover4Leaf','SoftBurst']],
+      ['.card-icon',['Cookie9Sided','Sunny','ClamShell']],
+      ['.interest-icon',['Clover4Leaf','SoftBurst','Arch','Sunny','ClamShell','Heart']],
+      ['.about-fact-icon',['Pill','Cookie9Sided','Clover4Leaf','Arch','Sunny','SoftBurst']],
+      ['.link-icon',['ClamShell','Arch','Clover4Leaf']],
+      ['.checkmark',['Sunny','SoftBurst','ClamShell']],
+      ['.signoff-icon',['Heart']]
+    ];
+    for(const [selector,names] of assignments){
+      document.querySelectorAll(selector).forEach((node,index)=>{
+        const name=names[index%names.length];
+        node.style.clipPath='url(#m3e-shape-'+name.toLowerCase()+')';
+        node.style.webkitClipPath='url(#m3e-shape-'+name.toLowerCase()+')';
+      });
+    }
     let progress=0,velocity=0,target=0,raf=0,last=0,pointerDown=false;
-    const dampingRatio=.6;
-    const stiffness=800;
-    const damping=2*dampingRatio*Math.sqrt(stiffness);
-    const fixedStep=1/240;
-
-    function render(){
-      clipPath.setAttribute('d',pathAt(progress));
-    }
-    function finish(){
-      progress=target;
-      velocity=0;
-      render();
-      raf=0;
-    }
+    const dampingRatio=.6,stiffness=800,damping=2*dampingRatio*Math.sqrt(stiffness),fixedStep=1/240;
+    function render(){clipPath.setAttribute('d',pathAt(avatarMorph,progress))}
+    function finish(){progress=target;velocity=0;render();raf=0}
     function tick(now){
-      const elapsed=Math.min((now-last)/1000,.05);
-      last=now;
-      const steps=Math.max(1,Math.ceil(elapsed/fixedStep));
-      const dt=elapsed/steps;
+      const elapsed=Math.min((now-last)/1000,.05);last=now;
+      const steps=Math.max(1,Math.ceil(elapsed/fixedStep)),dt=elapsed/steps;
       for(let i=0;i<steps;i++){
         const force=-stiffness*(progress-target)-damping*velocity;
-        velocity+=force*dt;
-        progress+=velocity*dt;
+        velocity+=force*dt;progress+=velocity*dt;
       }
       render();
-      if(Math.abs(velocity)<.005&&Math.abs(progress-target)<.002){
-        finish();
-        return;
-      }
+      if(Math.abs(velocity)<.005&&Math.abs(progress-target)<.002){finish();return}
       raf=requestAnimationFrame(tick);
     }
     function setPressed(pressed){
-      target=pressed?1:0;
-      control.setAttribute('aria-pressed',String(pressed));
-      if(motion.matches){
-        if(raf)cancelAnimationFrame(raf);
-        finish();
-        return;
-      }
-      if(!raf){
-        last=performance.now();
-        raf=requestAnimationFrame(tick);
-      }
+      target=pressed?1:0;control.setAttribute('aria-pressed',String(pressed));
+      if(motion.matches){if(raf)cancelAnimationFrame(raf);finish();return}
+      if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
     }
-    function release(){
-      if(!pointerDown)return;
-      pointerDown=false;
-      setPressed(false);
-    }
-
+    function release(){if(!pointerDown)return;pointerDown=false;setPressed(false)}
     control.addEventListener('pointerdown',event=>{
       if(event.pointerType==='mouse'&&event.button!==0)return;
-      pointerDown=true;
-      try{control.setPointerCapture(event.pointerId)}catch(error){}
+      pointerDown=true;try{control.setPointerCapture(event.pointerId)}catch(error){}
       setPressed(true);
     });
     control.addEventListener('pointerup',release);
     control.addEventListener('pointercancel',release);
     control.addEventListener('lostpointercapture',release);
     control.addEventListener('keydown',event=>{
-      if((event.key===' '||event.key==='Enter')&&!event.repeat){
-        event.preventDefault();
-        pointerDown=true;
-        setPressed(true);
-      }
+      if((event.key===' '||event.key==='Enter')&&!event.repeat){event.preventDefault();pointerDown=true;setPressed(true)}
     });
-    control.addEventListener('keyup',event=>{
-      if(event.key===' '||event.key==='Enter')release();
-    });
+    control.addEventListener('keyup',event=>{if(event.key===' '||event.key==='Enter')release()});
     control.addEventListener('blur',release);
-    document.addEventListener('visibilitychange',()=>{
-      if(document.hidden)release();
-    });
-    if(motion.addEventListener)motion.addEventListener('change',()=>{
-      if(motion.matches){
-        if(raf)cancelAnimationFrame(raf);
-        finish();
-      }
-    });
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
+    if(motion.addEventListener)motion.addEventListener('change',()=>{if(motion.matches){if(raf)cancelAnimationFrame(raf);finish()}});
     render();
-    document.getElementById('heroAvatarFrame').dataset.shapeLibrary='shape-morph@0.4.0';
+    document.getElementById('heroAvatarFrame').dataset.shapeLibrary='MaterialShapes';
   }catch(error){
-    // The inline M3 Circle clip remains visible even if the optional morph module cannot load.
-    document.getElementById('heroAvatarFrame').dataset.shapeLibrary='static-M3-Circle';
+    document.getElementById('heroAvatarFrame').dataset.shapeLibrary='static-Cookie9Sided';
   }
+})();
+</script>
+<script>
+/* Expressive pill-to-rounded-rectangle press spring from the supplied M3E animation demo. */
+(()=>{
+ const items=[...document.querySelectorAll('.btn,.drawing-button')];
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ for(const el of items){
+   let x=0,v=0,target=0,raf=0,last=0;
+   const stiffness=800,ratio=.6,damping=2*ratio*Math.sqrt(stiffness),step=1/240;
+   const draw=()=>{el.style.borderRadius=(999+(18-999)*x)+'px'};
+   const stop=()=>{target=0;if(reduced.matches){x=0;v=0;draw();return}run()};
+   function run(){
+     if(raf)return;
+     last=performance.now();
+     const tick=now=>{
+       const elapsed=Math.min((now-last)/1000,.05);last=now;
+       const n=Math.max(1,Math.ceil(elapsed/step)),dt=elapsed/n;
+       for(let i=0;i<n;i++){const a=-stiffness*(x-target)-damping*v;v+=a*dt;x+=v*dt}
+       draw();
+       if(Math.abs(v)<.005&&Math.abs(x-target)<.002){x=target;v=0;draw();raf=0;return}
+       raf=requestAnimationFrame(tick);
+     };
+     raf=requestAnimationFrame(tick);
+   }
+   const press=()=>{target=1;if(reduced.matches){x=1;v=0;draw()}else run()};
+   el.addEventListener('pointerdown',press);
+   el.addEventListener('pointerup',stop);
+   el.addEventListener('pointercancel',stop);
+   el.addEventListener('lostpointercapture',stop);
+   el.addEventListener('pointerleave',event=>{if(event.buttons===0)stop()});
+   el.addEventListener('blur',stop);
+   el.addEventListener('keydown',event=>{if((event.key===' '||event.key==='Enter')&&!event.repeat)press()});
+   el.addEventListener('keyup',event=>{if(event.key===' '||event.key==='Enter')stop()});
+ }
 })();
 </script>
 </body></html>
