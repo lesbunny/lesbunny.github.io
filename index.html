@@ -18,33 +18,33 @@
   <style>
 :root{
   color-scheme:dark;
-  --md-sys-color-primary:#d0bcff;
-  --md-sys-color-on-primary:#381e72;
-  --md-sys-color-primary-container:#4f378b;
-  --md-sys-color-on-primary-container:#e9ddff;
-  --md-sys-color-secondary:#ccc2dc;
-  --md-sys-color-on-secondary:#332d41;
-  --md-sys-color-secondary-container:#4a4458;
-  --md-sys-color-on-secondary-container:#e8def8;
-  --md-sys-color-tertiary:#efb8c8;
-  --md-sys-color-on-tertiary:#492532;
-  --md-sys-color-tertiary-container:#633b48;
-  --md-sys-color-on-tertiary-container:#ffd9e3;
-  --md-sys-color-background:#141118;
+  --md-sys-color-primary:#d8c5ff;
+  --md-sys-color-on-primary:#32175f;
+  --md-sys-color-primary-container:#563b88;
+  --md-sys-color-on-primary-container:#f0e7ff;
+  --md-sys-color-secondary:#c9b9f4;
+  --md-sys-color-on-secondary:#302447;
+  --md-sys-color-secondary-container:#45365f;
+  --md-sys-color-on-secondary-container:#eadfff;
+  --md-sys-color-tertiary:#f1bcd3;
+  --md-sys-color-on-tertiary:#492337;
+  --md-sys-color-tertiary-container:#63394f;
+  --md-sys-color-on-tertiary-container:#ffdae9;
+  --md-sys-color-background:#120e19;
   --md-sys-color-on-background:#f2edf5;
-  --md-sys-color-surface:#19151e;
+  --md-sys-color-surface:#191421;
   --md-sys-color-on-surface:#f2edf5;
-  --md-sys-color-surface-variant:#514653;
-  --md-sys-color-on-surface-variant:#d5c8d9;
-  --md-sys-color-outline:#a394a5;
-  --md-sys-color-outline-variant:#514653;
-  --md-sys-color-surface-container-lowest:#100d14;
-  --md-sys-color-surface-container-low:#201b26;
-  --md-sys-color-surface-container:#28222f;
-  --md-sys-color-surface-container-high:#332b3b;
-  --md-sys-color-surface-container-highest:#403748;
+  --md-sys-color-surface-variant:#51445f;
+  --md-sys-color-on-surface-variant:#d6c9e4;
+  --md-sys-color-outline:#ab9bb8;
+  --md-sys-color-outline-variant:#51445f;
+  --md-sys-color-surface-container-lowest:#0f0b15;
+  --md-sys-color-surface-container-low:#201a2b;
+  --md-sys-color-surface-container:#292237;
+  --md-sys-color-surface-container-high:#352b47;
+  --md-sys-color-surface-container-highest:#433653;
   --md-sys-color-shadow:#000;
-  --accent:#d0bcff;
+  --accent:#d8c5ff;
   --page-width:880px;
   --card-radius:28px;
   --list-radius:16px;
@@ -190,13 +190,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--md-sys-color-primar
   margin:-58px auto 0;
 }
 .hero-main{min-height:268px;justify-content:center}
-.hero-main .card-heading{margin-bottom:1px}
-.hero-main .card-icon{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)}
-.hero-eyebrow{
-  color:var(--md-sys-color-on-surface-variant);
-  font:600 .7rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
-  letter-spacing:.1em;text-transform:uppercase;
-}
 .hero h1{
   margin:0;
   color:var(--md-sys-color-on-surface);
@@ -647,26 +640,51 @@ body{
     radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--md-sys-color-primary) 16%,transparent),transparent 38%),
     radial-gradient(ellipse at 96% 35%,color-mix(in srgb,var(--md-sys-color-tertiary) 10%,transparent),transparent 34%),
     var(--md-sys-color-background);
+}
 .hero-banner{
   height:330px;
   background:
-    radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--md-sys-color-primary) 16%,transparent),transparent 45%),
-    linear-gradient(135deg,var(--md-sys-color-surface-container-lowest),var(--md-sys-color-surface-container-low));
+    radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--md-sys-color-primary) 24%,transparent),transparent 45%),
+    linear-gradient(135deg,#171122,#20152a 55%,#171321);
 }
 .hero-banner:before{
-  inset:12px auto auto 50%;
-  width:min(78vw,900px);
-  height:278px;
-  border:1px solid color-mix(in srgb,var(--md-sys-color-secondary) 22%,transparent);
-  border-radius:46% 54% 52% 48% / 56% 42% 58% 44%;
-  transform:translateX(-50%) rotate(-7deg);
+  inset:0;
+  width:auto;
+  height:auto;
+  border:0;
+  border-radius:0;
+  transform:none;
   background:
-    radial-gradient(ellipse at 20% 32%,color-mix(in srgb,var(--md-sys-color-secondary) 12%,transparent),transparent 45%),
-    radial-gradient(ellipse at 80% 72%,color-mix(in srgb,var(--md-sys-color-tertiary) 10%,transparent),transparent 42%);
+    radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--md-sys-color-primary) 24%,transparent),transparent 28%),
+    radial-gradient(ellipse at 25% 70%,color-mix(in srgb,var(--md-sys-color-secondary) 15%,transparent),transparent 28%),
+    radial-gradient(ellipse at 78% 26%,color-mix(in srgb,var(--md-sys-color-tertiary) 14%,transparent),transparent 26%);
+  animation:banner-breathe 9s ease-in-out infinite alternate;
 }
-.hero-banner:after{height:100px}
-.hero-content{margin-top:-54px}
-.hero-main{gap:17px}
+.hero-banner:after{height:125px}
+.hero-avatar-frame{top:47%;animation:avatar-float 4.8s ease-in-out infinite}
+.hero-avatar-frame:before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid color-mix(in srgb,var(--md-sys-color-primary) 58%,transparent);
+  border-radius:43% 57% 61% 39% / 51% 39% 61% 49%;
+  box-shadow:0 0 42px color-mix(in srgb,var(--md-sys-color-primary) 17%,transparent),inset 0 0 24px color-mix(in srgb,var(--md-sys-color-secondary) 10%,transparent);
+  animation:avatar-shape 8s ease-in-out infinite alternate;
+}
+.hero-avatar-frame:after{
+  content:"✦";
+  position:absolute;
+  top:21px;
+  right:23px;
+  z-index:3;
+  color:var(--md-sys-color-tertiary);
+  font-size:17px;
+  text-shadow:0 0 15px currentColor;
+  animation:star-twinkle 2.8s ease-in-out infinite;
+}
+.hero-avatar{box-shadow:0 10px 30px #08040cb3}
+.hero-content{margin-top:-58px}
+.hero-main{gap:15px}
 .hero-copy{font-size:1rem}
 .hero .btn{min-height:54px}
 .profile-fact{min-height:44px}
@@ -684,9 +702,13 @@ body{
 }
 .footer{padding-bottom:34px}
 @media(max-width:640px){
-  .hero-banner{height:245px}
-  .hero-banner:before{top:12px;width:calc(100% - 28px);height:210px}
-  .hero-content{margin-top:-38px}
+  .hero-banner{height:238px}
+  .hero-content{margin-top:-42px}
+  .hero-avatar-frame{top:45%}
+  .hero-avatar-frame:before{inset:4px}
+  .hero-avatar-frame:after{top:15px;right:20px}
+  .hero-main{padding:22px}
+  .hero h1{font-size:clamp(2.5rem,11vw,3.15rem)}
   .page-section{padding-top:27px}
 }
 .drawing-menu{
@@ -724,6 +746,43 @@ body{
 .drawing-fab-icon{display:block;font-size:30px;line-height:1;transform-origin:center}
 .mobile-nav a[aria-current="location"]>.material-symbols-outlined{
   font-variation-settings:"FILL" 1,"wght" 600,"GRAD" 0,"opsz" 24;
+}
+@keyframes banner-breathe{
+  from{transform:scale(1);filter:saturate(.9)}
+  to{transform:scale(1.08);filter:saturate(1.18)}
+}
+@keyframes avatar-float{
+  0%,100%{transform:translate(-50%,-50%) rotate(-2deg)}
+  50%{transform:translate(-50%,-54%) rotate(2deg)}
+}
+@keyframes avatar-shape{
+  from{border-radius:43% 57% 61% 39% / 51% 39% 61% 49%;transform:rotate(-8deg) scale(.96)}
+  to{border-radius:57% 43% 39% 61% / 39% 57% 43% 61%;transform:rotate(8deg) scale(1.04)}
+}
+@keyframes hero-arrive{
+  0%{opacity:0;transform:translateY(26px) scale(.97)}
+  68%{opacity:1;transform:translateY(-4px) scale(1.01)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.hero-main{animation:hero-arrive .8s var(--m3e-default-spatial)}
+.profile-card{animation:hero-arrive .9s var(--m3e-default-spatial) .12s}
+.hero h1 .gradient{animation:name-glow 4s ease-in-out infinite alternate}
+@keyframes name-glow{
+  from{text-shadow:0 0 0 transparent}
+  to{text-shadow:0 0 22px color-mix(in srgb,var(--md-sys-color-primary) 36%,transparent)}
+}
+.page-section,.signoff{transition:opacity .65s var(--m3e-default-spatial),transform .65s var(--m3e-default-spatial)}
+.motion-ready:not(.is-visible){opacity:0;transform:translateY(22px) scale(.99)}
+.motion-ready.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.page-section.is-visible .section-symbol{animation:section-pop .62s var(--m3e-default-spatial) both}
+@keyframes section-pop{
+  0%{transform:scale(.65) rotate(-18deg)}
+  70%{transform:scale(1.12) rotate(5deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+@media(hover:hover){
+  .content-card,.learning-card,.note-card,.profile-card{transition:transform .45s var(--m3e-fast-spatial),box-shadow .3s var(--m3e-fast-effects)}
+  .content-card:hover,.learning-card:hover,.note-card:hover,.profile-card:hover{transform:translateY(-3px);box-shadow:0 18px 42px #08040c66,0 1px 0 #ffffff0c inset}
 }
 </style>
 
@@ -766,10 +825,6 @@ body{
 
     <div class="hero-content">
       <article class="card hero-main">
-        <div class="card-heading">
-          <span class="card-icon"><span class="material-symbols-outlined">waving_hand</span></span>
-          <span class="hero-eyebrow">a little corner of the internet</span>
-        </div>
         <h1>hiya, i'm <span class="gradient">Kira</span>.ᐟ</h1>
         <p class="hero-copy">this site is basically my links and the stuff i'm into.</p>
         <div class="hero-actions">
@@ -1562,6 +1617,23 @@ body{
    el.addEventListener('keydown',event=>{if((event.key===' '||event.key==='Enter')&&!event.repeat)press()});
    el.addEventListener('keyup',event=>{if(event.key===' '||event.key==='Enter')stop()});
  }
+})();
+</script>
+<script>
+(()=>{
+  const sections=[...document.querySelectorAll('.page-section,.signoff')];
+  if(!('IntersectionObserver' in window))return;
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  for(const section of sections){
+    section.classList.add('motion-ready');
+    observer.observe(section);
+  }
 })();
 </script>
 </body></html>
